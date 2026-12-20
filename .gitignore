@@ -14,7 +14,8 @@ out/
 hs_err_pid*
 
 # Common working directory
-run
+/run/*
+!/run/saves/
 
 bin/
 AGENTS.md
