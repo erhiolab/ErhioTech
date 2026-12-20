@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "xr",
+        "s "
+    ],
+    "key": {
+        "r": {
+            "item": "erhiotech:grass_rope"
+        },
+        "s": {
+            "item": "minecraft:stick"
+        },
+        "x": {
+            "item": "erhiotech:flint_flake"
+        }
+    },
+    "result": {
+        "id": "erhiotech:flint_knife",
+        "count": 1
+    }
+}

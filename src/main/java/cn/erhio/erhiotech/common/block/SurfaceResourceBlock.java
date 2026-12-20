@@ -1,0 +1,111 @@
+package cn.erhio.erhiotech.common.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * @author Erhai_lake
+ */
+public final class SurfaceResourceBlock extends Block {
+    /**
+     * 拾取物品
+     */
+    private final Item resource;
+
+    /**
+     * 创建地表资源
+     * @param resource 拾取物品
+     * @param sound 方块音效
+     */
+    public SurfaceResourceBlock(Item resource, SoundType sound) {
+        super(Properties.of().noCollission().instabreak().sound(sound));
+        this.resource = resource;
+    }
+
+    /**
+     * 为选取方块和信息提示提供对应物品
+     * @param level 世界
+     * @param pos 方块坐标
+     * @param state 方块状态
+     * @return 对应资源
+     */
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        return new ItemStack(resource);
+    }
+
+    /**
+     * 获取选取范围
+     * @param state 方块状态
+     * @param level 世界
+     * @param pos 方块坐标
+     * @param context 碰撞上下文
+     * @return 地表资源形状
+     */
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return box(2, 0, 2, 14, 3, 14);
+    }
+
+    /**
+     * 检查地面支撑
+     * @param state 方块状态
+     * @param level 世界
+     * @param pos 方块坐标
+     * @return 下方是否有坚固表面
+     */
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
+    }
+
+    /**
+     * 地面消失时移除资源
+     * @param state 方块状态
+     * @param direction 更新方向
+     * @param neighbor 相邻方块
+     * @param level 世界
+     * @param pos 方块坐标
+     * @param neighborPos 相邻坐标
+     * @return 更新后的状态
+     */
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        return direction == Direction.DOWN && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState() : state;
+    }
+
+    /**
+     * 右键拾取资源
+     * @param state 方块状态
+     * @param level 世界
+     * @param pos 方块坐标
+     * @param player 玩家
+     * @param hit 命中位置
+     * @return 拾取结果
+     */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide && level.removeBlock(pos, false)) {
+            ItemStack stack = new ItemStack(resource);
+            if (!player.addItem(stack)) {
+                player.drop(stack, false);
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+}

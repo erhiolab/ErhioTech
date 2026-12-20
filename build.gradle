@@ -10,6 +10,27 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+    maven {
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei' }
+    }
+    maven {
+        url = 'https://cursemaven.com'
+        content {
+            includeModule 'curse.maven', 'material-core-1861538'
+            includeModule 'curse.maven', 'jade-324717'
+            includeModule 'curse.maven', 'appleskin-248787'
+        }
+    }
+}
+
+dependencies {
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:19.21.0.246"
+    runtimeOnly 'curse.maven:jade-324717:5813144'
+    runtimeOnly 'curse.maven:appleskin-248787:6616291'
+
+    // Material-Core 1.0.0 for Minecraft 1.21.1 (NeoForge).
+    implementation 'curse.maven:material-core-1861538:10158595'
 }
 
 base {

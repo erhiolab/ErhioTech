@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "sr",
+        "ps"
+    ],
+    "key": {
+        "r": {
+            "item": "erhiotech:grass_rope"
+        },
+        "s": {
+            "item": "minecraft:stick"
+        },
+        "p": {
+            "tag": "minecraft:planks"
+        }
+    },
+    "result": {
+        "id": "erhiotech:fire_drill",
+        "count": 1
+    }
+}

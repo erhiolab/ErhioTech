@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "planks",
+    "ingredients": [
+        {
+            "tag": "minecraft:acacia_logs"
+        },
+        {
+            "item": "erhiotech:flint_axe"
+        }
+    ],
+    "result": {
+        "id": "minecraft:acacia_planks",
+        "count": 2
+    }
+}

@@ -22,3 +22,13 @@ type = "required"
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "material_core"
+type = "required"
+versionRange = "[1.0.0]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "erhiotech.mixins.json"

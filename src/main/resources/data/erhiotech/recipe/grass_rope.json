@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "ff",
+        "f "
+    ],
+    "key": {
+        "f": {
+            "item": "erhiotech:plant_fiber"
+        }
+    },
+    "result": {
+        "id": "erhiotech:grass_rope",
+        "count": 1
+    }
+}
