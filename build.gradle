@@ -26,6 +26,7 @@ repositories {
 
 dependencies {
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:19.21.0.246"
+    compileOnly 'curse.maven:jade-324717:5813144'
     runtimeOnly 'curse.maven:jade-324717:5813144'
     runtimeOnly 'curse.maven:appleskin-248787:6616291'
 

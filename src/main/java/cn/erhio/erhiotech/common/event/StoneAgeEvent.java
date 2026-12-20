@@ -50,6 +50,7 @@ public final class StoneAgeEvent {
                 int flakes = roll < 7 ? 2 : roll < 9 ? 1 : 0;
                 if (flakes > 0) {
                     give(player, new ItemStack(EtItems.FLINT_FLAKE.get(), flakes));
+                    EngineeringJournal.record(player, EngineeringJournal.Entry.FLAKE);
                 }
                 if (flakes < 2) {
                     give(player, new ItemStack(EtItems.FLINT_CHIPS.get(), 2 - flakes));
@@ -76,7 +77,7 @@ public final class StoneAgeEvent {
                 if (!level.isClientSide && CampfireFuel.ignite(fire, player)) {
                     stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
                     level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1, 1);
-                    EngineeringJournal.recordFire(player);
+                    EngineeringJournal.record(player, EngineeringJournal.Entry.FIRE);
                 }
             } else {
                 return;

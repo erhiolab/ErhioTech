@@ -67,6 +67,18 @@ public final class CampfireFuel {
     }
 
     /**
+     * 将剩余燃料转换为分秒显示, 不足一秒时向上取整
+     * @param fire 营火
+     * @return 两位分钟和两位秒数
+     */
+    public static String formatRemaining(CampfireBlockEntity fire) {
+        long seconds = (remaining(fire) + 19) / 20;
+        long minutes = seconds / 60;
+        long remainder = seconds % 60;
+        return (minutes < 10 ? "0" : "") + minutes + ":" + (remainder < 10 ? "0" : "") + remainder;
+    }
+
+    /**
      * 投入燃料, 熄灭时用负值存放待点燃的刻数
      * @param fire 篝火
      * @param seconds 增加的秒数

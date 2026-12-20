@@ -57,7 +57,10 @@ public abstract class CampfireBlockEntityMixin {
         if (fire.getBlockState().is(Blocks.CAMPFIRE)) {
             CompoundTag tag = callback.getReturnValue();
             CompoundTag data = tag.getCompound("NeoForgeData");
-            data.putLong(CampfireFuel.TIMER, fire.getPersistentData().getLong(CampfireFuel.TIMER));
+            // 未设置计时表示新营火仍有初始燃料, 零值专指燃尽.
+            if (fire.getPersistentData().contains(CampfireFuel.TIMER)) {
+                data.putLong(CampfireFuel.TIMER, fire.getPersistentData().getLong(CampfireFuel.TIMER));
+            }
             tag.put("NeoForgeData", data);
         }
     }

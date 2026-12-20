@@ -40,8 +40,7 @@ public abstract class CampfireRendererMixin {
                 || !fire.getBlockPos().closerToCenterThan(camera.getPosition(), 10)) {
             return;
         }
-        long seconds = (CampfireFuel.remaining(fire) + 19) / 20;
-        String text = (seconds < 600 ? "0" : "") + seconds / 60 + ":" + (seconds % 60 < 10 ? "0" : "") + seconds % 60;
+        String text = CampfireFuel.formatRemaining(fire);
         Font font = client.font;
         pose.pushPose();
         pose.translate(0.5, 1.25, 0.5);

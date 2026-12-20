@@ -31,10 +31,14 @@ public class Erhiotech {
         EtItems.ITEMS.register(modBus);
         EtCreativeTabs.TABS.register(modBus);
         modBus.addListener(EtMaterials::onRegisterMaterials);
+        modBus.addListener(EngineeringJournal::register);
         modBus.addListener(EtCreativeTabs::removeWoodenTools);
         NeoForge.EVENT_BUS.addListener(PlantDropsEvent::onBlockDrops);
         NeoForge.EVENT_BUS.addListener(StoneAgeEvent::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EngineeringJournal::onLogin);
+        NeoForge.EVENT_BUS.addListener(EngineeringJournal::onRespawn);
+        NeoForge.EVENT_BUS.addListener(EngineeringJournal::onDimension);
+        NeoForge.EVENT_BUS.addListener(EngineeringJournal::onCraft);
     }
 
     /**
