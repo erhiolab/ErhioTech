@@ -20,6 +20,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
 import com.lowdragmc.lowdraglib2.gui.ui.rendering.GUIContext;
 import com.lowdragmc.lowdraglib2.math.Size;
 import dev.vfyjxf.taffy.style.TaffyPosition;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -114,6 +115,11 @@ public class JournalScreen extends ModularUIScreen {
 	 * 正文最大滚动距离
 	 */
 	private int maxScroll;
+
+	/**
+	 * 当前页所有配方格共用的轮换起点
+	 */
+	private long recipeStartMillis;
 
 	/**
 	 * 打开工程手记
@@ -215,6 +221,7 @@ public class JournalScreen extends ModularUIScreen {
 	 * 生成整页手记的元素树
 	 */
 	private void build() {
+		recipeStartMillis = Util.getMillis();
 		EngineeringJournal journal = EngineeringJournal.read(minecraft.player);
 		String progress = Integer.bitCount(journal.entries()) + " / " + ENTRIES.length;
 		root.clearAllChildren();
@@ -476,8 +483,7 @@ public class JournalScreen extends ModularUIScreen {
 		y += 13;
 		for (int i = 0; i < ingredients.size(); i++) {
 			ItemStack[] choices = ingredients.get(i).getItems();
-			ItemStack stack = choices.length == 0 ? ItemStack.EMPTY : choices[0];
-			parent.addChild(slot(12 + i % columns * 19, y + i / columns * 19, stack));
+			parent.addChild(slot(12 + i % columns * 19, y + i / columns * 19, choices));
 		}
 		int center = y + (rows - 1) * 19 / 2;
 		parent.addChild(label(12 + 65, center + 5, Component.literal("→"), 0xFF78441F));
@@ -490,11 +496,11 @@ public class JournalScreen extends ModularUIScreen {
 	 *
 	 * @param x     格子横坐标
 	 * @param y     格子纵坐标
-	 * @param stack 物品
+	 * @param choices 可轮换展示的物品
 	 * @return 物品格元素
 	 */
-	private ItemSlot slot(int x, int y, ItemStack stack) {
-		ItemSlot slot = new JournalSlot();
+	private ItemSlot slot(int x, int y, ItemStack... choices) {
+		ItemSlot slot = new JournalSlot(choices);
 		slot.layout((layout) -> {
 			layout.positionType(TaffyPosition.ABSOLUTE);
 			layout.left(x);
@@ -506,7 +512,6 @@ public class JournalScreen extends ModularUIScreen {
 		slot.slotStyle((style) -> {
 			style.hoverOverlay(IGuiTexture.EMPTY);
 		});
-		slot.setItem(stack);
 		return slot;
 	}
 
@@ -718,7 +723,36 @@ public class JournalScreen extends ModularUIScreen {
 	/**
 	 * 物品格, 悬停提示沿用原版字体
 	 */
-	private static class JournalSlot extends ItemSlot {
+	private class JournalSlot extends ItemSlot {
+		/**
+		 * 当前格接受的全部物品
+		 */
+		private final ItemStack[] choices;
+
+		/**
+		 * 初始化展示物品, 空白格保持为空
+		 * @param choices 候选物品
+		 */
+		private JournalSlot(ItemStack[] choices) {
+			this.choices = choices;
+			if (choices.length > 0) {
+				setItem(choices[0], false);
+			}
+		}
+
+		/**
+		 * 使用实际经过的时间轮换物品, 避免暂停游戏时停止
+		 * @param guiContext 界面绘制上下文
+		 */
+		@Override
+		public void drawBackgroundAdditional(GUIContext guiContext) {
+			if (choices.length > 1) {
+				long seconds = (Util.getMillis() - recipeStartMillis) / 1000L;
+				setItem(choices[(int) (seconds % choices.length)], false);
+			}
+			super.drawBackgroundAdditional(guiContext);
+		}
+
 		/**
 		 * 改用原版字体绘制悬停提示
 		 *
