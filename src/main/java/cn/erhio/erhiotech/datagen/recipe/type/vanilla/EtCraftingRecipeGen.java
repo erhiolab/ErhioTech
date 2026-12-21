@@ -1,10 +1,10 @@
 package cn.erhio.erhiotech.datagen.recipe.type.vanilla;
 
-import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import cn.erhio.erhiotech.datagen.recipe.EtRecipeProvider;
+import cn.erhio.erhiotech.tags.EtItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -13,6 +13,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 
 import java.util.concurrent.CompletableFuture;
@@ -36,7 +37,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	private static void addShaped(RecipeOutput output) {
 		addTools(output);
 		addMaterial(output);
-		addCampfire(output);
+		addWorkbench(output);
 	}
 
 	/**
@@ -111,10 +112,10 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	}
 
 	/**
-	 * 生成覆盖原版营火的有序配方
+	 * 生成营火与工作台的有序配方
 	 */
-	private static void addCampfire(RecipeOutput output) {
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.CAMPFIRE)
+	private static void addWorkbench(RecipeOutput output) {
+		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Blocks.CAMPFIRE)
 				.pattern(" A ")
 				.pattern("ABA")
 				.pattern("CCC")
@@ -122,7 +123,16 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 				.define('B', EtItems.PLANT_FIBER)
 				.define('C', ItemTags.LOGS)
 				.unlockedBy("logs", has(ItemTags.LOGS))
-				.save(vanillaOutput(output), EtApis.loadVanilla("campfire"));
+				.save(output, save(SHAPED + "workbench/campfire"));
+
+		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Blocks.CRAFTING_TABLE)
+				.pattern("AA")
+				.pattern("BC")
+				.define('A', EtItemTags.FLINTS)
+				.define('B', ItemTags.LOGS)
+				.define('C', ItemTags.PLANKS)
+				.unlockedBy("planks", has(ItemTags.PLANKS))
+				.save(output, save(SHAPED + "workbench/crafting_table"));
 	}
 
 	/**
@@ -264,76 +274,76 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 				.requires(ItemTags.ACACIA_LOGS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("acacia_planks"));
+				.save(output, save(SHAPELESS + "material/planks/acacia_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.BAMBOO_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.BAMBOO_BLOCKS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("bamboo_planks"));
+				.save(output, save(SHAPELESS + "material/planks/bamboo_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.BIRCH_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.BIRCH_LOGS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("birch_planks"));
+				.save(output, save(SHAPELESS + "material/planks/birch_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.CHERRY_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.CHERRY_LOGS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("cherry_planks"));
+				.save(output, save(SHAPELESS + "material/planks/cherry_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.CRIMSON_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.CRIMSON_STEMS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("crimson_planks"));
+				.save(output, save(SHAPELESS + "material/planks/crimson_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.DARK_OAK_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.DARK_OAK_LOGS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("dark_oak_planks"));
+				.save(output, save(SHAPELESS + "material/planks/dark_oak_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.JUNGLE_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.JUNGLE_LOGS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("jungle_planks"));
+				.save(output, save(SHAPELESS + "material/planks/jungle_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.MANGROVE_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.MANGROVE_LOGS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("mangrove_planks"));
+				.save(output, save(SHAPELESS + "material/planks/mangrove_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.OAK_LOGS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("oak_planks"));
+				.save(output, save(SHAPELESS + "material/planks/oak_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.SPRUCE_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.SPRUCE_LOGS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("spruce_planks"));
+				.save(output, save(SHAPELESS + "material/planks/spruce_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.WARPED_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.WARPED_STEMS)
 				.requires(EtTools.FLINT_AXE)
 				.unlockedBy("axe", has(EtTools.FLINT_AXE))
-				.save(vanillaOutput(output), EtApis.loadVanilla("warped_planks"));
+				.save(output, save(SHAPELESS + "material/planks/warped_planks"));
 	}
 }

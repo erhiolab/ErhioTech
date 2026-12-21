@@ -447,8 +447,8 @@ public class JournalScreen extends ModularUIScreen {
 			case ROPE -> List.of("crafting/shaped/material/grass_rope");
 			case KNIFE -> List.of("crafting/shaped/tools/flint/knife", "crafting/shapeless/food/slice/mutton_slice");
 			case AXE -> List.of("crafting/shaped/tools/flint/axe", "crafting/shaped/tools/flint/pickaxe", "crafting/shaped/tools/flint/shovel");
-			case BENCH -> List.of("minecraft:oak_planks", "minecraft:crafting_table");
-			case CAMP -> List.of("crafting/shaped/tools/fire_drill", "minecraft:campfire");
+			case BENCH -> List.of("crafting/shapeless/material/planks/oak_planks", "crafting/shaped/workbench/crafting_table");
+			case CAMP -> List.of("crafting/shaped/tools/fire_drill", "crafting/shaped/workbench/campfire");
 			default -> List.of();
 		};
 	}

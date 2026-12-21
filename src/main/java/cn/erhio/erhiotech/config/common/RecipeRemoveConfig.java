@@ -58,11 +58,29 @@ public class RecipeRemoveConfig extends ConfigModule {
 	}
 
 	private static List<String> createDefaultRecipes() {
-		List<String> workbench = new ArrayList<>(List.of(
+		List<String> recipes = new ArrayList<>(List.of(
 				// 工作方块
 				"minecraft:crafting_table",
-				"minecraft:furnace"
+				"minecraft:furnace",
+				"minecraft:campfire"
 		));
+		List<String> woodTypes = List.of(
+				"acacia",
+				"bamboo",
+				"birch",
+				"cherry",
+				"crimson",
+				"dark_oak",
+				"jungle",
+				"mangrove",
+				"oak",
+				"spruce",
+				"warped"
+		);
+		// 木板
+		woodTypes.forEach((type) -> {
+			recipes.add("minecraft:" + type + "_planks");
+		});
 		List<String> toolTypes = List.of(
 				"_sword",
 				"_pickaxe",
@@ -72,10 +90,10 @@ public class RecipeRemoveConfig extends ConfigModule {
 		);
 		// 工具
 		toolTypes.forEach((type) -> {
-			workbench.add("minecraft:wooden" + type);
+			recipes.add("minecraft:wooden" + type);
 		});
 
-		return workbench;
+		return recipes;
 	}
 
 	@Override

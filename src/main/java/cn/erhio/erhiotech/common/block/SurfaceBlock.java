@@ -28,7 +28,7 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 /**
  * @author Erhai_lake
  */
-public class SurfaceResourceBlock extends Block {
+public class SurfaceBlock extends Block {
 	/**
 	 * 拾取物品
 	 */
@@ -41,7 +41,7 @@ public class SurfaceResourceBlock extends Block {
 	 * @param properties 方块属性
 	 * @param resource   拾取物品
 	 */
-	public SurfaceResourceBlock(Properties properties, ItemLike resource) {
+	public SurfaceBlock(Properties properties, ItemLike resource) {
 		super(properties);
 		this.resource = resource;
 	}
@@ -150,9 +150,9 @@ public class SurfaceResourceBlock extends Block {
 	 *
 	 * @return 掉落表生成器
 	 */
-	public static <T extends SurfaceResourceBlock> NonNullBiConsumer<RegistrateBlockLootTables, T> genLoot() {
+	public static <T extends SurfaceBlock> NonNullBiConsumer<RegistrateBlockLootTables, T> genLoot() {
 		return (provider, block) -> {
-			SurfaceResourceBlock surfaceBlock = block;
+			SurfaceBlock surfaceBlock = block;
 			provider.add(surfaceBlock, provider.createSingleItemTable(surfaceBlock.resource));
 		};
 	}

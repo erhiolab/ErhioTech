@@ -25,5 +25,8 @@ public class ItemTagsGen {
 
 		provider.addTag(Tags.Items.STRINGS)
 				.add(EtItems.GRASS_ROPE.get());
+
+		provider.addTag(EtItemTags.FLINTS)
+				.add(Items.FLINT);
 	}
 }
