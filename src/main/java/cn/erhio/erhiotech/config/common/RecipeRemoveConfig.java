@@ -5,7 +5,6 @@ import lombok.Getter;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -58,16 +57,22 @@ public class RecipeRemoveConfig extends ConfigModule {
 	}
 
 	private static List<String> createDefaultRecipes() {
-		List<String> recipes = new ArrayList<>(List.of(
+		List<String> recipes = List.of(
 				// 工作方块
 				"minecraft:crafting_table",
 				"minecraft:furnace"
-		));
-
+		);
+		List<String> toolTypes = List.of(
+				"_sword",
+				"_pickaxe",
+				"_axe",
+				"_shovel",
+				"_hoe"
+		);
 		// 工具
-		for (String toolType : List.of("_sword", "_pickaxe", "_axe", "_shovel", "_hoe")) {
-			recipes.add("minecraft:wooden" + toolType);
-		}
+		toolTypes.forEach((type) -> {
+			recipes.add("minecraft:wooden" + type);
+		});
 
 		return recipes;
 	}
