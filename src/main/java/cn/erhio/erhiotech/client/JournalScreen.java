@@ -1,8 +1,7 @@
 package cn.erhio.erhiotech.client;
 
-import cn.erhio.erhiotech.Erhiotech;
+import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.EngineeringJournal;
-import cn.erhio.erhiotech.common.EngineeringJournal.Entry;
 import com.ibm.icu.text.BreakIterator;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -13,16 +12,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author Erhai_lake
  */
-public final class JournalScreen extends Screen {
+public class JournalScreen extends Screen {
     /**
      * 当前界面宽度下已排版的正文
      */
@@ -41,7 +36,7 @@ public final class JournalScreen extends Screen {
     /**
      * 章节列表
      */
-    private static final Entry[] ENTRIES = Entry.values();
+    private static final EngineeringJournal.Entry[] ENTRIES = EngineeringJournal.Entry.values();
 
     /**
      * 手记左边界
@@ -264,7 +259,7 @@ public final class JournalScreen extends Screen {
      * @param entry 工程节点
      * @return 配方标识列表
      */
-    private List<String> recipes(Entry entry) {
+    private List<String> recipes(EngineeringJournal.Entry entry) {
         return switch (entry) {
             case ROPE -> List.of("grass_rope");
             case KNIFE -> List.of("flint_knife", "mutton_slice");
@@ -285,7 +280,7 @@ public final class JournalScreen extends Screen {
      * @return 下一行纵坐标
      */
     private int recipe(GuiGraphics graphics, String name, int y, int mouseX, int mouseY) {
-        ResourceLocation id = name.contains(":") ? ResourceLocation.parse(name) : Erhiotech.id(name);
+        ResourceLocation id = name.contains(":") ? ResourceLocation.parse(name) : EtApis.loadResource(name);
         var holder = minecraft.level.getRecipeManager().byKey(id);
         if (holder.isEmpty()) {
             return y;

@@ -1,0 +1,113 @@
+package cn.erhio.erhiotech.common.register.item;
+
+import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.common.register.EtCreativeTabs;
+import com.tterrag.registrate.util.entry.ItemEntry;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.Foods;
+import net.minecraft.world.item.Item;
+
+/**
+ * @author Erhai_lake
+ */
+public class EtFoods {
+	/**
+	 * 生羊肉片
+	 */
+	public static final ItemEntry<Item> MUTTON_SLICE;
+
+	/**
+	 * 烤羊肉片
+	 */
+	public static final ItemEntry<Item> COOKED_MUTTON_SLICE;
+
+	/**
+	 * 生牛肉片
+	 */
+	public static final ItemEntry<Item> BEEF_SLICE;
+
+	/**
+	 * 烤牛肉片
+	 */
+	public static final ItemEntry<Item> COOKED_BEEF_SLICE;
+
+	/**
+	 * 生猪肉片
+	 */
+	public static final ItemEntry<Item> PORKCHOP_SLICE;
+
+	/**
+	 * 烤猪肉片
+	 */
+	public static final ItemEntry<Item> COOKED_PORKCHOP_SLICE;
+
+	/**
+	 * 生鸡肉片
+	 */
+	public static final ItemEntry<Item> CHICKEN_SLICE;
+
+	/**
+	 * 烤鸡肉片
+	 */
+	public static final ItemEntry<Item> COOKED_CHICKEN_SLICE;
+
+	/**
+	 * 生兔肉片
+	 */
+	public static final ItemEntry<Item> RABBIT_SLICE;
+
+	/**
+	 * 烤兔肉片
+	 */
+	public static final ItemEntry<Item> COOKED_RABBIT_SLICE;
+
+	static {
+		MUTTON_SLICE = registerSlice("mutton_slice", Foods.MUTTON);
+
+		COOKED_MUTTON_SLICE = registerSlice("cooked_mutton_slice", Foods.COOKED_MUTTON);
+
+		BEEF_SLICE = registerSlice("beef_slice", Foods.BEEF);
+
+		COOKED_BEEF_SLICE = registerSlice("cooked_beef_slice", Foods.COOKED_BEEF);
+
+		PORKCHOP_SLICE = registerSlice("porkchop_slice", Foods.PORKCHOP);
+
+		COOKED_PORKCHOP_SLICE = registerSlice("cooked_porkchop_slice", Foods.COOKED_PORKCHOP);
+
+		CHICKEN_SLICE = registerSlice("chicken_slice", Foods.CHICKEN);
+
+		COOKED_CHICKEN_SLICE = registerSlice("cooked_chicken_slice", Foods.COOKED_CHICKEN);
+
+		RABBIT_SLICE = registerSlice("rabbit_slice", Foods.RABBIT);
+
+		COOKED_RABBIT_SLICE = registerSlice("cooked_rabbit_slice", Foods.COOKED_RABBIT);
+	}
+
+	/**
+	 * 注册肉片, 沿用对应原版食物的食用效果
+	 * @param path 物品路径
+	 * @param meat 整块肉的食物属性
+	 * @return 肉片注册项
+	 */
+	private static ItemEntry<Item> registerSlice(String path, FoodProperties meat) {
+		// 饥饿值只接受整数, 向下取整以免切片额外产生食物收益.
+		FoodProperties slice = new FoodProperties(
+				meat.nutrition() / 2,
+				meat.saturation() / 2,
+				meat.canAlwaysEat(),
+				meat.eatSeconds() / 2,
+				meat.usingConvertsTo(),
+				meat.effects()
+		);
+
+		return EtApis.REGISTRATE.item(path, Item::new)
+				.properties((properties) -> {
+					return properties.food(slice);
+				})
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.register();
+	}
+
+	public static void init() {
+	}
+}

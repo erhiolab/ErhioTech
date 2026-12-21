@@ -1,141 +1,161 @@
 plugins {
-    id 'java-library'
-    id 'maven-publish'
-    id 'idea'
-    id 'net.neoforged.moddev' version '2.0.148'
+	id 'java-library'
+	id 'maven-publish'
+	id 'idea'
+	id 'net.neoforged.moddev' version '2.0.148'
 }
 
 version = mod_version
 group = mod_group_id
 
 repositories {
-    mavenLocal()
-    maven {
-        url = 'https://maven.gegy.dev/releases'
-        content { includeModule 'com.tterrag.registrate', 'Registrate' }
-    }
-    maven {
-        url = 'https://maven.blamejared.com/'
-        content { includeGroup 'mezz.jei' }
-    }
-    maven {
-        url = 'https://cursemaven.com'
-        content {
-            includeModule 'curse.maven', 'material-core-1861538'
-            includeModule 'curse.maven', 'jade-324717'
-            includeModule 'curse.maven', 'appleskin-248787'
-        }
-    }
+	mavenLocal()
+	maven {
+		url = 'https://maven.gegy.dev/releases'
+		content {
+			includeModule 'com.tterrag.registrate', 'Registrate'
+		}
+	}
+	maven {
+		url = 'https://maven.blamejared.com/'
+		content {
+			includeGroup 'mezz.jei'
+		}
+	}
+	maven {
+		url = 'https://cursemaven.com'
+		content {
+			includeModule 'curse.maven', 'material-core-1861538'
+			includeModule 'curse.maven', 'jade-324717'
+			includeModule 'curse.maven', 'appleskin-248787'
+		}
+	}
+	maven {
+		url = "https://maven.lirxowo.com/releases"
+	}
 }
 
 dependencies {
-    jarJar(implementation('com.tterrag.registrate:Registrate')) {
-        version {
-            strictly '[MC1.21.1-1.4.8,MC1.21.1-1.5.0)'
-            prefer 'MC1.21.1-1.4.8'
-        }
-    }
+	jarJar(implementation('com.tterrag.registrate:Registrate')) {
+		version {
+			strictly '[MC1.21.1-1.4.8,MC1.21.1-1.5.0)'
+			prefer 'MC1.21.1-1.4.8'
+		}
+	}
 
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:19.21.0.246"
-    compileOnly 'curse.maven:jade-324717:5813144'
-    runtimeOnly 'curse.maven:jade-324717:5813144'
-    runtimeOnly 'curse.maven:appleskin-248787:6616291'
+	runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:19.21.0.246")
+	compileOnly('curse.maven:jade-324717:5813144')
+	runtimeOnly('curse.maven:jade-324717:5813144')
+	runtimeOnly('curse.maven:appleskin-248787:6616291')
 
-    // Material-Core 1.0.0 for Minecraft 1.21.1 (NeoForge).
-    implementation 'curse.maven:material-core-1861538:10158595'
+	// Material-Core 1.0.0 for Minecraft 1.21.1 (NeoForge).
+	implementation("top.matcha:material-core:1.0.0-1.21.1-neoforge") {
+		transitive = false
+	}
+
+	// Lomkok
+	compileOnly("org.projectlombok:lombok:1.18.36")
+	annotationProcessor("org.projectlombok:lombok:1.18.36")
 }
 
 base {
-    archivesName = mod_id
+	archivesName = mod_id
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
-    version = project.neo_version
+	version = project.neo_version
 
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
+	parchment {
+		mappingsVersion = project.parchment_mappings_version
+		minecraftVersion = project.parchment_minecraft_version
+	}
 
-    runs {
-        client {
-            client()
+	runs {
+		client {
+			client()
 
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
+			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+		}
 
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
+		server {
+			server()
+			programArgument '--nogui'
+			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+		}
 
-        gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
+		gameTestServer {
+			type = "gameTestServer"
+			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+		}
 
-        data {
-            data()
+		data {
+			data()
 
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-        }
+			programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+		}
 
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
+		configureEach {
+			systemProperty 'forge.logging.markers', 'REGISTRIES'
 
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
-    }
+			logLevel = org.slf4j.event.Level.DEBUG
+		}
+	}
 
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-        }
-    }
+	mods {
+		"${mod_id}" {
+			sourceSet(sourceSets.main)
+		}
+	}
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [minecraft_version      : minecraft_version,
-                             minecraft_version_range: minecraft_version_range,
-                             neo_version            : neo_version,
-                             neo_version_range      : neo_version_range,
-                             loader_version_range   : loader_version_range,
-                             mod_id                 : mod_id,
-                             mod_name               : mod_name,
-                             mod_license            : mod_license,
-                             mod_version            : mod_version,
-                             mod_authors            : mod_authors,
-                             mod_description        : mod_description]
-    inputs.properties replaceProperties
-    expand replaceProperties
-    from "src/main/templates"
-    into "build/generated/sources/modMetadata"
+	var replaceProperties = [
+			minecraft_version      : minecraft_version,
+			minecraft_version_range: minecraft_version_range,
+			neo_version            : neo_version,
+			neo_version_range      : neo_version_range,
+			loader_version_range   : loader_version_range,
+			mod_id                 : mod_id,
+			mod_name               : mod_name,
+			mod_license            : mod_license,
+			mod_version            : mod_version,
+			mod_authors            : mod_authors,
+			mod_description        : mod_description
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from "src/main/templates"
+	into "build/generated/sources/modMetadata"
 }
 
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
-        }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/repo"
-        }
-    }
+	publications {
+		register('mavenJava', MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+		maven {
+			url "file://${project.projectDir}/repo"
+		}
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.compilerArgs << "-parameters"
 }
 
 idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
-    }
+	module {
+		downloadSources = true
+		downloadJavadoc = true
+	}
 }

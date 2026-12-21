@@ -21,93 +21,97 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * @author Erhai_lake
  */
-public final class SurfaceResourceBlock extends Block {
-    /**
-     * 拾取物品
-     */
-    private final Item resource;
+public class SurfaceResourceBlock extends Block {
+	/**
+	 * 拾取物品
+	 */
+	private final Item resource;
 
-    /**
-     * 创建地表资源
-     * @param properties 方块属性
-     * @param resource 拾取物品
-     */
-    public SurfaceResourceBlock(Properties properties, Item resource) {
-        super(properties);
-        this.resource = resource;
-    }
+	/**
+	 * 创建地表资源
+	 * @param properties 方块属性
+	 * @param resource 拾取物品
+	 */
+	public SurfaceResourceBlock(Properties properties, Item resource) {
+		super(properties);
+		this.resource = resource;
+	}
 
-    /**
-     * 为选取方块和信息提示提供对应物品
-     * @param state 方块状态
-     * @param target 命中结果
-     * @param level 世界
-     * @param pos 方块坐标
-     * @param player 选取方块的玩家
-     * @return 对应资源
-     */
-    @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
-        return new ItemStack(resource);
-    }
+	/**
+	 * 为选取方块和信息提示提供对应物品
+	 * @param state 方块状态
+	 * @param target 命中结果
+	 * @param level 世界
+	 * @param pos 方块坐标
+	 * @param player 选取方块的玩家
+	 * @return 对应资源
+	 */
+	@Override
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+		return new ItemStack(resource);
+	}
 
-    /**
-     * 获取选取范围
-     * @param state 方块状态
-     * @param level 世界
-     * @param pos 方块坐标
-     * @param context 碰撞上下文
-     * @return 地表资源形状
-     */
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return box(2, 0, 2, 14, 3, 14);
-    }
+	/**
+	 * 获取选取范围
+	 * @param state 方块状态
+	 * @param level 世界
+	 * @param pos 方块坐标
+	 * @param context 碰撞上下文
+	 * @return 地表资源形状
+	 */
+	@Override
+	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return box(2, 0, 2, 14, 3, 14);
+	}
 
-    /**
-     * 检查地面支撑
-     * @param state 方块状态
-     * @param level 世界
-     * @param pos 方块坐标
-     * @return 下方是否有坚固表面
-     */
-    @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
-    }
+	/**
+	 * 检查地面支撑
+	 * @param state 方块状态
+	 * @param level 世界
+	 * @param pos 方块坐标
+	 * @return 下方是否有坚固表面
+	 */
+	@Override
+	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+		return level.getBlockState(pos.below())
+				.isFaceSturdy(level, pos.below(), Direction.UP);
+	}
 
-    /**
-     * 地面消失时移除资源
-     * @param state 方块状态
-     * @param direction 更新方向
-     * @param neighbor 相邻方块
-     * @param level 世界
-     * @param pos 方块坐标
-     * @param neighborPos 相邻坐标
-     * @return 更新后的状态
-     */
-    @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return direction == Direction.DOWN && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState() : state;
-    }
+	/**
+	 * 地面消失时移除资源
+	 * @param state 方块状态
+	 * @param direction 更新方向
+	 * @param neighbor 相邻方块
+	 * @param level 世界
+	 * @param pos 方块坐标
+	 * @param neighborPos 相邻坐标
+	 * @return 更新后的状态
+	 */
+	@Override
+	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+		return direction == Direction.DOWN
+				&& !canSurvive(state, level, pos)
+				? Blocks.AIR.defaultBlockState()
+				: state;
+	}
 
-    /**
-     * 右键拾取资源
-     * @param state 方块状态
-     * @param level 世界
-     * @param pos 方块坐标
-     * @param player 玩家
-     * @param hit 命中位置
-     * @return 拾取结果
-     */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.removeBlock(pos, false)) {
-            ItemStack stack = new ItemStack(resource);
-            if (!player.addItem(stack)) {
-                player.drop(stack, false);
-            }
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
-    }
+	/**
+	 * 右键拾取资源
+	 * @param state 方块状态
+	 * @param level 世界
+	 * @param pos 方块坐标
+	 * @param player 玩家
+	 * @param hit 命中位置
+	 * @return 拾取结果
+	 */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (!level.isClientSide && level.removeBlock(pos, false)) {
+			ItemStack stack = new ItemStack(resource);
+			if (!player.addItem(stack)) {
+				player.drop(stack, false);
+			}
+		}
+		return InteractionResult.sidedSuccess(level.isClientSide);
+	}
 }

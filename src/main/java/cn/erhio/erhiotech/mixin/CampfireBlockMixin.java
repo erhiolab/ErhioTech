@@ -14,16 +14,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(CampfireBlock.class)
 public abstract class CampfireBlockMixin {
-    /**
-     * 普通篝火放置时不自动点燃
-     * @param context 放置上下文
-     * @param callback 放置状态
-     */
-    @Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)
-    private void erhiotech$placeUnlit(BlockPlaceContext context, CallbackInfoReturnable<BlockState> callback) {
-        BlockState state = callback.getReturnValue();
-        if (state != null && state.is(Blocks.CAMPFIRE)) {
-            callback.setReturnValue(state.setValue(CampfireBlock.LIT, false));
-        }
-    }
+	/**
+	 * 普通篝火放置时不自动点燃
+	 * @param context 放置上下文
+	 * @param callback 放置状态
+	 */
+	@Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)
+	private void erhiotech$placeUnlit(BlockPlaceContext context, CallbackInfoReturnable<BlockState> callback) {
+		BlockState state = callback.getReturnValue();
+		if (state != null && state.is(Blocks.CAMPFIRE)) {
+			callback.setReturnValue(state.setValue(CampfireBlock.LIT, false));
+		}
+	}
 }

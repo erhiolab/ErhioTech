@@ -1,8 +1,7 @@
 package cn.erhio.erhiotech.common;
 
-import cn.erhio.erhiotech.Erhiotech;
-import cn.erhio.erhiotech.common.register.EtItems;
-import net.minecraft.ChatFormatting;
+import cn.erhio.erhiotech.ErhioTech;
+import cn.erhio.erhiotech.api.EtApis;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -10,8 +9,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
@@ -19,21 +18,17 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * @param entries 已记录的工程节点
  * @author Erhai_lake
  */
+@EventBusSubscriber(modid = ErhioTech.MODID)
 public record EngineeringJournal(int entries) implements CustomPacketPayload {
     /**
      * 手记同步包
      */
-    private static final Type<EngineeringJournal> TYPE = new Type<>(Erhiotech.id("journal"));
+    private static final Type<EngineeringJournal> TYPE = new Type<>(EtApis.loadResource("journal"));
 
     /**
      * 本地玩家的手记副本
      */
     private static final String CACHE = "erhiotech:journal_entries";
-
-    /**
-     * 新版手记的开场提示标记
-     */
-    private static final String INTRO = "erhiotech:journal_intro";
 
     /**
      * 第零阶段的独立记录, 位值只用于网络同步
@@ -103,6 +98,7 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
      * 注册单向同步, 客户端只保留本地玩家的阅读副本
      * @param event 网络注册事件
      */
+    @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToClient(TYPE,
                 StreamCodec.composite(ByteBufCodecs.VAR_INT, EngineeringJournal::entries, EngineeringJournal::new),
@@ -129,64 +125,6 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
     }
 
     /**
-     * 同步进度并在首次进入时提供开场线索
-     * @param event 玩家登录事件
-     */
-    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            sync(player);
-            CompoundTag data = progress(player);
-            if (!data.getBoolean(INTRO)) {
-                data.putBoolean(INTRO, true);
-                player.sendSystemMessage(Component.translatable("journal.erhiotech.signal").withStyle(ChatFormatting.GOLD));
-                player.sendSystemMessage(Component.translatable("journal.erhiotech.hint", Component.keybind("key.erhiotech.journal")));
-            }
-        }
-    }
-
-    /**
-     * 重生后恢复阅读副本
-     * @param event 重生事件
-     */
-    public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            sync(player);
-        }
-    }
-
-    /**
-     * 切换维度后恢复阅读副本
-     * @param event 维度切换事件
-     */
-    public static void onDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            sync(player);
-        }
-    }
-
-    /**
-     * 记录玩家实际完成的制作, 允许跳过任意前置节点
-     * @param event 合成事件
-     */
-    public static void onCraft(PlayerEvent.ItemCraftedEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
-            return;
-        }
-        var result = event.getCrafting();
-        if (EtItems.GRASS_ROPE.isIn(result)) {
-            record(player, Entry.ROPE);
-        } else if (EtItems.FLINT_KNIFE.isIn(result)) {
-            record(player, Entry.KNIFE);
-        } else if (EtItems.FLINT_AXE.isIn(result)) {
-            record(player, Entry.AXE);
-        } else if (result.is(Items.CRAFTING_TABLE)) {
-            record(player, Entry.BENCH);
-        } else if (result.is(Items.CAMPFIRE)) {
-            record(player, Entry.CAMP);
-        }
-    }
-
-    /**
      * 首次完成节点时写入玩家存档并推送提示
      * @param player 玩家
      * @param entry 手记节点
@@ -196,7 +134,7 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
             return;
         }
         CompoundTag data = progress(player);
-        String key = Erhiotech.id(entry.id).toString();
+        String key = EtApis.loadResource(entry.id).toString();
         if (!data.getBoolean(key)) {
             data.putBoolean(key, true);
             sync(serverPlayer);
@@ -209,11 +147,11 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
      * 将持久化节点打包发送给对应玩家
      * @param player 服务端玩家
      */
-    private static void sync(ServerPlayer player) {
+    public static void sync(ServerPlayer player) {
         CompoundTag data = progress(player);
         int flags = 0;
         for (Entry entry : Entry.values()) {
-            if (data.getBoolean(Erhiotech.id(entry.id).toString())) {
+            if (data.getBoolean(EtApis.loadResource(entry.id).toString())) {
                 flags |= entry.bit;
             }
         }
@@ -225,7 +163,7 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
      * @param player 玩家
      * @return 进度数据
      */
-    private static CompoundTag progress(Player player) {
+    public static CompoundTag progress(Player player) {
         CompoundTag root = player.getPersistentData();
         if (!root.contains(Player.PERSISTED_NBT_TAG)) {
             root.put(Player.PERSISTED_NBT_TAG, new CompoundTag());
