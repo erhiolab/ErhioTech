@@ -6,9 +6,11 @@ import cn.erhio.erhiotech.api.client.lang.ChineseLangProvider;
 import cn.erhio.erhiotech.api.client.lang.EnglishLangProvider;
 import cn.erhio.erhiotech.datagen.language.Chinese;
 import cn.erhio.erhiotech.datagen.language.English;
+import cn.erhio.erhiotech.datagen.recipe.EtRecipeProvider;
 import cn.erhio.erhiotech.datagen.tags.BlockTagsGen;
 import cn.erhio.erhiotech.datagen.tags.FluidTagsGen;
 import cn.erhio.erhiotech.datagen.tags.ItemTagsGen;
+import cn.erhio.erhiotech.datagen.worldgen.EtWorldGenProvider;
 import com.tterrag.registrate.providers.ProviderType;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
@@ -33,6 +35,11 @@ public class DataGenerators {
 		ExistingFileHelper helper = event.getExistingFileHelper();
 		CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider();
 		boolean server = event.includeServer();
+
+		if (server) {
+			generator.addProvider(server, new EtRecipeProvider(output, provider));
+			generator.addProvider(server, new EtWorldGenProvider(output, provider));
+		}
 	}
 
 	public static void addRegistrateProviders(GatherDataEvent event) {

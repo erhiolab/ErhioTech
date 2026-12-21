@@ -4,6 +4,7 @@ import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.tags.EtItemTags;
 import com.tterrag.registrate.providers.RegistrateItemTagsProvider;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.Tags;
 
 public class ItemTagsGen {
 	public static void addItemTags(RegistrateItemTagsProvider provider) {
@@ -21,5 +22,8 @@ public class ItemTagsGen {
 				.add(Items.WOODEN_AXE)
 				.add(Items.WOODEN_PICKAXE)
 				.add(Items.WOODEN_HOE);
+
+		provider.addTag(Tags.Items.STRINGS)
+				.add(EtItems.GRASS_ROPE.get());
 	}
 }

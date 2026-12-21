@@ -1,7 +1,8 @@
 package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
-import cn.erhio.erhiotech.config.RecipeRemoveConfig;
+import cn.erhio.erhiotech.config.CommonConfigs;
+import cn.erhio.erhiotech.config.common.RecipeRemoveConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -23,7 +24,7 @@ import java.util.stream.Collectors;
 public class RemoveRecipesEvent {
 	@SubscribeEvent
 	public static void onServerStarting(ServerStartingEvent event) {
-		RecipeRemoveConfig.getInstance().loadConfig();
+		CommonConfigs.RECIPE_REMOVE.reload();
 	}
 
 	@SubscribeEvent
@@ -37,7 +38,7 @@ public class RemoveRecipesEvent {
 	}
 
 	private static void removeRecipes(RecipeManager recipeManager) {
-		RecipeRemoveConfig config = RecipeRemoveConfig.getInstance();
+		RecipeRemoveConfig config = CommonConfigs.RECIPE_REMOVE;
 		Set<String> modsToRemove = config.getModIds();
 		Set<ResourceLocation> recipesToRemove = config.getRecipeIds();
 

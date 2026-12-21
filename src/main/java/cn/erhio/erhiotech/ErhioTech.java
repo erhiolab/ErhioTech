@@ -4,10 +4,11 @@ import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.register.EtBlocks;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.common.register.EtItems;
-import cn.erhio.erhiotech.config.RecipeRemoveConfig;
+import cn.erhio.erhiotech.config.CommonConfigs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLPaths;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,6 +24,7 @@ public class ErhioTech {
 
 	public ErhioTech(IEventBus bus, ModContainer container) {
 		register(bus);
+		registerConfig(container);
 		EtApis.REGISTRATE.registerEventListeners(bus);
 	}
 
@@ -30,13 +32,15 @@ public class ErhioTech {
 		EtBlocks.init();
 		EtItems.init();
 		EtCreativeTabs.init(bus);
-
-		registerConfig(bus);
 	}
 
-	private static void registerConfig(IEventBus bus) {
+	private static void registerConfig(ModContainer container) {
 		FMLPaths.CONFIGDIR.get().resolve(MODID).toFile().mkdirs();
 
-		RecipeRemoveConfig.getInstance();
+		container.registerConfig(
+				ModConfig.Type.COMMON,
+				CommonConfigs.SPEC,
+				MODID + "/common.toml"
+		);
 	}
 }
