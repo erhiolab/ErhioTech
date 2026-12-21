@@ -13,4 +13,8 @@ public class EtApis {
 	public static ResourceLocation loadResource(String path) {
 		return ResourceLocation.fromNamespaceAndPath(ErhioTech.MODID, path);
 	}
+
+	public static ResourceLocation loadVanilla(String path) {
+		return ResourceLocation.withDefaultNamespace(path);
+	}
 }
