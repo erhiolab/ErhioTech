@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.common;
+package cn.erhio.erhiotech.common.gameplay;
 
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.api.EtApis;

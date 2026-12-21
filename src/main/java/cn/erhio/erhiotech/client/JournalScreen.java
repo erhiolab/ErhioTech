@@ -2,7 +2,7 @@ package cn.erhio.erhiotech.client;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.EtTranKeys;
-import cn.erhio.erhiotech.common.EngineeringJournal;
+import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
 import cn.erhio.erhiotech.common.register.EtKeyMapping;
 import com.ibm.icu.text.BreakIterator;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIScreen;

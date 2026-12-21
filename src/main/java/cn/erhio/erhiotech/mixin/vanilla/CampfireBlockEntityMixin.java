@@ -1,6 +1,6 @@
 package cn.erhio.erhiotech.mixin.vanilla;
 
-import cn.erhio.erhiotech.common.CampfireFuel;
+import cn.erhio.erhiotech.common.gameplay.CampfireFuel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;

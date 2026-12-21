@@ -2,7 +2,7 @@ package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.api.EtTranKeys;
-import cn.erhio.erhiotech.common.EngineeringJournal;
+import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import net.minecraft.ChatFormatting;

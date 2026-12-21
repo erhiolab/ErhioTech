@@ -1,6 +1,6 @@
 package cn.erhio.erhiotech.mixin.vanilla.client;
 
-import cn.erhio.erhiotech.common.CampfireFuel;
+import cn.erhio.erhiotech.common.gameplay.CampfireFuel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;

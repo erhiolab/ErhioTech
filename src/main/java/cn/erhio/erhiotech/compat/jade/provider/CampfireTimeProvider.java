@@ -2,7 +2,7 @@ package cn.erhio.erhiotech.compat.jade.provider;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.EtTranKeys;
-import cn.erhio.erhiotech.common.CampfireFuel;
+import cn.erhio.erhiotech.common.gameplay.CampfireFuel;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
