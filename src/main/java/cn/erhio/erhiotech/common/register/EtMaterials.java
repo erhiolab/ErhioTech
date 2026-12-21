@@ -26,10 +26,11 @@ public class EtMaterials {
 
 		TIN = event.register("tin", MiningLevels.STONE)
 				.color(0xD8D8D8)
+				.isMetal()
 				.ingot()
 				.plate()
 				.nugget()
-				.molten()
-				.block();
+				.block()
+				.molten();
 	}
 }
