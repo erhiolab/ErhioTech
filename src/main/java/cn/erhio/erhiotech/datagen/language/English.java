@@ -81,7 +81,7 @@ public class English {
 	private static void addJournal(EnglishLangProvider provider) {
 		provider.add(EtTranKeys.JOURNAL_TITLE, "Engineering Journal");
 		provider.add(EtTranKeys.JOURNAL_SIGNAL, "[Station to pods, anyone copy? ...] Just wind now. Palms covered in ash.");
-		provider.add(EtTranKeys.JOURNAL_HINT, "Press %s or type /journal to open the log.");
+		provider.add(EtTranKeys.JOURNAL_HINT, "Press %s or type /erhiotech journal to open the log.");
 		provider.add(EtTranKeys.JOURNAL_UPDATED, "Log updated: %s [%s]");
 		provider.add(EtTranKeys.JOURNAL_GUIDE, "Notes");
 		provider.add(EtTranKeys.JOURNAL_CONTROLS, "Click or <- -> pages | Scroll or Up/Down | Esc to close");

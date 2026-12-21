@@ -58,6 +58,9 @@ public class EtTools {
 				.register();
 
 		FIRE_DRILL = EtApis.REGISTRATE.item("fire_drill", FlintAndSteelItem::new)
+				.model((context, provider) -> {
+					provider.generated(context::getEntry, provider.modLoc("item/tool/fire_drill"));
+				})
 				.properties((properties) -> {
 					return properties.durability(8);
 				})
@@ -85,7 +88,7 @@ public class EtTools {
 					return factory.apply(EtToolTiers.FLINT, properties);
 				})
 				.model((context, provider) -> {
-					provider.handheld(context::getEntry);
+					provider.handheld(context::getEntry, provider.modLoc("item/tool/" + path));
 				})
 				.properties((properties) -> {
 					return properties.attributes(DiggerItem.createAttributes(EtToolTiers.FLINT, damage, speed));

@@ -3,8 +3,6 @@
 build
 /build/classes/java/main/
 /.idea
-!/run/mods
-/run
 /run-data
 /src/generated/*
 /bin/
@@ -14,4 +12,16 @@ build
 /.graphflow
 /.manual-compile
 /clear
-/docs/
+
+# MC
+!/run/mods
+/run/*
+!/run/saves/
+/run/saves/*
+!/run/saves/Test/
+/run/saves/Test/session.lock
+/run/saves/Test/level.dat_old
+/run/saves/Test/playerdata/*.dat_old
+/run/saves/Test/data/mezz_config/server-id.txt
+/run/saves/Test/serverconfig/jei/jei-server.ini
+/run/saves/Test/serverconfig/readme.txt

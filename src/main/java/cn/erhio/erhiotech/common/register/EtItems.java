@@ -101,24 +101,38 @@ public class EtItems {
 				.register();
 
 		PLANT_FIBER = EtApis.REGISTRATE.item("plant_fiber", Item::new)
+				.model(materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Plant Fiber")
 				.register();
 
 		GRASS_ROPE = EtApis.REGISTRATE.item("grass_rope", Item::new)
+				.model(materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Grass Rope")
 				.register();
 
 		FLINT_FLAKE = EtApis.REGISTRATE.item("flint_flake", Item::new)
+				.model(materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Flint Flake")
 				.register();
 
 		FLINT_CHIPS = EtApis.REGISTRATE.item("flint_chips", Item::new)
+				.model(materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Flint Chips")
 				.register();
+	}
+
+	/**
+	 * 使用材料目录下的同名贴图生成物品模型
+	 * @return 材料模型生成器
+	 */
+	private static NonNullBiConsumer<DataGenContext<Item, Item>, RegistrateItemModelProvider> materialModel() {
+		return (context, provider) -> {
+			provider.generated(context::getEntry, provider.modLoc("item/material/" + provider.name(context::getEntry)));
+		};
 	}
 
 	/**

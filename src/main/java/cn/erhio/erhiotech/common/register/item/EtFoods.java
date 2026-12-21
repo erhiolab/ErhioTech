@@ -123,6 +123,9 @@ public class EtFoods {
 		);
 
 		return EtApis.REGISTRATE.item(path, Item::new)
+				.model((context, provider) -> {
+					provider.generated(context::getEntry, provider.modLoc("item/food/" + path));
+				})
 				.properties((properties) -> {
 					return properties.food(slice);
 				})
