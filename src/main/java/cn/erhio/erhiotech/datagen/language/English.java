@@ -21,8 +21,8 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addCreativeTab(EnglishLangProvider provider) {
-		provider.add(EtTranKeys.MAIN_TAB, "ErhioTech");
-		provider.add(EtTranKeys.TOOLS_TAB, "ErhioTech - Tools");
+		provider.add(EtTranKeys.MAIN_TAB, "Erhio Tech");
+		provider.add(EtTranKeys.TOOLS_TAB, "Erhio Tech - Tools");
 	}
 
 	/**

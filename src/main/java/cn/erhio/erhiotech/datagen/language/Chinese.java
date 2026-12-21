@@ -2,11 +2,16 @@ package cn.erhio.erhiotech.datagen.language;
 
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.ChineseLangProvider;
+import cn.erhio.erhiotech.api.register.builder.block.OreEntry;
+import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import cn.erhio.erhiotech.common.register.EtItems;
+import cn.erhio.erhiotech.common.register.block.OreBlocks;
 import cn.erhio.erhiotech.common.register.block.SurfaceBlocks;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import cn.erhio.erhiotech.tags.EtItemTags;
+import com.tterrag.registrate.util.entry.BlockEntry;
+import org.jetbrains.annotations.Nullable;
 
 public class Chinese {
 	public static void addTranslations(ChineseLangProvider provider) {
@@ -63,6 +68,36 @@ public class Chinese {
 		provider.addBlock(SurfaceBlocks.TWIG, "枯枝");
 		provider.addBlock(SurfaceBlocks.ROCK_FLINT, "地表燧石");
 		provider.addBlock(SurfaceBlocks.LOOSE_STONE, "地表石块");
+		addOre(provider, OreBlocks.TIN, "锡");
+	}
+
+	/**
+	 * 添加矿石方块名称
+	 *
+	 * @param provider 中文语言文件生成器
+	 * @param entry    矿石注册项
+	 * @param name     矿石名称
+	 */
+	private static void addOre(ChineseLangProvider provider, OreEntry entry, String name) {
+		addOreBlock(provider, entry.getStone(), name + "矿石");
+		addOreBlock(provider, entry.getDeepslate(), "深板岩" + name + "矿石");
+		addOreBlock(provider, entry.getNether(), "下界" + name + "矿石");
+		addOreBlock(provider, entry.getEnd(), "末地" + name + "矿石");
+	}
+
+	/**
+	 * 添加单个矿石方块名称
+	 *
+	 * @param provider 中文语言文件生成器
+	 * @param block    矿石方块
+	 * @param name     显示名称
+	 */
+	private static void addOreBlock(ChineseLangProvider provider, @Nullable BlockEntry<OreBlock> block, String name) {
+		if (block == null) {
+			return;
+		}
+
+		provider.addBlock(block, name);
 	}
 
 	/**
@@ -71,8 +106,8 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addCreativeTab(ChineseLangProvider provider) {
-		provider.add(EtTranKeys.MAIN_TAB, "ErhioTech");
-		provider.add(EtTranKeys.TOOLS_TAB, "ErhioTech - 工具");
+		provider.add(EtTranKeys.MAIN_TAB, "Erhio Tech");
+		provider.add(EtTranKeys.TOOLS_TAB, "Erhio Tech - 工具");
 	}
 
 	/**
