@@ -3,7 +3,8 @@
     "biomes": "#minecraft:is_overworld",
     "features": [
         "erhiotech:twig",
-        "erhiotech:rock_flint"
+        "erhiotech:rock_flint",
+        "erhiotech:loose_stone"
     ],
     "step": "vegetal_decoration"
 }

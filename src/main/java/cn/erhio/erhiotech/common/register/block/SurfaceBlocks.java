@@ -2,9 +2,10 @@ package cn.erhio.erhiotech.common.register.block;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.block.SurfaceResourceBlock;
+import cn.erhio.erhiotech.common.register.EtItems;
 import com.tterrag.registrate.util.entry.BlockEntry;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.SoundType;
 
 public class SurfaceBlocks {
@@ -18,9 +19,15 @@ public class SurfaceBlocks {
 	 */
 	public static final BlockEntry<SurfaceResourceBlock> ROCK_FLINT;
 
+	/**
+	 * 地表石块
+	 */
+	public static final BlockEntry<SurfaceResourceBlock> LOOSE_STONE;
+
 	static {
 		TWIG = surfaceResource("twig", Items.STICK, SoundType.WOOD);
 		ROCK_FLINT = surfaceResource("rock_flint", Items.FLINT, SoundType.STONE);
+		LOOSE_STONE = surfaceResource("loose_stone", () -> EtItems.COBBLESTONE_PIECE.get(), SoundType.STONE);
 	}
 
 	/**
@@ -30,7 +37,7 @@ public class SurfaceBlocks {
 	 * @param sound 方块音效
 	 * @return 地表资源注册项
 	 */
-	private static BlockEntry<SurfaceResourceBlock> surfaceResource(String path, Item resource, SoundType sound) {
+	private static BlockEntry<SurfaceResourceBlock> surfaceResource(String path, ItemLike resource, SoundType sound) {
 		return EtApis.REGISTRATE.block(path, (properties) -> {
 					return new SurfaceResourceBlock(properties, resource);
 				})

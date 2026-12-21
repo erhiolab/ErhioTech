@@ -11,6 +11,36 @@ import net.minecraft.world.item.Item;
  */
 public class EtItems {
 	/**
+	 * 圆石碎块
+	 */
+	public static final ItemEntry<Item> COBBLESTONE_PIECE;
+
+	/**
+	 * 安山岩碎块
+	 */
+	public static final ItemEntry<Item> ANDESITE_PIECE;
+
+	/**
+	 * 玄武岩碎块
+	 */
+	public static final ItemEntry<Item> BASALT_PIECE;
+
+	/**
+	 * 闪长岩碎块
+	 */
+	public static final ItemEntry<Item> DIORITE_PIECE;
+
+	/**
+	 * 花岗岩碎块
+	 */
+	public static final ItemEntry<Item> GRANITE_PIECE;
+
+	/**
+	 * 深板岩碎块
+	 */
+	public static final ItemEntry<Item> DEEPSLATE_PIECE;
+
+	/**
 	 * 植物纤维
 	 */
 	public static final ItemEntry<Item> PLANT_FIBER;
@@ -31,6 +61,30 @@ public class EtItems {
 	public static final ItemEntry<Item> FLINT_CHIPS;
 
 	static {
+		COBBLESTONE_PIECE = EtApis.REGISTRATE.item("cobblestone_piece", Item::new)
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.register();
+
+		ANDESITE_PIECE = EtApis.REGISTRATE.item("andesite_piece", Item::new)
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.register();
+
+		BASALT_PIECE = EtApis.REGISTRATE.item("basalt_piece", Item::new)
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.register();
+
+		DIORITE_PIECE = EtApis.REGISTRATE.item("diorite_piece", Item::new)
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.register();
+
+		GRANITE_PIECE = EtApis.REGISTRATE.item("granite_piece", Item::new)
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.register();
+
+		DEEPSLATE_PIECE = EtApis.REGISTRATE.item("deepslate_piece", Item::new)
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.register();
+
 		PLANT_FIBER = EtApis.REGISTRATE.item("plant_fiber", Item::new)
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.register();
