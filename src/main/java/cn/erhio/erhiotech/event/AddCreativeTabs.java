@@ -15,6 +15,7 @@ import java.util.List;
 public class AddCreativeTabs {
 	/**
 	 * 从创造模式和搜索页移除原版木质工具
+	 *
 	 * @param event 创造模式标签构建事件
 	 */
 	@SubscribeEvent

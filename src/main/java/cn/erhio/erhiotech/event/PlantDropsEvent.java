@@ -35,7 +35,6 @@ public class PlantDropsEvent {
 	 */
 	private static final float FIBER_CHANCE = 0.2F;
 
-
 	/**
 	 * 调整原木, 树叶和草丛的采集掉落
 	 *

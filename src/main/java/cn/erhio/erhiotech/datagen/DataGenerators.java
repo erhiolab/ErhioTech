@@ -10,17 +10,32 @@ import cn.erhio.erhiotech.datagen.tags.BlockTagsGen;
 import cn.erhio.erhiotech.datagen.tags.FluidTagsGen;
 import cn.erhio.erhiotech.datagen.tags.ItemTagsGen;
 import com.tterrag.registrate.providers.ProviderType;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import top.matcha.material_core.compat.ICheckModLoaded;
 
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class DataGenerators {
 	@SubscribeEvent
 	public static void onDatagen(GatherDataEvent event) {
+		stopKubeJSBackgroundThread();
+
+		DataGenerator generator = event.getGenerator();
+		PackOutput output = generator.getPackOutput();
+		ExistingFileHelper helper = event.getExistingFileHelper();
+		CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider();
+		boolean server = event.includeServer();
+	}
+
+	public static void addRegistrateProviders(GatherDataEvent event) {
 		Objects.requireNonNull(ChineseLangProvider.TYPE);
 		Objects.requireNonNull(EnglishLangProvider.TYPE);
 

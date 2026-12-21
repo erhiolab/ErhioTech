@@ -3,11 +3,11 @@
 	"package": "cn.erhio.erhiotech.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"CampfireBlockMixin",
-		"CampfireBlockEntityMixin"
+		"vanilla.CampfireBlockMixin",
+		"vanilla.CampfireBlockEntityMixin"
 	],
 	"client": [
-		"client.CampfireRendererMixin"
+		"vanilla.client.CampfireRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

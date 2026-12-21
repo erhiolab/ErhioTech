@@ -67,11 +67,12 @@ public class EtTools {
 
 	/**
 	 * 构建燧石工具, 共享采集限制, 耐久和修复材料
-	 * @param path 物品路径
+	 *
+	 * @param path    物品路径
 	 * @param factory 工具构造函数
-	 * @param damage 攻击伤害
-	 * @param speed 攻击速度修正
-	 * @param <T> 工具类型
+	 * @param damage  攻击伤害
+	 * @param speed   攻击速度修正
+	 * @param <T>     工具类型
 	 * @return 工具构建器
 	 */
 	private static <T extends DiggerItem> ItemBuilder<T, ?> flintTool(

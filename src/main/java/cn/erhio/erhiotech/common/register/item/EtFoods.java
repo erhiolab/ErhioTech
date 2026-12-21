@@ -106,6 +106,7 @@ public class EtFoods {
 
 	/**
 	 * 构建肉片, 沿用对应原版食物的食用效果
+	 *
 	 * @param path 物品路径
 	 * @param meat 整块肉的食物属性
 	 * @return 肉片构建器

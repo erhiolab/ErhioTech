@@ -30,6 +30,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public class StoneAgeEvent {
 	/**
 	 * 处理燧石打制, 点火与营火续燃
+	 *
 	 * @param event 玩家右键方块事件
 	 */
 	@SubscribeEvent
@@ -92,6 +93,7 @@ public class StoneAgeEvent {
 
 	/**
 	 * 判断岩石能否打制燧石
+	 *
 	 * @param state 方块状态
 	 * @return 是否支持打制
 	 */
@@ -103,8 +105,9 @@ public class StoneAgeEvent {
 
 	/**
 	 * 交付产物, 背包已满时落在玩家脚下
+	 *
 	 * @param player 玩家
-	 * @param stack 产物
+	 * @param stack  产物
 	 */
 	private static void give(Player player, ItemStack stack) {
 		if (!player.addItem(stack)) {

@@ -1,6 +1,9 @@
 package cn.erhio.erhiotech.common;
 
+import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.common.register.EtItems;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +21,7 @@ public class CampfireFuel {
 	/**
 	 * 点燃时记录熄灭时刻, 未点燃时记录已有燃料的刻数
 	 */
-	public static final String TIMER = "erhiotech:campfire_ticks";
+	public static final String TIMER = EtApis.loadResource("campfire_ticks").toString();
 
 	/**
 	 * 最大燃烧时长为一个完整的游戏昼夜
@@ -27,6 +30,7 @@ public class CampfireFuel {
 
 	/**
 	 * 计算单个燃料提供的时间
+	 *
 	 * @param stack 燃料
 	 * @return 秒数
 	 */
@@ -48,11 +52,12 @@ public class CampfireFuel {
 
 	/**
 	 * 获取剩余燃料
+	 *
 	 * @param fire 篝火
 	 * @return 剩余游戏刻数
 	 */
 	public static long remaining(CampfireBlockEntity fire) {
-		var data = fire.getPersistentData();
+		CompoundTag data = fire.getPersistentData();
 		if (!data.contains(TIMER)) {
 			return 30 * 20;
 		}
@@ -62,6 +67,7 @@ public class CampfireFuel {
 
 	/**
 	 * 将剩余燃料转换为分秒显示, 不足一秒时向上取整
+	 *
 	 * @param fire 营火
 	 * @return 两位分钟和两位秒数
 	 */
@@ -74,7 +80,8 @@ public class CampfireFuel {
 
 	/**
 	 * 投入燃料, 熄灭时用负值存放待点燃的刻数
-	 * @param fire 篝火
+	 *
+	 * @param fire    篝火
 	 * @param seconds 增加的秒数
 	 * @return 是否消耗燃料
 	 */
@@ -90,14 +97,15 @@ public class CampfireFuel {
 
 	/**
 	 * 点燃有燃料的篝火
-	 * @param fire 篝火
+	 *
+	 * @param fire   篝火
 	 * @param player 玩家
 	 * @return 是否点燃成功
 	 */
 	public static boolean ignite(CampfireBlockEntity fire, Player player) {
 		long ticks = remaining(fire);
 		if (ticks == 0) {
-			player.displayClientMessage(Component.translatable("message.erhiotech.needs_fuel"), true);
+			player.displayClientMessage(Component.translatable(EtTranKeys.MESSAGE_NEEDS_FUEL), true);
 			return false;
 		}
 		Level level = fire.getLevel();
@@ -108,6 +116,7 @@ public class CampfireFuel {
 
 	/**
 	 * 处理自然燃尽和其他方式点火
+	 *
 	 * @param fire 篝火
 	 * @return 是否继续烹饪
 	 */
@@ -129,6 +138,7 @@ public class CampfireFuel {
 
 	/**
 	 * 铲灭或浸水后暂停消耗剩余燃料
+	 *
 	 * @param fire 篝火
 	 */
 	public static void pause(CampfireBlockEntity fire) {
@@ -139,7 +149,8 @@ public class CampfireFuel {
 
 	/**
 	 * 持久化计时并通知客户端
-	 * @param fire 篝火
+	 *
+	 * @param fire  篝火
 	 * @param timer 计时值
 	 */
 	private static void save(CampfireBlockEntity fire, long timer) {

@@ -1,5 +1,6 @@
 package cn.erhio.erhiotech.common.register;
 
+import cn.erhio.erhiotech.api.EtTranKeys;
 import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 
@@ -11,9 +12,9 @@ public class EtKeyMapping {
 
 	static {
 		OPEN = new KeyMapping(
-				"key.erhiotech.journal",
+				EtTranKeys.KEY_JOURNAL,
 				GLFW.GLFW_KEY_J,
-				"key.categories.erhiotech"
+				EtTranKeys.KEY_CATEGORY
 		);
 	}
 }

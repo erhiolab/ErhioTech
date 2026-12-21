@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.mixin.client;
+package cn.erhio.erhiotech.mixin.vanilla.client;
 
 import cn.erhio.erhiotech.common.CampfireFuel;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -27,13 +27,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CampfireRendererMixin {
 	/**
 	 * 在附近燃烧的篝火上方绘制剩余时间
-	 * @param fire 篝火
+	 *
+	 * @param fire        篝火
 	 * @param partialTick 部分游戏刻
-	 * @param pose 姿态矩阵
-	 * @param buffers 渲染缓冲
-	 * @param light 光照
-	 * @param overlay 叠加层
-	 * @param callback 渲染回调
+	 * @param pose        姿态矩阵
+	 * @param buffers     渲染缓冲
+	 * @param light       光照
+	 * @param overlay     叠加层
+	 * @param callback    渲染回调
 	 */
 	@Inject(method = "render(Lnet/minecraft/world/level/block/entity/CampfireBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V", at = @At("TAIL"))
 	private void erhiotech$renderTime(CampfireBlockEntity fire, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay, CallbackInfo callback) {

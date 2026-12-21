@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.common.register;
 
 import cn.erhio.erhiotech.ErhioTech;
+import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -25,14 +26,14 @@ public class EtCreativeTabs {
 
 		MAIN = TABS.register("main", () -> {
 			return CreativeModeTab.builder()
-					.title(Component.translatable("itemGroup.%s.main".formatted(ErhioTech.MODID)))
+					.title(Component.translatable(EtTranKeys.MAIN_TAB))
 					.icon(Items.FLINT::getDefaultInstance)
 					.build();
 		});
 
 		TOOLS = TABS.register("tools", () -> {
 			return CreativeModeTab.builder()
-					.title(Component.translatable("itemGroup.%s.tools".formatted(ErhioTech.MODID)))
+					.title(Component.translatable(EtTranKeys.TOOLS_TAB))
 					.icon(EtTools.FLINT_PICKAXE::asStack)
 					.build();
 		});

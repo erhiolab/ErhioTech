@@ -45,9 +45,10 @@ public class SurfaceBlocks {
 
 	/**
 	 * 注册可拾取的地表资源, 不创建对应的方块物品
-	 * @param path 方块路径
+	 *
+	 * @param path     方块路径
 	 * @param resource 拾取物品
-	 * @param sound 方块音效
+	 * @param sound    方块音效
 	 * @return 地表资源注册项
 	 */
 	private static BlockBuilder<SurfaceResourceBlock, ?> surfaceResource(String path, ItemLike resource, SoundType sound) {

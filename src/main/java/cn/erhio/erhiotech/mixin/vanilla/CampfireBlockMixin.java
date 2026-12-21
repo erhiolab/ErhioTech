@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.mixin;
+package cn.erhio.erhiotech.mixin.vanilla;
 
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Blocks;
@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CampfireBlockMixin {
 	/**
 	 * 普通篝火放置时不自动点燃
-	 * @param context 放置上下文
+	 *
+	 * @param context  放置上下文
 	 * @param callback 放置状态
 	 */
 	@Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)

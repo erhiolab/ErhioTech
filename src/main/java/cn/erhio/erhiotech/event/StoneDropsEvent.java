@@ -43,6 +43,7 @@ public class StoneDropsEvent {
 
 	/**
 	 * 将燧石镐采集的普通岩石掉落替换为同种碎块
+	 *
 	 * @param event 方块掉落事件
 	 */
 	@SubscribeEvent

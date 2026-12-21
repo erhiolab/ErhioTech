@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
+import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.common.EngineeringJournal;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
@@ -35,8 +36,8 @@ public class JournalEvent {
 			CompoundTag data = EngineeringJournal.progress(player);
 			if (!data.getBoolean(INTRO)) {
 				data.putBoolean(INTRO, true);
-				player.sendSystemMessage(Component.translatable("journal.erhiotech.signal").withStyle(ChatFormatting.GOLD));
-				player.sendSystemMessage(Component.translatable("journal.erhiotech.hint", Component.keybind("key.erhiotech.journal")));
+				player.sendSystemMessage(Component.translatable(EtTranKeys.JOURNAL_SIGNAL).withStyle(ChatFormatting.GOLD));
+				player.sendSystemMessage(Component.translatable(EtTranKeys.JOURNAL_HINT, Component.keybind(EtTranKeys.KEY_JOURNAL)));
 			}
 		}
 	}

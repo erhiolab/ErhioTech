@@ -1,15 +1,36 @@
 package cn.erhio.erhiotech.client;
 
 import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.common.EngineeringJournal;
 import cn.erhio.erhiotech.common.register.EtKeyMapping;
 import com.ibm.icu.text.BreakIterator;
+import com.lowdragmc.lowdraglib2.gui.holder.ModularUIScreen;
+import com.lowdragmc.lowdraglib2.gui.texture.ColorRectTexture;
+import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
+import com.lowdragmc.lowdraglib2.gui.texture.ItemStackTexture;
+import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
+import com.lowdragmc.lowdraglib2.gui.ui.UI;
+import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
+import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
+import com.lowdragmc.lowdraglib2.gui.ui.elements.TextElement;
+import com.lowdragmc.lowdraglib2.gui.ui.event.HoverTooltips;
+import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent;
+import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
+import com.lowdragmc.lowdraglib2.gui.ui.rendering.GUIContext;
+import com.lowdragmc.lowdraglib2.math.Size;
+import dev.vfyjxf.taffy.style.TaffyPosition;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import org.lwjgl.glfw.GLFW;
 
@@ -18,7 +39,7 @@ import java.util.*;
 /**
  * @author Erhai_lake
  */
-public class JournalScreen extends Screen {
+public class JournalScreen extends ModularUIScreen {
 	/**
 	 * 当前界面宽度下已排版的正文
 	 */
@@ -27,17 +48,32 @@ public class JournalScreen extends Screen {
 	/**
 	 * 本地阅读位置
 	 */
-	private static final String BOOKMARK = "erhiotech:journal_bookmark";
+	private static final String BOOKMARK = EtApis.loadResource("journal_bookmark").toString();
 
 	/**
 	 * 本地正文滚动位置
 	 */
-	private static final String OFFSET = "erhiotech:journal_scroll";
+	private static final String OFFSET = EtApis.loadResource("journal_scroll").toString();
 
 	/**
 	 * 章节列表
 	 */
 	private static final EngineeringJournal.Entry[] ENTRIES = EngineeringJournal.Entry.values();
+
+	/**
+	 * 界面元素树根
+	 */
+	private final UIElement root;
+
+	/**
+	 * 正文内容容器
+	 */
+	private UIElement content;
+
+	/**
+	 * 正文滚动条
+	 */
+	private UIElement scrollbar;
 
 	/**
 	 * 手记左边界
@@ -80,24 +116,50 @@ public class JournalScreen extends Screen {
 	private int maxScroll;
 
 	/**
-	 * 当前悬停物品
-	 */
-	private ItemStack hovered = ItemStack.EMPTY;
-
-	/**
 	 * 打开工程手记
 	 */
 	public JournalScreen() {
-		super(Component.translatable("journal.erhiotech.title"));
+		this(new UIElement());
+	}
+
+	/**
+	 * 用指定的根元素创建界面
+	 *
+	 * @param root 界面元素树根
+	 */
+	private JournalScreen(UIElement root) {
+		super(createModularUI(root), Component.translatable(EtTranKeys.JOURNAL_TITLE));
+		this.root = root;
+		this.root.addEventListener(UIEvents.MOUSE_WHEEL, this::onMouseWheel);
+	}
+
+	/**
+	 * 创建铺满屏幕的手记界面
+	 *
+	 * @param root 界面元素树根
+	 * @return 模块化界面
+	 */
+	private static ModularUI createModularUI(UIElement root) {
+		return ModularUI.of(UI.of(root, JournalScreen::screenSize));
+	}
+
+	/**
+	 * 让根元素铺满整个界面
+	 *
+	 * @param screen 界面尺寸
+	 * @return 根元素尺寸
+	 */
+	private static Size screenSize(Size screen) {
+		return Size.of(screen.getWidth(), screen.getHeight());
 	}
 
 	/**
 	 * 根据界面缩放计算双栏布局
 	 */
 	@Override
-	protected void init() {
+	public void init() {
 		paragraphs.clear();
-		var data = minecraft.player.getPersistentData();
+		CompoundTag data = minecraft.player.getPersistentData();
 		page = Math.clamp(data.getInt(BOOKMARK), 0, ENTRIES.length);
 		scroll = Math.max(0, data.getInt(OFFSET));
 		left = Math.max(6, (width - 490) / 2);
@@ -105,6 +167,8 @@ public class JournalScreen extends Screen {
 		column = left + 106;
 		top = Math.max(6, (height - 298) / 2) + 32;
 		bottom = height - top + 10;
+		build();
+		super.init();
 	}
 
 	/**
@@ -113,7 +177,7 @@ public class JournalScreen extends Screen {
 	@Override
 	public void removed() {
 		if (minecraft.player != null) {
-			var data = minecraft.player.getPersistentData();
+			CompoundTag data = minecraft.player.getPersistentData();
 			data.putInt(BOOKMARK, page);
 			data.putInt(OFFSET, scroll);
 		}
@@ -121,105 +185,222 @@ public class JournalScreen extends Screen {
 	}
 
 	/**
-	 * 获取章节名称
-	 * @param index 章节序号
-	 * @return 章节键
-	 */
-	private String chapter(int index) {
-		return "journal.erhiotech." + (index == 0 ? "landing" : ENTRIES[index - 1].id);
-	}
-
-	/**
-	 * 绘制目录, 正文和配方
-	 * @param graphics 绘图上下文
-	 * @param mouseX 鼠标横坐标
-	 * @param mouseY 鼠标纵坐标
+	 * 还原原版界面的背景绘制
+	 *
+	 * @param graphics    绘图上下文
+	 * @param mouseX      鼠标横坐标
+	 * @param mouseY      鼠标纵坐标
 	 * @param partialTick 部分游戏刻
 	 */
 	@Override
-	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-		super.render(graphics, mouseX, mouseY, partialTick);
-		var journal = EngineeringJournal.read(minecraft.player);
-		hovered = ItemStack.EMPTY;
-		graphics.fill(left - 1, top - 33, right + 1, bottom + 23, 0xFF89704C);
-		graphics.fill(left, top - 32, right, bottom + 22, 0xFF192C30);
-		graphics.fill(column, top, right, bottom, 0xFFF2E6C8);
-		graphics.fill(left, top - 2, right, top, 0xFFC59951);
-		graphics.renderItem(Items.WRITABLE_BOOK.getDefaultInstance(), left + 7, top - 25);
-		graphics.drawString(font, title, left + 29, top - 20, 0xFFFFD388, false);
-		String progress = Integer.bitCount(journal.entries()) + " / " + ENTRIES.length;
-		graphics.drawString(font, progress, right - 32 - font.width(progress), top - 20, 0xFFADDDD1, false);
-		graphics.drawString(font, "x", right - 15, top - 20, 0xFFFFFFFF, false);
+	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		if (minecraft.level == null) {
+			renderPanorama(graphics, partialTick);
+		}
+		renderBlurredBackground(partialTick);
+		renderMenuBackground(graphics);
+	}
 
+	/**
+	 * 阅读时暂停游戏
+	 *
+	 * @return 始终暂停
+	 */
+	@Override
+	public boolean isPauseScreen() {
+		return true;
+	}
+
+	/**
+	 * 生成整页手记的元素树
+	 */
+	private void build() {
+		EngineeringJournal journal = EngineeringJournal.read(minecraft.player);
+		String progress = Integer.bitCount(journal.entries()) + " / " + ENTRIES.length;
+		root.clearAllChildren();
+		content = null;
+		scrollbar = null;
+		UIElement paper = createPaper();
+		root.addChildren(
+				rect(left - 1, top - 33, right - left + 2, bottom - top + 56, 0xFF89704C),
+				rect(left, top - 32, right - left, bottom - top + 54, 0xFF192C30),
+				paper,
+				rect(left, top - 2, right - left, 2, 0xFFC59951),
+				createBook(),
+				label(left + 29, top - 20, title, 0xFFFFD388),
+				label(right - 32 - font.width(progress), top - 20, Component.literal(progress), 0xFFADDDD1),
+				createClose()
+		);
+		createDirectory(journal);
+		int contentBottom = createContent(paper, journal);
+		maxScroll = Math.max(0, contentBottom + 4 - (bottom - top));
+		scroll = Math.min(scroll, maxScroll);
+		if (maxScroll > 0) {
+			scrollbar = rect(right - 4, top, 3, 10, 0xFF976D38);
+			root.addChild(scrollbar);
+		}
+		root.addChild(label(left + 9, bottom + 7, Component.translatable(EtTranKeys.JOURNAL_CONTROLS), 0xFFB9D4CA));
+		applyScroll();
+	}
+
+	/**
+	 * 生成裁掉溢出内容的正文纸面
+	 *
+	 * @return 纸面元素
+	 */
+	private UIElement createPaper() {
+		UIElement paper = new UIElement();
+		paper.layout((layout) -> {
+			layout.positionType(TaffyPosition.ABSOLUTE);
+			layout.left(column);
+			layout.top(top);
+			layout.width(right - column);
+			layout.height(bottom - top);
+		});
+		paper.style((style) -> {
+			style.background(new ColorRectTexture(0xFFF2E6C8));
+			style.overflowVisible(false);
+		});
+		return paper;
+	}
+
+	/**
+	 * 生成标题旁的手记图标
+	 *
+	 * @return 图标元素
+	 */
+	private UIElement createBook() {
+		UIElement book = new UIElement();
+		book.layout((layout) -> {
+			layout.positionType(TaffyPosition.ABSOLUTE);
+			layout.left(left + 7);
+			layout.top(top - 25);
+			layout.width(16);
+			layout.height(16);
+		});
+		book.style((style) -> {
+			style.background(new ItemStackTexture(Items.WRITABLE_BOOK.getDefaultInstance()));
+		});
+		book.setAllowHitTest(false);
+		return book;
+	}
+
+	/**
+	 * 生成关闭按钮
+	 *
+	 * @return 关闭按钮元素
+	 */
+	private UIElement createClose() {
+		UIElement close = new UIElement();
+		close.layout((layout) -> {
+			layout.positionType(TaffyPosition.ABSOLUTE);
+			layout.left(right - 24);
+			layout.top(top - 32);
+			layout.width(24);
+			layout.height(32);
+		});
+		close.addChild(label(9, 12, Component.literal("x"), 0xFFFFFFFF));
+		close.addEventListener(UIEvents.CLICK, (event) -> {
+			if (event.button == 0) {
+				onClose();
+			}
+		});
+		return close;
+	}
+
+	/**
+	 * 生成章节目录
+	 *
+	 * @param journal 当前手记
+	 */
+	private void createDirectory(EngineeringJournal journal) {
 		int row = (bottom - top) / (ENTRIES.length + 1);
+		int half = row / 2;
 		for (int i = 0; i <= ENTRIES.length; i++) {
+			int index = i;
 			int y = top + i * row;
 			boolean active = i == page;
 			boolean marked = i == 0 || journal.has(ENTRIES[i - 1]);
-			if (active || (mouseX >= left && mouseX < column && mouseY >= y && mouseY < y + row)) {
-				graphics.fill(left, y, column, y + row, active ? 0xFF355354 : 0xFF294346);
-			}
+			ChapterRow entry = new ChapterRow(active);
+			entry.layout((layout) -> {
+				layout.positionType(TaffyPosition.ABSOLUTE);
+				layout.left(left);
+				layout.top(y);
+				layout.width(column - left);
+				layout.height(row);
+			});
 			if (active) {
-				graphics.fill(left, y, left + 2, y + row, 0xFFFFC66B);
+				entry.addChild(rect(0, 0, 2, row, 0xFFFFC66B));
 			}
-			int center = y + row / 2;
-			graphics.fill(left + 7, center - 2, left + 11, center + 2, marked ? 0xFFFFC66B : 0xFF637C7C);
-			graphics.drawString(font, Component.translatable(chapter(i) + ".title"), left + 16, center - 4, active ? 0xFFFFDC9C : 0xFFDAE8DE, false);
-		}
-
-		String key = chapter(page);
-		graphics.enableScissor(column, top, right, bottom);
-		int y = top + 11 - scroll;
-		graphics.drawString(font, Component.translatable(key + ".title"), column + 12, y, 0xFF8B451F, false);
-		y += 15;
-		graphics.fill(column + 12, y, right - 12, y + 1, 0xFFC3A777);
-		y += 9;
-		if (page == 0 || journal.has(ENTRIES[page - 1])) {
-			y = paragraph(graphics, key + ".story", y, 0xFF423728);
-		}
-		if (page != 0) {
-			y = paragraph(graphics, "journal.erhiotech.guide", y, 0xFF166057);
-		}
-		y = paragraph(graphics, key + ".guide", y, 0xFF302C25);
-		if (page > 0) {
-			for (String recipe : recipes(ENTRIES[page - 1])) {
-				y = recipe(graphics, recipe, y, mouseX, mouseY);
-			}
-		}
-		graphics.disableScissor();
-		int visible = bottom - top;
-		maxScroll = Math.max(0, y + scroll + 4 - bottom);
-		scroll = Math.min(scroll, maxScroll);
-		if (maxScroll > 0) {
-			int bar = Math.max(10, visible * visible / (visible + maxScroll));
-			int start = top + scroll * (visible - bar) / maxScroll;
-			graphics.fill(right - 4, start, right - 1, start + bar, 0xFF976D38);
-		}
-		graphics.drawString(font, Component.translatable("journal.erhiotech.controls"), left + 9, bottom + 7, 0xFFB9D4CA, false);
-		if (!hovered.isEmpty()) {
-			graphics.renderTooltip(font, hovered, mouseX, mouseY);
+			entry.addChildren(
+					rect(7, half - 2, 4, 4, marked ? 0xFFFFC66B : 0xFF637C7C),
+					label(16, half - 4, Component.translatable(chapter(i) + ".title"), active ? 0xFFFFDC9C : 0xFFDAE8DE)
+			);
+			entry.addEventListener(UIEvents.CLICK, (event) -> {
+				if (event.button == 0) {
+					select(index);
+				}
+			});
+			root.addChild(entry);
 		}
 	}
 
 	/**
-	 * 自动换行显示段落
-	 * @param graphics 绘图上下文
-	 * @param key 翻译键
-	 * @param y 起始位置
-	 * @param color 字体颜色
-	 * @return 下一段的纵坐标
+	 * 生成正文内容
+	 *
+	 * @param paper   正文纸面
+	 * @param journal 当前手记
+	 * @return 正文底部的纵向位置
 	 */
-	private int paragraph(GuiGraphics graphics, String key, int y, int color) {
-		String text = Component.translatable(key).getString();
-		for (String line : paragraphs.computeIfAbsent(text, this::wrap)) {
-			graphics.drawString(font, line, column + 12, y, color, false);
-			y += font.lineHeight + 3;
+	private int createContent(UIElement paper, EngineeringJournal journal) {
+		content = new UIElement();
+		content.layout((layout) -> {
+			layout.positionType(TaffyPosition.ABSOLUTE);
+			layout.left(0);
+			layout.top(-scroll);
+			layout.width(right - column);
+		});
+		paper.addChild(content);
+		String key = chapter(page);
+		int y = 11;
+		content.addChild(label(12, y, Component.translatable(key + ".title"), 0xFF8B451F));
+		y += 15;
+		content.addChild(rect(12, y, right - column - 24, 1, 0xFFC3A777));
+		y += 9;
+		if (page == 0 || journal.has(ENTRIES[page - 1])) {
+			y = paragraph(content, key + ".story", y, 0xFF423728);
 		}
-		return y + 8;
+		if (page != 0) {
+			y = paragraph(content, EtTranKeys.JOURNAL_GUIDE, y, 0xFF166057);
+		}
+		y = paragraph(content, key + ".guide", y, 0xFF302C25);
+		if (page > 0) {
+			for (String name : recipes(ENTRIES[page - 1])) {
+				y = recipe(content, name, y);
+			}
+		}
+		return y;
+	}
+
+	/**
+	 * 生成自动换行的段落文本
+	 *
+	 * @param parent 段落容器
+	 * @param key    翻译键
+	 * @param y      起始纵向位置
+	 * @param color  字体颜色
+	 * @return 下一段的纵向位置
+	 */
+	private int paragraph(UIElement parent, String key, int y, int color) {
+		List<String> lines = paragraphs.computeIfAbsent(Component.translatable(key).getString(), this::wrap);
+		int step = font.lineHeight + 3;
+		parent.addChild(text(12, y, Component.literal(String.join("\n", lines)), color, right - column - 24, lines.size() * step - 3, 3));
+		return y + lines.size() * step + 8;
 	}
 
 	/**
 	 * 按实际字宽寻找断行位置, 保留原文中的空行
+	 *
 	 * @param text 已翻译的正文
 	 * @return 排版后的各行
 	 */
@@ -257,6 +438,7 @@ public class JournalScreen extends Screen {
 
 	/**
 	 * 列出当前章节的示例配方
+	 *
 	 * @param entry 工程节点
 	 * @return 配方标识列表
 	 */
@@ -272,106 +454,110 @@ public class JournalScreen extends Screen {
 	}
 
 	/**
-	 * 从同步配方绘制合成格
-	 * @param graphics 绘图上下文
-	 * @param name 配方标识
-	 * @param y 起始位置
-	 * @param mouseX 鼠标横坐标
-	 * @param mouseY 鼠标纵坐标
-	 * @return 下一行纵坐标
+	 * 从同步配方生成合成格展示
+	 *
+	 * @param parent 正文容器
+	 * @param name   配方标识
+	 * @param y      起始纵向位置
+	 * @return 下一行的纵向位置
 	 */
-	private int recipe(GuiGraphics graphics, String name, int y, int mouseX, int mouseY) {
+	private int recipe(UIElement parent, String name, int y) {
 		ResourceLocation id = name.contains(":") ? ResourceLocation.parse(name) : EtApis.loadResource(name);
-		var holder = minecraft.level.getRecipeManager().byKey(id);
+		Optional<RecipeHolder<?>> holder = minecraft.level.getRecipeManager().byKey(id);
 		if (holder.isEmpty()) {
 			return y;
 		}
-		var recipe = holder.get().value();
-		var ingredients = recipe.getIngredients();
+		Recipe<?> recipe = holder.get().value();
+		List<Ingredient> ingredients = recipe.getIngredients();
 		int columns = recipe instanceof ShapedRecipe shaped ? shaped.getWidth() : 2;
 		int rows = (ingredients.size() + columns - 1) / columns;
-		int x = column + 12;
 		ItemStack output = recipe.getResultItem(minecraft.level.registryAccess());
-		graphics.drawString(font, output.getHoverName(), x, y, 0xFF78441F, false);
+		parent.addChild(label(12, y, output.getHoverName(), 0xFF78441F));
 		y += 13;
 		for (int i = 0; i < ingredients.size(); i++) {
-			var choices = ingredients.get(i).getItems();
+			ItemStack[] choices = ingredients.get(i).getItems();
 			ItemStack stack = choices.length == 0 ? ItemStack.EMPTY : choices[0];
-			slot(graphics, stack, x + i % columns * 19, y + i / columns * 19, mouseX, mouseY);
+			parent.addChild(slot(12 + i % columns * 19, y + i / columns * 19, stack));
 		}
 		int center = y + (rows - 1) * 19 / 2;
-		graphics.drawString(font, "→", x + 65, center + 5, 0xFF78441F, false);
-		slot(graphics, output, x + 84, center, mouseX, mouseY);
+		parent.addChild(label(12 + 65, center + 5, Component.literal("→"), 0xFF78441F));
+		parent.addChild(slot(12 + 84, center, output));
 		return y + rows * 19 + 10;
 	}
 
 	/**
-	 * 绘制物品和数量并记录悬停目标
-	 * @param graphics 绘图上下文
+	 * 生成展示物品的方格
+	 *
+	 * @param x     格子横坐标
+	 * @param y     格子纵坐标
 	 * @param stack 物品
-	 * @param x 格子横坐标
-	 * @param y 格子纵坐标
-	 * @param mouseX 鼠标横坐标
-	 * @param mouseY 鼠标纵坐标
+	 * @return 物品格元素
 	 */
-	private void slot(GuiGraphics graphics, ItemStack stack, int x, int y, int mouseX, int mouseY) {
-		graphics.fill(x, y, x + 18, y + 18, 0xFFCEBA94);
-		if (!stack.isEmpty()) {
-			graphics.renderItem(stack, x + 1, y + 1);
-			graphics.renderItemDecorations(font, stack, x + 1, y + 1);
-			if (mouseY >= top && mouseY < bottom && mouseX >= x && mouseX < x + 18 && mouseY >= y && mouseY < y + 18) {
-				hovered = stack;
-			}
-		}
+	private ItemSlot slot(int x, int y, ItemStack stack) {
+		ItemSlot slot = new JournalSlot();
+		slot.layout((layout) -> {
+			layout.positionType(TaffyPosition.ABSOLUTE);
+			layout.left(x);
+			layout.top(y);
+		});
+		slot.style((style) -> {
+			style.background(new ColorRectTexture(0xFFCEBA94));
+		});
+		slot.slotStyle((style) -> {
+			style.hoverOverlay(IGuiTexture.EMPTY);
+		});
+		slot.setItem(stack);
+		return slot;
 	}
 
 	/**
 	 * 切换章节并回到页首
+	 *
 	 * @param index 目标章节
 	 */
 	private void select(int index) {
 		page = Math.clamp(index, 0, ENTRIES.length);
 		scroll = 0;
+		build();
 	}
 
 	/**
-	 * 处理目录与关闭按钮
-	 * @param x 鼠标横坐标
-	 * @param y 鼠标纵坐标
-	 * @param button 鼠标按键
-	 * @return 是否处理点击
+	 * 同步滚动后的正文与滚动条位置
 	 */
-	@Override
-	public boolean mouseClicked(double x, double y, int button) {
-		if (button == 0 && x >= left && x < column && y >= top && y < bottom) {
-			select((int) (y - top) / ((bottom - top) / (ENTRIES.length + 1)));
-			return true;
+	private void applyScroll() {
+		if (content == null) {
+			return;
 		}
-		if (button == 0 && x >= right - 24 && x <= right && y >= top - 32 && y < top) {
-			onClose();
-			return true;
+		content.layout((layout) -> {
+			layout.top(-scroll);
+		});
+		if (scrollbar == null) {
+			return;
 		}
-		return super.mouseClicked(x, y, button);
+		int visible = bottom - top;
+		int bar = Math.max(10, visible * visible / (visible + maxScroll));
+		int start = top + scroll * (visible - bar) / maxScroll;
+		scrollbar.layout((layout) -> {
+			layout.top(start);
+			layout.height(bar);
+		});
 	}
 
 	/**
-	 * 滚动正文
-	 * @param x 鼠标横坐标
-	 * @param y 鼠标纵坐标
-	 * @param horizontal 水平滚动量
-	 * @param vertical 垂直滚动量
-	 * @return 是否处理滚动
+	 * 滚轮控制正文滚动
+	 *
+	 * @param event 滚轮事件
 	 */
-	@Override
-	public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-		scroll = Math.clamp(scroll - (int) (vertical * 24), 0, maxScroll);
-		return true;
+	private void onMouseWheel(UIEvent event) {
+		scroll = Math.clamp(scroll - (int) (event.deltaY * 24), 0, maxScroll);
+		applyScroll();
 	}
 
 	/**
 	 * 处理键盘翻页和关闭操作
-	 * @param key 按键
-	 * @param scan 扫描码
+	 *
+	 * @param key       按键
+	 * @param scan      扫描码
 	 * @param modifiers 修饰键
 	 * @return 是否处理按键
 	 */
@@ -383,9 +569,168 @@ public class JournalScreen extends Screen {
 			select(page + (key == GLFW.GLFW_KEY_LEFT ? -1 : 1));
 		} else if (key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_DOWN) {
 			scroll = Math.clamp(scroll + (key == GLFW.GLFW_KEY_UP ? -24 : 24), 0, maxScroll);
+			applyScroll();
 		} else {
 			return super.keyPressed(key, scan, modifiers);
 		}
 		return true;
+	}
+
+	/**
+	 * 获取章节名称
+	 *
+	 * @param index 章节序号
+	 * @return 章节键
+	 */
+	private String chapter(int index) {
+		return EtTranKeys.journalKey(index == 0 ? "landing" : ENTRIES[index - 1].id);
+	}
+
+	/**
+	 * 生成纯色矩形元素
+	 *
+	 * @param x      横坐标
+	 * @param y      纵坐标
+	 * @param width  宽度
+	 * @param height 高度
+	 * @param color  颜色
+	 * @return 矩形元素
+	 */
+	private UIElement rect(int x, int y, int width, int height, int color) {
+		UIElement element = new UIElement();
+		element.layout((layout) -> {
+			layout.positionType(TaffyPosition.ABSOLUTE);
+			layout.left(x);
+			layout.top(y);
+			layout.width(width);
+			layout.height(height);
+		});
+		element.style((style) -> {
+			style.background(new ColorRectTexture(color));
+		});
+		element.setAllowHitTest(false);
+		return element;
+	}
+
+	/**
+	 * 生成文本元素
+	 *
+	 * @param x         横坐标
+	 * @param y         纵坐标
+	 * @param text      文本
+	 * @param color     颜色
+	 * @param width     宽度
+	 * @param height    高度
+	 * @param lineSpace 行间距
+	 * @return 文本元素
+	 */
+	private TextElement text(int x, int y, Component text, int color, int width, int height, int lineSpace) {
+		TextElement element = new JournalText();
+		element.setText(text);
+		element.textStyle((style) -> {
+			style.textColor(color);
+			style.textShadow(false);
+			style.fontSize(font.lineHeight);
+			style.lineSpacing(lineSpace);
+		});
+		element.layout((layout) -> {
+			layout.positionType(TaffyPosition.ABSOLUTE);
+			layout.left(x);
+			layout.top(y);
+			layout.width(width);
+			layout.height(height);
+		});
+		element.setAllowHitTest(false);
+		return element;
+	}
+
+	/**
+	 * 生成单行文本元素
+	 *
+	 * @param x     横坐标
+	 * @param y     纵坐标
+	 * @param text  文本
+	 * @param color 颜色
+	 * @return 文本元素
+	 */
+	private TextElement label(int x, int y, Component text, int color) {
+		return text(x, y, text, color, font.width(text), font.lineHeight, 0);
+	}
+
+	/**
+	 * 保持原版字体与字宽的文本
+	 */
+	private static class JournalText extends TextElement {
+		/**
+		 * 获取原版字体
+		 *
+		 * @return 原版字体
+		 */
+		@Override
+		public Font getFont() {
+			return Minecraft.getInstance().font;
+		}
+	}
+
+	/**
+	 * 目录行, 按悬停状态切换底色
+	 */
+	private static class ChapterRow extends UIElement {
+		/**
+		 * 当前章节底色
+		 */
+		private static final IGuiTexture ACTIVE_TEXTURE = new ColorRectTexture(0xFF355354);
+
+		/**
+		 * 悬停底色
+		 */
+		private static final IGuiTexture HOVER_TEXTURE = new ColorRectTexture(0xFF294346);
+
+		/**
+		 * 是否为当前章节
+		 */
+		private final boolean active;
+
+		/**
+		 * 创建目录行
+		 *
+		 * @param active 是否为当前章节
+		 */
+		private ChapterRow(boolean active) {
+			this.active = active;
+		}
+
+		/**
+		 * 按当前章节与悬停状态绘制底色
+		 *
+		 * @param guiContext 界面绘制上下文
+		 */
+		@Override
+		public void drawBackgroundTexture(GUIContext guiContext) {
+			if (active) {
+				guiContext.drawTexture(ACTIVE_TEXTURE, getPositionX(), getPositionY(), getSizeWidth(), getSizeHeight());
+			} else if (isHover()) {
+				guiContext.drawTexture(HOVER_TEXTURE, getPositionX(), getPositionY(), getSizeWidth(), getSizeHeight());
+			}
+		}
+	}
+
+	/**
+	 * 物品格, 悬停提示沿用原版字体
+	 */
+	private static class JournalSlot extends ItemSlot {
+		/**
+		 * 改用原版字体绘制悬停提示
+		 *
+		 * @return 悬停提示
+		 */
+		@Override
+		public HoverTooltips collectHoverTooltips() {
+			HoverTooltips tooltips = super.collectHoverTooltips();
+			if (tooltips == null) {
+				return null;
+			}
+			return tooltips.font(Minecraft.getInstance().font);
+		}
 	}
 }

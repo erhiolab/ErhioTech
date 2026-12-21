@@ -25,6 +25,7 @@ public class JournalClient {
 
 	/**
 	 * 注册客户端入口
+	 *
 	 * @param event 按键注册事件
 	 */
 	@SubscribeEvent
@@ -34,22 +35,26 @@ public class JournalClient {
 
 	/**
 	 * 提供不依赖快捷键的本地命令
+	 *
 	 * @param event 客户端命令注册事件
 	 */
 	@SubscribeEvent
 	public static void onCommands(RegisterClientCommandsEvent event) {
 		CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
 
-		dispatcher.register(Commands.literal("journal")
-				.executes((context) -> {
-					requested = true;
-					return 1;
-				})
+		dispatcher.register(Commands.literal(ErhioTech.MODID)
+				.then(Commands.literal("journal")
+						.executes((context) -> {
+							requested = true;
+							return 1;
+						})
+				)
 		);
 	}
 
 	/**
 	 * 仅在玩家处于世界中且没有其他界面时打开手记
+	 *
 	 * @param event 客户端刻事件
 	 */
 	@SubscribeEvent

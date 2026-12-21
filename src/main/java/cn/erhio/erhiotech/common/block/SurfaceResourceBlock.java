@@ -37,8 +37,9 @@ public class SurfaceResourceBlock extends Block {
 
 	/**
 	 * 创建地表资源
+	 *
 	 * @param properties 方块属性
-	 * @param resource 拾取物品
+	 * @param resource   拾取物品
 	 */
 	public SurfaceResourceBlock(Properties properties, ItemLike resource) {
 		super(properties);
@@ -47,10 +48,11 @@ public class SurfaceResourceBlock extends Block {
 
 	/**
 	 * 为选取方块和信息提示提供对应物品
-	 * @param state 方块状态
+	 *
+	 * @param state  方块状态
 	 * @param target 命中结果
-	 * @param level 世界
-	 * @param pos 方块坐标
+	 * @param level  世界
+	 * @param pos    方块坐标
 	 * @param player 选取方块的玩家
 	 * @return 对应资源
 	 */
@@ -61,9 +63,10 @@ public class SurfaceResourceBlock extends Block {
 
 	/**
 	 * 获取选取范围
-	 * @param state 方块状态
-	 * @param level 世界
-	 * @param pos 方块坐标
+	 *
+	 * @param state   方块状态
+	 * @param level   世界
+	 * @param pos     方块坐标
 	 * @param context 碰撞上下文
 	 * @return 地表资源形状
 	 */
@@ -74,9 +77,10 @@ public class SurfaceResourceBlock extends Block {
 
 	/**
 	 * 检查地面支撑
+	 *
 	 * @param state 方块状态
 	 * @param level 世界
-	 * @param pos 方块坐标
+	 * @param pos   方块坐标
 	 * @return 下方是否有坚固表面
 	 */
 	@Override
@@ -87,11 +91,12 @@ public class SurfaceResourceBlock extends Block {
 
 	/**
 	 * 地面消失时移除资源
-	 * @param state 方块状态
-	 * @param direction 更新方向
-	 * @param neighbor 相邻方块
-	 * @param level 世界
-	 * @param pos 方块坐标
+	 *
+	 * @param state       方块状态
+	 * @param direction   更新方向
+	 * @param neighbor    相邻方块
+	 * @param level       世界
+	 * @param pos         方块坐标
 	 * @param neighborPos 相邻坐标
 	 * @return 更新后的状态
 	 */
@@ -105,11 +110,12 @@ public class SurfaceResourceBlock extends Block {
 
 	/**
 	 * 右键拾取资源
-	 * @param state 方块状态
-	 * @param level 世界
-	 * @param pos 方块坐标
+	 *
+	 * @param state  方块状态
+	 * @param level  世界
+	 * @param pos    方块坐标
 	 * @param player 玩家
-	 * @param hit 命中位置
+	 * @param hit    命中位置
 	 * @return 拾取结果
 	 */
 	@Override
@@ -125,6 +131,7 @@ public class SurfaceResourceBlock extends Block {
 
 	/**
 	 * 生成地表资源的方块状态
+	 *
 	 * @param block 模型名称
 	 * @return 方块状态生成器
 	 */
@@ -140,6 +147,7 @@ public class SurfaceResourceBlock extends Block {
 
 	/**
 	 * 生成地表资源的掉落表
+	 *
 	 * @return 掉落表生成器
 	 */
 	public static <T extends SurfaceResourceBlock> NonNullBiConsumer<RegistrateBlockLootTables, T> genLoot() {
