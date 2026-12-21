@@ -106,8 +106,8 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addCreativeTab(ChineseLangProvider provider) {
-		provider.add(EtTranKeys.MAIN_TAB, "ErhioTech");
-		provider.add(EtTranKeys.TOOLS_TAB, "ErhioTech - 工具");
+		provider.add(EtTranKeys.MAIN_TAB, "Erhio Tech");
+		provider.add(EtTranKeys.TOOLS_TAB, "Erhio Tech - 工具");
 	}
 
 	/**

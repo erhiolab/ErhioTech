@@ -3,6 +3,8 @@ package cn.erhio.erhiotech.common.register;
 import cn.erhio.erhiotech.ErhioTech;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import top.matcha.material_core.common.material.MaterialDefinition;
+import top.matcha.material_core.common.material.MiningLevels;
 import top.matcha.material_core.common.material.event.RegisterMaterialEvent;
 
 /**
@@ -10,8 +12,11 @@ import top.matcha.material_core.common.material.event.RegisterMaterialEvent;
  */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class EtMaterials {
+	public static MaterialDefinition TIN;
+
 	/**
 	 * 注册材料
+	 *
 	 * @param event 材料注册事件
 	 */
 	@SubscribeEvent
@@ -19,6 +24,12 @@ public class EtMaterials {
 		event.setNamespace(ErhioTech.MODID);
 		event.setCreativeTab(EtCreativeTabs.MAIN.getId());
 
-		// 第 0 阶段只有普通物品, 后续在这里声明具有多种形态的材料.
+		TIN = event.register("tin", MiningLevels.STONE)
+				.color(0xD8D8D8)
+				.ingot()
+				.plate()
+				.nugget()
+				.molten()
+				.block();
 	}
 }
