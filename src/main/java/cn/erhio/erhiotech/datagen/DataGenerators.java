@@ -45,7 +45,7 @@ public class DataGenerators {
 			return;
 		}
 		try {
-			Class.forName("dev.latvian.mods.kubejs.util.KubeJSBackgroundThread")
+			Class.forName("dev.latvian.mods.kubejs.script.KubeJSBackgroundThread")
 					.getField("running")
 					.setBoolean(null, false);
 		} catch (Throwable ignored) {

@@ -1,8 +1,8 @@
 package cn.erhio.erhiotech.client;
 
 import cn.erhio.erhiotech.ErhioTech;
+import cn.erhio.erhiotech.common.register.EtKeyMapping;
 import com.mojang.brigadier.CommandDispatcher;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -12,22 +12,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * @author Erhai_lake
  */
 @EventBusSubscriber(modid = ErhioTech.MODID, value = Dist.CLIENT)
 public class JournalClient {
-	/**
-	 * 工程手记快捷键
-	 */
-	static final KeyMapping OPEN = new KeyMapping(
-			"key.erhiotech.journal",
-			GLFW.GLFW_KEY_J,
-			"key.categories.erhiotech"
-	);
-
 	/**
 	 * 等待聊天界面关闭后再打开手记
 	 */
@@ -39,7 +29,7 @@ public class JournalClient {
 	 */
 	@SubscribeEvent
 	public static void register(RegisterKeyMappingsEvent event) {
-		event.register(OPEN);
+		event.register(EtKeyMapping.OPEN);
 	}
 
 	/**
@@ -65,7 +55,7 @@ public class JournalClient {
 	@SubscribeEvent
 	public static void onTick(ClientTickEvent.Post event) {
 		Minecraft client = Minecraft.getInstance();
-		while (OPEN.consumeClick()) {
+		while (EtKeyMapping.OPEN.consumeClick()) {
 			requested = true;
 		}
 		if (requested) {

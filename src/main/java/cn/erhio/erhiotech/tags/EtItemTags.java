@@ -5,9 +5,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 public class EtItemTags {
-	public static final TagKey<Item> STONE_PIECES;
+	public static final TagKey<Item>
+			STONE_PIECES,
+			HIDDEN_FROM_RECIPE_VIEWERS;
 
 	static {
 		STONE_PIECES = TagsBuilder.item("stone_pieces").erhioTech();
+		HIDDEN_FROM_RECIPE_VIEWERS = TagsBuilder.item("hidden_from_recipe_viewers").common();
 	}
 }

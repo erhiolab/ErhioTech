@@ -2,6 +2,7 @@ package cn.erhio.erhiotech.common.register.item;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
+import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
@@ -62,34 +63,54 @@ public class EtFoods {
 	public static final ItemEntry<Item> COOKED_RABBIT_SLICE;
 
 	static {
-		MUTTON_SLICE = registerSlice("mutton_slice", Foods.MUTTON);
+		MUTTON_SLICE = registerSlice("mutton_slice", Foods.MUTTON)
+				.lang("Raw Mutton Slice")
+				.register();
 
-		COOKED_MUTTON_SLICE = registerSlice("cooked_mutton_slice", Foods.COOKED_MUTTON);
+		COOKED_MUTTON_SLICE = registerSlice("cooked_mutton_slice", Foods.COOKED_MUTTON)
+				.lang("Cooked Mutton Slice")
+				.register();
 
-		BEEF_SLICE = registerSlice("beef_slice", Foods.BEEF);
+		BEEF_SLICE = registerSlice("beef_slice", Foods.BEEF)
+				.lang("Raw Beef Slice")
+				.register();
 
-		COOKED_BEEF_SLICE = registerSlice("cooked_beef_slice", Foods.COOKED_BEEF);
+		COOKED_BEEF_SLICE = registerSlice("cooked_beef_slice", Foods.COOKED_BEEF)
+				.lang("Cooked Beef Slice")
+				.register();
 
-		PORKCHOP_SLICE = registerSlice("porkchop_slice", Foods.PORKCHOP);
+		PORKCHOP_SLICE = registerSlice("porkchop_slice", Foods.PORKCHOP)
+				.lang("Raw Pork Slice")
+				.register();
 
-		COOKED_PORKCHOP_SLICE = registerSlice("cooked_porkchop_slice", Foods.COOKED_PORKCHOP);
+		COOKED_PORKCHOP_SLICE = registerSlice("cooked_porkchop_slice", Foods.COOKED_PORKCHOP)
+				.lang("Cooked Pork Slice")
+				.register();
 
-		CHICKEN_SLICE = registerSlice("chicken_slice", Foods.CHICKEN);
+		CHICKEN_SLICE = registerSlice("chicken_slice", Foods.CHICKEN)
+				.lang("Raw Chicken Slice")
+				.register();
 
-		COOKED_CHICKEN_SLICE = registerSlice("cooked_chicken_slice", Foods.COOKED_CHICKEN);
+		COOKED_CHICKEN_SLICE = registerSlice("cooked_chicken_slice", Foods.COOKED_CHICKEN)
+				.lang("Cooked Chicken Slice")
+				.register();
 
-		RABBIT_SLICE = registerSlice("rabbit_slice", Foods.RABBIT);
+		RABBIT_SLICE = registerSlice("rabbit_slice", Foods.RABBIT)
+				.lang("Raw Rabbit Slice")
+				.register();
 
-		COOKED_RABBIT_SLICE = registerSlice("cooked_rabbit_slice", Foods.COOKED_RABBIT);
+		COOKED_RABBIT_SLICE = registerSlice("cooked_rabbit_slice", Foods.COOKED_RABBIT)
+				.lang("Cooked Rabbit Slice")
+				.register();
 	}
 
 	/**
-	 * 注册肉片, 沿用对应原版食物的食用效果
+	 * 构建肉片, 沿用对应原版食物的食用效果
 	 * @param path 物品路径
 	 * @param meat 整块肉的食物属性
-	 * @return 肉片注册项
+	 * @return 肉片构建器
 	 */
-	private static ItemEntry<Item> registerSlice(String path, FoodProperties meat) {
+	private static ItemBuilder<Item, ?> registerSlice(String path, FoodProperties meat) {
 		// 饥饿值只接受整数, 向下取整以免切片额外产生食物收益.
 		FoodProperties slice = new FoodProperties(
 				meat.nutrition() / 2,
@@ -104,8 +125,7 @@ public class EtFoods {
 				.properties((properties) -> {
 					return properties.food(slice);
 				})
-				.tab(EtCreativeTabs.MAIN.getKey())
-				.register();
+				.tab(EtCreativeTabs.MAIN.getKey());
 	}
 
 	public static void init() {

@@ -1,5 +1,10 @@
 package cn.erhio.erhiotech.common.block;
 
+import com.tterrag.registrate.providers.DataGenContext;
+import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
+import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -17,6 +22,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 
 /**
  * @author Erhai_lake
@@ -25,6 +32,7 @@ public class SurfaceResourceBlock extends Block {
 	/**
 	 * 拾取物品
 	 */
+	@Getter
 	private final ItemLike resource;
 
 	/**
@@ -113,5 +121,31 @@ public class SurfaceResourceBlock extends Block {
 			}
 		}
 		return InteractionResult.sidedSuccess(level.isClientSide);
+	}
+
+	/**
+	 * 生成地表资源的方块状态
+	 * @param block 模型名称
+	 * @return 方块状态生成器
+	 */
+	public static <T extends Block> NonNullBiConsumer<DataGenContext<Block, T>, RegistrateBlockstateProvider> genBlockState(String block) {
+		return (context, provider) -> {
+			ModelFile model = provider.models().getExistingFile(provider.modLoc("block/" + block));
+			provider.getVariantBuilder(context.get())
+					.forAllStates((state) -> {
+						return ConfiguredModel.allYRotations(model, 0, false);
+					});
+		};
+	}
+
+	/**
+	 * 生成地表资源的掉落表
+	 * @return 掉落表生成器
+	 */
+	public static <T extends SurfaceResourceBlock> NonNullBiConsumer<RegistrateBlockLootTables, T> genLoot() {
+		return (provider, block) -> {
+			SurfaceResourceBlock surfaceBlock = block;
+			provider.add(surfaceBlock, provider.createSingleItemTable(surfaceBlock.resource));
+		};
 	}
 }

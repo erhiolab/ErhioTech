@@ -1,6 +1,0 @@
-{
-    "parent": "minecraft:item/generated",
-    "textures": {
-        "layer0": "erhiotech:item/cooked_chicken_slice"
-    }
-}
