@@ -1,12 +1,10 @@
 package cn.erhio.erhiotech.common.register;
 
 import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.api.client.model.ItemModelGen;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
 import cn.erhio.erhiotech.common.register.item.EtTools;
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import com.tterrag.registrate.util.entry.ItemEntry;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import net.minecraft.world.item.Item;
 
 /**
@@ -65,87 +63,64 @@ public class EtItems {
 
 	static {
 		COBBLESTONE_PIECE = EtApis.REGISTRATE.item("cobblestone_piece", Item::new)
-				.model(pieceModel("minecraft:block/cobblestone"))
+				.model(ItemModelGen.pieceModel("minecraft:block/cobblestone"))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Cobblestone Piece")
 				.register();
 
 		ANDESITE_PIECE = EtApis.REGISTRATE.item("andesite_piece", Item::new)
-				.model(pieceModel("minecraft:block/andesite"))
+				.model(ItemModelGen.pieceModel("minecraft:block/andesite"))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Andesite Piece")
 				.register();
 
 		BASALT_PIECE = EtApis.REGISTRATE.item("basalt_piece", Item::new)
-				.model(pieceModel("minecraft:block/basalt_side"))
+				.model(ItemModelGen.pieceModel("minecraft:block/basalt_side"))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Basalt Piece")
 				.register();
 
 		DIORITE_PIECE = EtApis.REGISTRATE.item("diorite_piece", Item::new)
-				.model(pieceModel("minecraft:block/diorite"))
+				.model(ItemModelGen.pieceModel("minecraft:block/diorite"))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Diorite Piece")
 				.register();
 
 		GRANITE_PIECE = EtApis.REGISTRATE.item("granite_piece", Item::new)
-				.model(pieceModel("minecraft:block/granite"))
+				.model(ItemModelGen.pieceModel("minecraft:block/granite"))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Granite Piece")
 				.register();
 
 		DEEPSLATE_PIECE = EtApis.REGISTRATE.item("deepslate_piece", Item::new)
-				.model(pieceModel("minecraft:block/cobbled_deepslate"))
+				.model(ItemModelGen.pieceModel("minecraft:block/cobbled_deepslate"))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Deepslate Piece")
 				.register();
 
 		PLANT_FIBER = EtApis.REGISTRATE.item("plant_fiber", Item::new)
-				.model(materialModel())
+				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Plant Fiber")
 				.register();
 
 		GRASS_ROPE = EtApis.REGISTRATE.item("grass_rope", Item::new)
-				.model(materialModel())
+				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Grass Rope")
 				.register();
 
 		FLINT_FLAKE = EtApis.REGISTRATE.item("flint_flake", Item::new)
-				.model(materialModel())
+				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Flint Flake")
 				.register();
 
 		FLINT_CHIPS = EtApis.REGISTRATE.item("flint_chips", Item::new)
-				.model(materialModel())
+				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Flint Chips")
 				.register();
-	}
-
-	/**
-	 * 使用材料目录下的同名贴图生成物品模型
-	 * @return 材料模型生成器
-	 */
-	private static NonNullBiConsumer<DataGenContext<Item, Item>, RegistrateItemModelProvider> materialModel() {
-		return (context, provider) -> {
-			provider.generated(context::getEntry, provider.modLoc("item/material/" + provider.name(context::getEntry)));
-		};
-	}
-
-	/**
-	 * 生成碎块模型, 以地表石块的模型为底板替换贴图
-	 *
-	 * @param texture 石块贴图
-	 * @return 物品模型生成器
-	 */
-	private static NonNullBiConsumer<DataGenContext<Item, Item>, RegistrateItemModelProvider> pieceModel(String texture) {
-		return (context, provider) -> {
-			provider.withExistingParent(provider.name(context::getEntry), provider.modLoc("block/loose_stone"))
-					.texture("stone", texture);
-		};
 	}
 
 	public static void init() {

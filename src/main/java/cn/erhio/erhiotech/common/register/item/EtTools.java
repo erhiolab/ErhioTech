@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.common.register.item;
 
 import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.api.client.model.ItemModelGen;
 import cn.erhio.erhiotech.common.item.FlintAxeItem;
 import cn.erhio.erhiotech.common.item.FlintKnifeItem;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
@@ -58,9 +59,7 @@ public class EtTools {
 				.register();
 
 		FIRE_DRILL = EtApis.REGISTRATE.item("fire_drill", FlintAndSteelItem::new)
-				.model((context, provider) -> {
-					provider.generated(context::getEntry, provider.modLoc("item/tool/fire_drill"));
-				})
+				.model(ItemModelGen.handheld("item/tool/fire_drill"))
 				.properties((properties) -> {
 					return properties.durability(8);
 				})
@@ -87,9 +86,7 @@ public class EtTools {
 		return EtApis.REGISTRATE.item(path, (properties) -> {
 					return factory.apply(EtToolTiers.FLINT, properties);
 				})
-				.model((context, provider) -> {
-					provider.handheld(context::getEntry, provider.modLoc("item/tool/" + path));
-				})
+				.model(ItemModelGen.handheld("item/tool/" + path))
 				.properties((properties) -> {
 					return properties.attributes(DiggerItem.createAttributes(EtToolTiers.FLINT, damage, speed));
 				})

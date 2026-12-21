@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.common.register.item;
 
 import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.api.client.model.ItemModelGen;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -123,9 +124,7 @@ public class EtFoods {
 		);
 
 		return EtApis.REGISTRATE.item(path, Item::new)
-				.model((context, provider) -> {
-					provider.generated(context::getEntry, provider.modLoc("item/food/" + path));
-				})
+				.model(ItemModelGen.generated("item/food/" + path))
 				.properties((properties) -> {
 					return properties.food(slice);
 				})
