@@ -3,6 +3,7 @@ package cn.erhio.erhiotech;
 import cn.erhio.erhiotech.common.EngineeringJournal;
 import cn.erhio.erhiotech.common.event.PlantDropsEvent;
 import cn.erhio.erhiotech.common.event.StoneAgeEvent;
+import cn.erhio.erhiotech.common.event.StoneDropsEvent;
 import cn.erhio.erhiotech.common.register.EtRegistrate;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -27,6 +28,7 @@ public class Erhiotech {
         EtRegistrate.register(modBus);
         modBus.addListener(EngineeringJournal::register);
         NeoForge.EVENT_BUS.addListener(PlantDropsEvent::onBlockDrops);
+        NeoForge.EVENT_BUS.addListener(StoneDropsEvent::onBlockDrops);
         NeoForge.EVENT_BUS.addListener(StoneAgeEvent::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EngineeringJournal::onLogin);
         NeoForge.EVENT_BUS.addListener(EngineeringJournal::onRespawn);

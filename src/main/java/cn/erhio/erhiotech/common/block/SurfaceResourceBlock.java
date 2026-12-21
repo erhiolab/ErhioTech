@@ -4,9 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -25,14 +25,14 @@ public final class SurfaceResourceBlock extends Block {
     /**
      * 拾取物品
      */
-    private final Item resource;
+    private final ItemLike resource;
 
     /**
      * 创建地表资源
      * @param properties 方块属性
      * @param resource 拾取物品
      */
-    public SurfaceResourceBlock(Properties properties, Item resource) {
+    public SurfaceResourceBlock(Properties properties, ItemLike resource) {
         super(properties);
         this.resource = resource;
     }

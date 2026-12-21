@@ -1,0 +1,11 @@
+{
+    "replace": false,
+    "values": [
+        "erhiotech:cobblestone_piece",
+        "erhiotech:andesite_piece",
+        "erhiotech:basalt_piece",
+        "erhiotech:diorite_piece",
+        "erhiotech:granite_piece",
+        "erhiotech:deepslate_piece"
+    ]
+}

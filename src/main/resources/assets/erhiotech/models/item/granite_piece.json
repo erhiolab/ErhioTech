@@ -1,0 +1,6 @@
+{
+    "parent": "erhiotech:block/loose_stone",
+    "textures": {
+        "stone": "minecraft:block/granite"
+    }
+}

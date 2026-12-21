@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "building",
+    "ingredients": [
+        {
+            "item": "erhiotech:granite_piece"
+        },
+        {
+            "item": "erhiotech:granite_piece"
+        }
+    ],
+    "result": {
+        "id": "minecraft:granite",
+        "count": 1
+    }
+}

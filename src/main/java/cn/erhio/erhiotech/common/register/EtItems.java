@@ -26,6 +26,36 @@ import static cn.erhio.erhiotech.common.register.EtRegistrate.REGISTRATE;
  */
 public final class EtItems {
     /**
+     * 圆石碎块
+     */
+    public static final ItemEntry<Item> COBBLESTONE_PIECE = REGISTRATE.item("cobblestone_piece", Item::new).register();
+
+    /**
+     * 安山岩碎块
+     */
+    public static final ItemEntry<Item> ANDESITE_PIECE = REGISTRATE.item("andesite_piece", Item::new).register();
+
+    /**
+     * 玄武岩碎块
+     */
+    public static final ItemEntry<Item> BASALT_PIECE = REGISTRATE.item("basalt_piece", Item::new).register();
+
+    /**
+     * 闪长岩碎块
+     */
+    public static final ItemEntry<Item> DIORITE_PIECE = REGISTRATE.item("diorite_piece", Item::new).register();
+
+    /**
+     * 花岗岩碎块
+     */
+    public static final ItemEntry<Item> GRANITE_PIECE = REGISTRATE.item("granite_piece", Item::new).register();
+
+    /**
+     * 深板岩碎块
+     */
+    public static final ItemEntry<Item> DEEPSLATE_PIECE = REGISTRATE.item("deepslate_piece", Item::new).register();
+
+    /**
      * 植物纤维
      */
     public static final ItemEntry<Item> PLANT_FIBER = REGISTRATE.item("plant_fiber", Item::new).register();

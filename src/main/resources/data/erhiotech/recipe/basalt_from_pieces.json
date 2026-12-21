@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "building",
+    "ingredients": [
+        {
+            "item": "erhiotech:basalt_piece"
+        },
+        {
+            "item": "erhiotech:basalt_piece"
+        }
+    ],
+    "result": {
+        "id": "minecraft:basalt",
+        "count": 1
+    }
+}
