@@ -42,7 +42,7 @@ public class RemoveRecipesEvent {
 		Set<String> modsToRemove = config.getModIds();
 		Set<ResourceLocation> recipesToRemove = config.getRecipeIds();
 
-		// 如果配置为空，不需要进行处理
+		// 如果配置为空, 不需要进行处理
 		if (modsToRemove.isEmpty() && recipesToRemove.isEmpty()) {
 			return;
 		}
