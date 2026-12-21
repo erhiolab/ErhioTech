@@ -1,15 +1,15 @@
 {
-    "required": true,
-    "package": "cn.erhio.erhiotech.mixin",
-    "compatibilityLevel": "JAVA_21",
-    "mixins": [
-        "CampfireBlockMixin",
-        "CampfireBlockEntityMixin"
-    ],
-    "client": [
-        "client.CampfireRendererMixin"
-    ],
-    "injectors": {
-        "defaultRequire": 1
-    }
+	"required": true,
+	"package": "cn.erhio.erhiotech.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"CampfireBlockMixin",
+		"CampfireBlockEntityMixin"
+	],
+	"client": [
+		"client.CampfireRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
 }

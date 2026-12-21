@@ -5,7 +5,6 @@ import cn.erhio.erhiotech.common.item.FlintAxeItem;
 import cn.erhio.erhiotech.common.item.FlintKnifeItem;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.common.register.EtToolTiers;
-import cn.erhio.erhiotech.common.register.block.SurfaceBlocks;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.item.*;
 
@@ -82,6 +81,5 @@ public class EtTools {
 	}
 
 	public static void init() {
-		SurfaceBlocks.init();
 	}
 }
