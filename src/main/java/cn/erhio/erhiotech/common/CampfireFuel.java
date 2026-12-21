@@ -37,7 +37,7 @@ public final class CampfireFuel {
      * @return 秒数
      */
     public static int seconds(ItemStack stack) {
-        if (stack.is(EtItems.PLANT_FIBER.get())) {
+        if (EtItems.PLANT_FIBER.isIn(stack)) {
             return 15;
         }
         if (stack.is(Items.STICK)) {

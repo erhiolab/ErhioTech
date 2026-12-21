@@ -12,9 +12,9 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -29,23 +29,25 @@ public final class SurfaceResourceBlock extends Block {
 
     /**
      * 创建地表资源
+     * @param properties 方块属性
      * @param resource 拾取物品
-     * @param sound 方块音效
      */
-    public SurfaceResourceBlock(Item resource, SoundType sound) {
-        super(Properties.of().noCollission().instabreak().sound(sound));
+    public SurfaceResourceBlock(Properties properties, Item resource) {
+        super(properties);
         this.resource = resource;
     }
 
     /**
      * 为选取方块和信息提示提供对应物品
+     * @param state 方块状态
+     * @param target 命中结果
      * @param level 世界
      * @param pos 方块坐标
-     * @param state 方块状态
+     * @param player 选取方块的玩家
      * @return 对应资源
      */
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
         return new ItemStack(resource);
     }
 

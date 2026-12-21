@@ -49,15 +49,15 @@ public final class StoneAgeEvent {
                 int roll = level.random.nextInt(10);
                 int flakes = roll < 7 ? 2 : roll < 9 ? 1 : 0;
                 if (flakes > 0) {
-                    give(player, new ItemStack(EtItems.FLINT_FLAKE.get(), flakes));
+                    give(player, EtItems.FLINT_FLAKE.asStack(flakes));
                     EngineeringJournal.record(player, EngineeringJournal.Entry.FLAKE);
                 }
                 if (flakes < 2) {
-                    give(player, new ItemStack(EtItems.FLINT_CHIPS.get(), 2 - flakes));
+                    give(player, EtItems.FLINT_CHIPS.asStack(2 - flakes));
                 }
                 level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 1, 1.3F);
             }
-        } else if (state.is(Blocks.TNT) && stack.is(EtItems.FIRE_DRILL.get())) {
+        } else if (state.is(Blocks.TNT) && EtItems.FIRE_DRILL.isIn(stack)) {
             // 原版 TNT 按物品身份判断点火工具, 单独处理钻木取火器.
             if (!level.isClientSide) {
                 Blocks.TNT.onCaughtFire(state, level, pos, event.getHitVec().getDirection(), player);
@@ -73,7 +73,7 @@ public final class StoneAgeEvent {
                     stack.consume(1, player);
                     level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1);
                 }
-            } else if (!state.getValue(CampfireBlock.LIT) && (stack.is(EtItems.FIRE_DRILL.get()) || stack.is(Items.FLINT_AND_STEEL))) {
+            } else if (!state.getValue(CampfireBlock.LIT) && (EtItems.FIRE_DRILL.isIn(stack) || stack.is(Items.FLINT_AND_STEEL))) {
                 if (!level.isClientSide && CampfireFuel.ignite(fire, player)) {
                     stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
                     level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1, 1);

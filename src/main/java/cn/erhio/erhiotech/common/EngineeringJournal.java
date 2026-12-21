@@ -173,11 +173,11 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
             return;
         }
         var result = event.getCrafting();
-        if (result.is(EtItems.GRASS_ROPE.get())) {
+        if (EtItems.GRASS_ROPE.isIn(result)) {
             record(player, Entry.ROPE);
-        } else if (result.is(EtItems.FLINT_KNIFE.get())) {
+        } else if (EtItems.FLINT_KNIFE.isIn(result)) {
             record(player, Entry.KNIFE);
-        } else if (result.is(EtItems.FLINT_AXE.get())) {
+        } else if (EtItems.FLINT_AXE.isIn(result)) {
             record(player, Entry.AXE);
         } else if (result.is(Items.CRAFTING_TABLE)) {
             record(player, Entry.BENCH);

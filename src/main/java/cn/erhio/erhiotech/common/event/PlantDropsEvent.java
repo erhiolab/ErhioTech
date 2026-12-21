@@ -62,10 +62,10 @@ public final class PlantDropsEvent {
         } else if (state.is(Blocks.SHORT_GRASS) || state.is(Blocks.TALL_GRASS)) {
             if (tool.isEmpty()) {
                 if (level.random.nextFloat() < FIBER_CHANCE) {
-                    addDrop(event, new ItemStack(EtItems.PLANT_FIBER.get()));
+                    addDrop(event, EtItems.PLANT_FIBER.asStack());
                 }
-            } else if (tool.is(EtItems.FLINT_KNIFE.get())) {
-                addDrop(event, new ItemStack(EtItems.PLANT_FIBER.get(), level.random.nextIntBetweenInclusive(2, 3)));
+            } else if (EtItems.FLINT_KNIFE.isIn(tool)) {
+                addDrop(event, EtItems.PLANT_FIBER.asStack(level.random.nextIntBetweenInclusive(2, 3)));
             }
         }
     }

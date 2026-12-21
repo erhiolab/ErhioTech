@@ -3,10 +3,7 @@ package cn.erhio.erhiotech;
 import cn.erhio.erhiotech.common.EngineeringJournal;
 import cn.erhio.erhiotech.common.event.PlantDropsEvent;
 import cn.erhio.erhiotech.common.event.StoneAgeEvent;
-import cn.erhio.erhiotech.common.register.EtBlocks;
-import cn.erhio.erhiotech.common.register.EtCreativeTabs;
-import cn.erhio.erhiotech.common.register.EtItems;
-import cn.erhio.erhiotech.common.register.EtMaterials;
+import cn.erhio.erhiotech.common.register.EtRegistrate;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -27,12 +24,8 @@ public class Erhiotech {
      * @param modBus 事件总线
      */
     public Erhiotech(IEventBus modBus) {
-        EtBlocks.BLOCKS.register(modBus);
-        EtItems.ITEMS.register(modBus);
-        EtCreativeTabs.TABS.register(modBus);
-        modBus.addListener(EtMaterials::onRegisterMaterials);
+        EtRegistrate.register(modBus);
         modBus.addListener(EngineeringJournal::register);
-        modBus.addListener(EtCreativeTabs::removeWoodenTools);
         NeoForge.EVENT_BUS.addListener(PlantDropsEvent::onBlockDrops);
         NeoForge.EVENT_BUS.addListener(StoneAgeEvent::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EngineeringJournal::onLogin);
