@@ -16,9 +16,10 @@ public class ItemModelGen {
 			float y
 	) {
 		return (context, provider) -> {
+			float iconScale = scale * 0.8F;
 			provider.generated(context::getEntry, provider.modLoc(texture))
 					.transforms().transform(ItemDisplayContext.GUI)
-					.scale(scale).translation(x * scale, y * scale, 0.0F);
+					.scale(iconScale).translation(x * iconScale, y * iconScale, 0.0F);
 		};
 	}
 
