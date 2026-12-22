@@ -55,7 +55,7 @@ public class StoneAgeEvent {
 				KnappingSession.open(serverPlayer, pos);
 			}
 		} else if (stack.is(Items.FLINT) && canKnap(state)) {
-			if (!level.isClientSide) {
+			if (!level.isClientSide()) {
 				stack.consume(1, player);
 				int roll = level.random.nextInt(10);
 				int flakes = roll < 7 ? 2 : roll < 9 ? 1 : 0;
@@ -70,7 +70,7 @@ public class StoneAgeEvent {
 			}
 		} else if (state.is(Blocks.TNT) && EtTools.FIRE_DRILL.isIn(stack)) {
 			// 原版 TNT 按物品身份判断点火工具, 单独处理钻木取火器.
-			if (!level.isClientSide) {
+			if (!level.isClientSide()) {
 				Blocks.TNT.onCaughtFire(state, level, pos, event.getHitVec().getDirection(), player);
 				level.setBlock(pos, Blocks.AIR.defaultBlockState(), 11);
 				stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
@@ -80,12 +80,12 @@ public class StoneAgeEvent {
 				&& level.getBlockEntity(pos) instanceof CampfireBlockEntity fire) {
 			int fuel = CampfireFuel.seconds(stack);
 			if (fuel > 0) {
-				if (!level.isClientSide && CampfireFuel.add(fire, fuel)) {
+				if (!level.isClientSide() && CampfireFuel.add(fire, fuel)) {
 					stack.consume(1, player);
 					level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1);
 				}
 			} else if (!state.getValue(CampfireBlock.LIT) && (EtTools.FIRE_DRILL.isIn(stack) || stack.is(Items.FLINT_AND_STEEL))) {
-				if (!level.isClientSide && CampfireFuel.ignite(fire, player)) {
+				if (!level.isClientSide() && CampfireFuel.ignite(fire, player)) {
 					stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
 					level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1, 1);
 					EngineeringJournal.record(player, EngineeringJournal.Entry.FIRE);
