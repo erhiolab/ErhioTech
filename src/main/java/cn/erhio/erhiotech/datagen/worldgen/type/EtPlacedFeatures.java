@@ -37,9 +37,15 @@ public class EtPlacedFeatures {
 			Blocks.SNOW_BLOCK
 	);
 
-	public static final ResourceKey<PlacedFeature> TWIG = create("twig");
-	public static final ResourceKey<PlacedFeature> ROCK_FLINT = create("rock_flint");
-	public static final ResourceKey<PlacedFeature> LOOSE_STONE = create("loose_stone");
+	public static final ResourceKey<PlacedFeature> TWIG;
+	public static final ResourceKey<PlacedFeature> ROCK_FLINT;
+	public static final ResourceKey<PlacedFeature> LOOSE_STONE;
+
+	static {
+		TWIG = create("twig");
+		ROCK_FLINT = create("rock_flint");
+		LOOSE_STONE = create("loose_stone");
+	}
 
 	/**
 	 * 生成模组全部地物摆放配置

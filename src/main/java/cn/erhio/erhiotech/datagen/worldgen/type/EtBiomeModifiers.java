@@ -17,7 +17,18 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import java.util.List;
 
 public class EtBiomeModifiers {
-	public static final ResourceKey<BiomeModifier> SURFACE_RESOURCES = ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, EtApis.loadResource("surface_resources"));
+	public static final ResourceKey<BiomeModifier> SURFACE_RESOURCES;
+
+	static {
+		SURFACE_RESOURCES = addBiomeModifier("surface_resources");
+	}
+
+	private static ResourceKey<BiomeModifier> addBiomeModifier(String name) {
+		return ResourceKey.create(
+				NeoForgeRegistries.Keys.BIOME_MODIFIERS,
+				EtApis.loadResource(name)
+		);
+	}
 
 	/**
 	 * 生成模组全部群系修改器

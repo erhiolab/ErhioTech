@@ -12,9 +12,15 @@ import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 public class EtConfiguredFeatures {
-	public static final ResourceKey<ConfiguredFeature<?, ?>> TWIG = create("twig");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> ROCK_FLINT = create("rock_flint");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> LOOSE_STONE = create("loose_stone");
+	public static final ResourceKey<ConfiguredFeature<?, ?>> TWIG;
+	public static final ResourceKey<ConfiguredFeature<?, ?>> ROCK_FLINT;
+	public static final ResourceKey<ConfiguredFeature<?, ?>> LOOSE_STONE;
+
+	static {
+		TWIG = create("twig");
+		ROCK_FLINT = create("rock_flint");
+		LOOSE_STONE = create("loose_stone");
+	}
 
 	/**
 	 * 生成模组全部地物配置
