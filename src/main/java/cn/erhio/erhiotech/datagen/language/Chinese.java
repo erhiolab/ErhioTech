@@ -28,18 +28,14 @@ public class Chinese {
 		addJournal(provider);
 		provider.add(EtTranKeys.langKey("knapping", "title"), "石器打制");
 		provider.add(EtTranKeys.langKey("knapping", "left"), "待敲 %s 格");
-		provider.add(EtTranKeys.langKey("knapping", "cost"), "用料：%s 个石块");
-		provider.add(EtTranKeys.langKey("knapping", "fragile"), "已开裂 · 无容错");
-		provider.add(EtTranKeys.langKey("knapping", "hammer"), "石锤 · 耐久 −1");
-		provider.add(EtTranKeys.langKey("knapping", "flake"), "燧石石片 ×1");
+		provider.add(EtTranKeys.langKey("knapping", "tolerance"), "还可容错 %s 次");
 		provider.add(EtTranKeys.langKey("knapping", "hint"), "左键从外向内敲灰格，保留金色轮廓。");
-		provider.add(EtTranKeys.langKey("knapping", "preview"), "先选工具头，第一击扣料。开工后退出会损失石坯。");
+		provider.add(EtTranKeys.langKey("knapping", "preview"), "先选图样，第一击扣料。开工后退出会损失石坯。");
 		provider.add(EtTranKeys.langKey("knapping", "exit"), "已开工，退出会损失石坯。");
-		provider.add(EtTranKeys.langKey("knapping", "shortage"), "碎块不足或手持工具已变。可换图样或退出补料。");
+		provider.add(EtTranKeys.langKey("knapping", "shortage"), "材料不足或手持工具已变。可换图样或退出补料。");
 		provider.add(EtTranKeys.langKey("knapping", "crack"), "石坯已开裂！再敲到金色区域就会碎。");
 		provider.add(EtTranKeys.langKey("knapping", "broken"), "石坯碎了。下次沿着金色轮廓的外侧敲。");
 		provider.add(EtTranKeys.langKey("knapping", "jei"), "持工具潜行右键岩石顶面");
-		provider.add(EtTranKeys.langKey("knapping", "tools"), "石片 ×1 或石锤耐久 −1");
 	}
 
 	/**

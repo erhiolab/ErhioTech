@@ -1,13 +1,11 @@
-package cn.erhio.erhiotech.compat.jei;
+package cn.erhio.erhiotech.compat.jei.category;
 
-import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.client.KnappingGrid;
 import cn.erhio.erhiotech.client.KnappingScreen;
-import cn.erhio.erhiotech.common.gameplay.KnappingPattern;
-import cn.erhio.erhiotech.common.register.EtItems;
+import cn.erhio.erhiotech.common.recipe.knapping.KnappingCatalyst;
+import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import cn.erhio.erhiotech.compat.jei.api.JeiRecipeType;
-import cn.erhio.erhiotech.tags.EtItemTags;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -24,19 +22,23 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * @author Erhai_lake
  */
-public class KnappingCategory extends ModularUIRecipeCategory<KnappingPattern> {
+public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<KnappingRecipe>> {
 	private static final int WIDTH = 154;
 	private static final int HEIGHT = 94;
+	private static final int BOARD_X = 53;
+	private static final int BOARD_Y = 5;
+	private static final int BOARD = 56;
 
 	@Getter
 	private final IDrawable icon;
@@ -47,13 +49,8 @@ public class KnappingCategory extends ModularUIRecipeCategory<KnappingPattern> {
 	}
 
 	@Override
-	public RecipeType<KnappingPattern> getRecipeType() {
+	public RecipeType<RecipeHolder<KnappingRecipe>> getRecipeType() {
 		return JeiRecipeType.KNAPPING;
-	}
-
-	@Override
-	public ResourceLocation getRegistryName(KnappingPattern pattern) {
-		return EtApis.loadResource("knapping/" + pattern.getOutput().getId().getPath());
 	}
 
 	@Override
@@ -72,19 +69,27 @@ public class KnappingCategory extends ModularUIRecipeCategory<KnappingPattern> {
 	}
 
 	// 复用打制轮廓, 将物品槽交给 LDLib2 绑定到 JEI
-	private static ModularUI createUI(KnappingPattern pattern) {
-		UIElement root = createRoot();
-		root.addChild(new KnappingGrid(pattern, 8, 53, 5));
-		ItemStack[] pieces = Ingredient.of(EtItemTags.STONE_PIECES).getItems();
-		for (int index = 0; index < pattern.getCost(); index++) {
-			root.addChild(slot(2 + index % 2 * 19, 3 + index / 2 * 19, IngredientIO.INPUT, pieces));
+	private static ModularUI createUI(RecipeHolder<KnappingRecipe> holder) {
+		KnappingRecipe recipe = holder.value();
+		UIElement root = createRoot(recipe);
+		int span = Math.max(1, Math.max(recipe.getWidth(), recipe.getHeight()));
+		int step = Math.clamp(BOARD / span, 1, 8);
+		int gridX = BOARD_X + (BOARD - step * recipe.getWidth()) / 2;
+		int gridY = BOARD_Y + (BOARD - step * recipe.getHeight()) / 2;
+		root.addChild(new KnappingGrid(recipe, step, gridX, gridY));
+		List<SizedIngredient> materials = recipe.getMaterials();
+		for (int index = 0; index < materials.size() && index < 3; index++) {
+			root.addChild(slot(2, 3 + index * 20, IngredientIO.INPUT, materials.get(index).getItems()));
 		}
-		root.addChild(slot(11, 45, IngredientIO.INPUT, EtItems.FLINT_FLAKE.asStack(), EtTools.STONE_HAMMER.asStack()));
-		root.addChild(slot(131, 23, IngredientIO.OUTPUT, pattern.getOutput().asStack()));
+		List<KnappingCatalyst> catalysts = recipe.getCatalysts();
+		for (int index = 0; index < catalysts.size() && index < 7; index++) {
+			root.addChild(slot(2 + index * 20, 64, IngredientIO.INPUT, catalysts.get(index).getIngredient().getItems()));
+		}
+		root.addChild(slot(131, 23, IngredientIO.OUTPUT, recipe.getResult()));
 		return ModularUI.of(UI.of(root));
 	}
 
-	private static @NonNull UIElement createRoot() {
+	private static @NonNull UIElement createRoot(KnappingRecipe recipe) {
 		UIElement root = new UIElement() {
 			@Override
 			public void drawBackgroundTexture(GUIContext context) {
@@ -92,8 +97,11 @@ public class KnappingCategory extends ModularUIRecipeCategory<KnappingPattern> {
 				Font font = Minecraft.getInstance().font;
 
 				graphics.drawString(font, "→", 114, 28, 0xFF38332B, false);
-				graphics.drawString(font, KnappingScreen.text("jei"), 2, 68, 0xFF38332B, false);
-				graphics.drawString(font, KnappingScreen.text("tools"), 2, 81, 0xFF38332B, false);
+				graphics.drawString(font, KnappingScreen.text("jei"), 2, 82, 0xFF38332B, false);
+				List<SizedIngredient> materials = recipe.getMaterials();
+				for (int index = 0; index < materials.size() && index < 3; index++) {
+					graphics.drawString(font, "×" + materials.get(index).count(), 20, 7 + index * 20, 0xFF38332B, false);
+				}
 			}
 		};
 		root.layout((layout) -> {

@@ -1,28 +1,31 @@
 package cn.erhio.erhiotech.common.gameplay;
 
 import cn.erhio.erhiotech.ErhioTech;
-import cn.erhio.erhiotech.common.register.EtItems;
-import cn.erhio.erhiotech.common.register.item.EtTools;
+import cn.erhio.erhiotech.common.recipe.knapping.KnappingCatalyst;
+import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.erhiotech.event.StoneAgeEvent;
 import cn.erhio.erhiotech.network.KnappingPayload;
-import cn.erhio.erhiotech.tags.EtItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.BitSet;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -32,24 +35,22 @@ import java.util.WeakHashMap;
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class KnappingSession {
 	private static final Map<ServerPlayer, KnappingSession> ACTIVE = new WeakHashMap<>();
-	private static final KnappingPattern[] PATTERNS = KnappingPattern.values();
 
 	private final int id;
 	private final BlockPos pos;
 	private final ResourceKey<Level> dimension;
 	private final Block support;
-	private final boolean hammer;
-	private KnappingPattern pattern;
-	private long mask = KnappingPattern.BLANK;
-	private boolean cracked;
+	private RecipeHolder<KnappingRecipe> holder;
+	private KnappingCatalyst catalyst;
+	private BitSet mask;
+	private int mistakes;
 
-	// 绑定玩家开始打制时使用的岩面和工具
+	// 绑定玩家开始打制时使用的岩面
 	private KnappingSession(ServerPlayer player, BlockPos pos) {
 		id = player.getRandom().nextInt();
 		this.pos = pos.immutable();
 		dimension = player.level().dimension();
 		support = player.level().getBlockState(pos).getBlock();
-		hammer = EtTools.STONE_HAMMER.isIn(player.getMainHandItem());
 	}
 
 	// 开启预览, 此时不扣材料
@@ -85,8 +86,8 @@ public class KnappingSession {
 				&& player.level().getBlockState(pos).is(support);
 	}
 
-	// 拒绝过期会话, 越界落点和中途换图
-	public static void handle(ServerPlayer player, int id, int action) {
+	// 拒绝过期会话, 越界落点和锁定后换图
+	public static void handle(ServerPlayer player, int id, int action, String name) {
 		KnappingSession session = ACTIVE.get(player);
 		if (session == null || session.id != id) {
 			return;
@@ -95,80 +96,115 @@ public class KnappingSession {
 			session.finish(player, KnappingPayload.CLOSE);
 			return;
 		}
-		if (action < 0 || action >= PATTERNS.length * KnappingPattern.CELLS) {
+		if (session.holder != null) {
+			if (session.holder.id().toString().equals(name)) {
+				session.strike(player, session.holder, action);
+			}
 			return;
 		}
-		KnappingPattern target = PATTERNS[action / KnappingPattern.CELLS];
-		int index = action % KnappingPattern.CELLS;
-		if ((session.pattern == null || session.pattern == target) && KnappingPattern.exposed(session.mask, index)) {
-			session.strike(player, target, index);
+		ResourceLocation key = ResourceLocation.tryParse(name);
+		if (key == null) {
+			return;
+		}
+		RecipeHolder<KnappingRecipe> target = KnappingRecipe.find(player.level(), key);
+		if (target != null) {
+			session.strike(player, target, action);
 		}
 	}
 
-	// 先清点再扣料, 六种石块允许混用
-	private boolean pay(ServerPlayer player, int cost) {
+	// 按顺序取首个库存足够的用料
+	private SizedIngredient pick(ServerPlayer player, KnappingRecipe recipe) {
+		for (SizedIngredient material : recipe.getMaterials()) {
+			if (total(player, material) >= material.count()) {
+				return material;
+			}
+		}
+		return null;
+	}
+
+	// 统计背包内匹配该用料的物品数
+	private int total(ServerPlayer player, SizedIngredient material) {
+		int total = 0;
+		for (ItemStack stack : player.getInventory().items) {
+			if (material.ingredient().test(stack)) {
+				total += stack.getCount();
+			}
+		}
+		return total;
+	}
+
+	// 扣除用料要求的数量
+	private void consume(ServerPlayer player, SizedIngredient material) {
+		int left = material.count();
+		for (ItemStack stack : player.getInventory().items) {
+			if (left == 0) {
+				break;
+			}
+			if (material.ingredient().test(stack)) {
+				int amount = Math.min(left, stack.getCount());
+				stack.shrink(amount);
+				left -= amount;
+			}
+		}
+	}
+
+	// 先扣一份足够的用料, 再消耗催化剂
+	private boolean pay(ServerPlayer player, KnappingRecipe recipe, KnappingCatalyst matched) {
 		ItemStack tool = player.getMainHandItem();
-		if (hammer ? !EtTools.STONE_HAMMER.isIn(tool) : !EtItems.FLINT_FLAKE.isIn(tool)) {
+		if (!matched.test(tool)) {
 			return false;
 		}
 		if (player.isCreative()) {
 			return true;
 		}
-		int total = 0;
-		for (ItemStack stack : player.getInventory().items) {
-			if (stack.is(EtItemTags.STONE_PIECES)) {
-				total += stack.getCount();
-			}
-		}
-		if (total < cost) {
+		SizedIngredient material = pick(player, recipe);
+		if (material == null) {
 			return false;
 		}
-		for (ItemStack stack : player.getInventory().items) {
-			if (stack.is(EtItemTags.STONE_PIECES)) {
-				int amount = Math.min(cost, stack.getCount());
-				stack.shrink(amount);
-				cost -= amount;
-				if (cost == 0) {
-					break;
-				}
-			}
-		}
-		if (hammer) {
-			tool.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+		consume(player, material);
+		if (tool.isDamageableItem()) {
+			tool.hurtAndBreak(matched.getCount(), player, EquipmentSlot.MAINHAND);
 		} else {
-			tool.shrink(1);
+			tool.shrink(matched.getCount());
 		}
 		player.getInventory().setChanged();
 		return true;
 	}
 
-	// 首击锁定工具与图样, 此后只处理石坯
-	private void strike(ServerPlayer player, KnappingPattern target, int index) {
-		if (pattern == null) {
-			if (!pay(player, target.getCost())) {
+	// 首击锁定配方与催化剂, 此后只处理石坯
+	private void strike(ServerPlayer player, RecipeHolder<KnappingRecipe> target, int index) {
+		KnappingRecipe recipe = target.value();
+		BitSet current = mask == null ? recipe.createMask() : mask;
+		if (index < 0 || index >= recipe.getWidth() * recipe.getHeight() || !recipe.exposed(current, index)) {
+			return;
+		}
+		if (holder == null) {
+			KnappingCatalyst matched = recipe.getCatalyst(player.getMainHandItem());
+			if (matched == null || !pay(player, recipe, matched)) {
 				send(player, KnappingPayload.SHORTAGE);
 				return;
 			}
-			pattern = target;
+			holder = target;
+			catalyst = matched;
+			mask = recipe.createMask();
 		}
 		player.serverLevel().sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, player.level().getBlockState(pos)),
 				pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 4, 0.15, 0.02, 0.15, 0.04);
-		long bit = 1L << index;
-		if ((target.getOutline() & bit) != 0) {
+		if (recipe.getOutline().get(index)) {
 			player.level().playSound(null, pos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.7F, 0.8F);
-			if (hammer && !cracked) {
-				cracked = true;
+			if (mistakes < catalyst.getTolerance()) {
+				mistakes++;
 				send(player, KnappingPayload.CRACK);
 			} else {
 				finish(player, KnappingPayload.BROKEN);
 			}
 			return;
 		}
-		mask &= ~bit;
+		mask.clear(index);
 		player.level().playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.6F, 1.2F);
-		if (mask == target.getOutline()) {
+		if (recipe.remaining(mask) == 0) {
 			finish(player, KnappingPayload.DONE);
-			StoneAgeEvent.give(player, target.getOutput().asStack());
+			StoneAgeEvent.give(player, recipe.getResult().copy());
 			EngineeringJournal.record(player, EngineeringJournal.Entry.KNAPPING);
 		} else {
 			send(player, index);
@@ -183,6 +219,9 @@ public class KnappingSession {
 
 	// 同步当前石坯
 	private void send(ServerPlayer player, int action) {
-		PacketDistributor.sendToPlayer(player, new KnappingPayload(id, action, mask));
+		String name = holder == null ? "" : holder.id().toString();
+		BitSet state = mask == null ? new BitSet() : BitSet.valueOf(mask.toLongArray());
+
+		PacketDistributor.sendToPlayer(player, new KnappingPayload(id, action, name, state, mistakes));
 	}
 }

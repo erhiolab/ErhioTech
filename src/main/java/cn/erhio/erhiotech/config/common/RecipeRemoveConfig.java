@@ -91,6 +91,7 @@ public class RecipeRemoveConfig extends ConfigModule {
 		// 工具
 		toolTypes.forEach((type) -> {
 			recipes.add("minecraft:wooden" + type);
+			recipes.add("minecraft:stone" + type);
 		});
 
 		return recipes;

@@ -1,17 +1,18 @@
 package cn.erhio.erhiotech.compat.jei;
 
 import cn.erhio.erhiotech.api.EtApis;
-import cn.erhio.erhiotech.common.gameplay.KnappingPattern;
+import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.erhiotech.compat.jei.api.JeiRecipeType;
+import cn.erhio.erhiotech.compat.jei.category.KnappingCategory;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
-
-import java.util.List;
+import net.minecraft.world.level.Level;
 
 /**
  * @author Erhai_lake
@@ -23,7 +24,6 @@ public class EtJeiPlugin implements IModPlugin {
 		return EtApis.loadResource("jei_plugin");
 	}
 
-	// 仅在 JEI 加载时创建分类
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		IJeiHelpers helpers = registration.getJeiHelpers();
@@ -34,6 +34,10 @@ public class EtJeiPlugin implements IModPlugin {
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
-		registration.addRecipes(JeiRecipeType.KNAPPING, List.of(KnappingPattern.values()));
+		Level level = Minecraft.getInstance().level;
+		if (level == null) {
+			return;
+		}
+		registration.addRecipes(JeiRecipeType.KNAPPING, KnappingRecipe.all(level));
 	}
 }

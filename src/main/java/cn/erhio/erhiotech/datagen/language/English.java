@@ -16,18 +16,14 @@ public class English {
 		addJournal(provider);
 		provider.add(EtTranKeys.langKey("knapping", "title"), "Stone Knapping");
 		provider.add(EtTranKeys.langKey("knapping", "left"), "Cells left: %s");
-		provider.add(EtTranKeys.langKey("knapping", "cost"), "Stone pieces: %s");
-		provider.add(EtTranKeys.langKey("knapping", "fragile"), "Cracked: no retries");
-		provider.add(EtTranKeys.langKey("knapping", "hammer"), "Hammer: 1 durability");
-		provider.add(EtTranKeys.langKey("knapping", "flake"), "1 flint flake");
+		provider.add(EtTranKeys.langKey("knapping", "tolerance"), "Mistakes left: %s");
 		provider.add(EtTranKeys.langKey("knapping", "hint"), "Chip grey edges inward. Keep the gold cells.");
-		provider.add(EtTranKeys.langKey("knapping", "preview"), "Choose a head. First hit pays. Esc forfeits the blank.");
+		provider.add(EtTranKeys.langKey("knapping", "preview"), "Choose a pattern. First hit pays. Esc forfeits the blank.");
 		provider.add(EtTranKeys.langKey("knapping", "exit"), "Leaving now forfeits the blank.");
-		provider.add(EtTranKeys.langKey("knapping", "shortage"), "Check tool and stone pieces. Try another shape.");
+		provider.add(EtTranKeys.langKey("knapping", "shortage"), "Check tool and materials. Try another shape.");
 		provider.add(EtTranKeys.langKey("knapping", "crack"), "Cracked! Another hit on gold breaks the blank.");
 		provider.add(EtTranKeys.langKey("knapping", "broken"), "Blank shattered. Strike outside the gold outline.");
 		provider.add(EtTranKeys.langKey("knapping", "jei"), "Sneak + use on a rock top");
-		provider.add(EtTranKeys.langKey("knapping", "tools"), "1 flake or 1 hammer use");
 	}
 
 	/**

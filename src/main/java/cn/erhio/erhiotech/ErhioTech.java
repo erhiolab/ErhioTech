@@ -4,6 +4,7 @@ import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.register.EtBlocks;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.common.register.EtItems;
+import cn.erhio.erhiotech.common.register.EtRecipeTypes;
 import cn.erhio.erhiotech.config.CommonConfigs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -31,6 +32,7 @@ public class ErhioTech {
 	private static void register(IEventBus bus) {
 		EtBlocks.init();
 		EtItems.init();
+		EtRecipeTypes.init();
 		EtCreativeTabs.init(bus);
 	}
 

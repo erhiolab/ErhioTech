@@ -1,8 +1,8 @@
 package cn.erhio.erhiotech.datagen.recipe.type.vanilla;
 
-import cn.erhio.erhiotech.common.gameplay.KnappingPattern;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
+import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import cn.erhio.erhiotech.datagen.recipe.EtRecipeProvider;
 import cn.erhio.erhiotech.tags.EtItemTags;
@@ -14,6 +14,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 
@@ -54,17 +55,12 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	 * 生成燧石工具与取火钻的有序配方
 	 */
 	private static void addTools(RecipeOutput output) {
-		for (KnappingPattern pattern : KnappingPattern.values()) {
-			ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, pattern.getTool())
-					.pattern("HR")
-					.pattern("S ")
-					.pattern("S ")
-					.define('H', pattern.getOutput())
-					.define('R', EtItems.GRASS_ROPE)
-					.define('S', Tags.Items.RODS_WOODEN)
-					.unlockedBy("has_head", has(pattern.getOutput()))
-					.save(output, save(pattern.assemblyPath()));
-		}
+		tool(output, EtTools.STONE_HAMMER, EtToolHeads.STONE_HAMMER_HEAD, "hammer");
+		tool(output, EtTools.STONE_AXE, EtToolHeads.STONE_AXE_HEAD, "axe");
+		tool(output, EtTools.STONE_PICKAXE, EtToolHeads.STONE_PICKAXE_HEAD, "pickaxe");
+		tool(output, EtTools.STONE_SHOVEL, EtToolHeads.STONE_SHOVEL_HEAD, "shovel");
+		tool(output, EtTools.STONE_HOE, EtToolHeads.STONE_HOE_HEAD, "hoe");
+		tool(output, EtTools.STONE_SWORD, EtToolHeads.STONE_SWORD_HEAD, "sword");
 
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, EtTools.FLINT_AXE)
 				.pattern("AA")
@@ -110,6 +106,26 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 				.define('C', ItemTags.PLANKS)
 				.unlockedBy("planks", has(ItemTags.PLANKS))
 				.save(output, save(SHAPED + "tools/fire_drill"));
+	}
+
+	/**
+	 * 生成石制工具头, 草绳与木棍的组装配方
+	 *
+	 * @param output 配方输出
+	 * @param tool   组装后的工具
+	 * @param head   打制出的工具头
+	 * @param path   配方路径
+	 */
+	private static void tool(RecipeOutput output, ItemLike tool, ItemLike head, String path) {
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, tool)
+				.pattern("HR")
+				.pattern("S ")
+				.pattern("S ")
+				.define('H', head)
+				.define('R', EtItems.GRASS_ROPE)
+				.define('S', Tags.Items.RODS_WOODEN)
+				.unlockedBy("has_head", has(head))
+				.save(output, save(SHAPED + "tools/stone/" + path));
 	}
 
 	/**

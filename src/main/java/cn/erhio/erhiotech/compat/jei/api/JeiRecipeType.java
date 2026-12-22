@@ -1,17 +1,14 @@
 package cn.erhio.erhiotech.compat.jei.api;
 
-import cn.erhio.erhiotech.ErhioTech;
-import cn.erhio.erhiotech.common.gameplay.KnappingPattern;
+import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
+import cn.erhio.erhiotech.common.register.EtRecipeTypes;
 import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 public class JeiRecipeType {
-	public static final RecipeType<KnappingPattern> KNAPPING;
+	public static final RecipeType<RecipeHolder<KnappingRecipe>> KNAPPING;
 
 	static {
-		KNAPPING = addType("knapping", KnappingPattern.class);
-	}
-
-	private static <T> RecipeType<T> addType(String path, Class<? extends T> recipeClass) {
-		return RecipeType.create(ErhioTech.MODID, path, recipeClass);
+		KNAPPING = RecipeType.createFromVanilla(EtRecipeTypes.KNAPPING.getRecipeType());
 	}
 }

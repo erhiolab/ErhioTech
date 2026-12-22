@@ -11,10 +11,10 @@ public class EtKeyMapping {
 	public static final KeyMapping OPEN;
 
 	static {
-		OPEN = new KeyMapping(
-				EtTranKeys.KEY_JOURNAL,
-				GLFW.GLFW_KEY_J,
-				EtTranKeys.KEY_CATEGORY
-		);
+		OPEN = addKeyMapping(EtTranKeys.KEY_JOURNAL, GLFW.GLFW_KEY_J);
+	}
+
+	private static KeyMapping addKeyMapping(String name, int key) {
+		return new KeyMapping(name, key, EtTranKeys.KEY_CATEGORY);
 	}
 }

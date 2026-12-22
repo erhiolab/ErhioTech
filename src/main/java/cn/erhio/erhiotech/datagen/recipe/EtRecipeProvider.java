@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.datagen.recipe;
 
 import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.datagen.recipe.type.erhiotech.EtKnappingRecipeGen;
 import cn.erhio.erhiotech.datagen.recipe.type.vanilla.EtCookingRecipeGen;
 import cn.erhio.erhiotech.datagen.recipe.type.vanilla.EtCraftingRecipeGen;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +17,7 @@ public class EtRecipeProvider extends RecipeProvider {
 	protected static final String SHAPED = "crafting/shaped/";
 	protected static final String SHAPELESS = "crafting/shapeless/";
 	protected static final String COOKING = "cooking/campfire/";
+	protected static final String KNAPPING = "knapping/";
 
 	public EtRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
 		super(output, future);
@@ -35,5 +37,6 @@ public class EtRecipeProvider extends RecipeProvider {
 	protected void buildRecipes(@NotNull RecipeOutput output) {
 		EtCraftingRecipeGen.addRecipes(output);
 		EtCookingRecipeGen.addRecipes(output);
+		EtKnappingRecipeGen.addRecipes(output);
 	}
 }

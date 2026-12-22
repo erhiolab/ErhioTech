@@ -4,6 +4,7 @@ import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.client.KnappingScreen;
 import cn.erhio.erhiotech.common.gameplay.KnappingSession;
+import io.netty.buffer.ByteBuf;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -14,6 +15,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
+import java.util.BitSet;
+
 /**
  * @author Erhai_lake
  */
@@ -22,6 +25,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class KnappingPayload implements CustomPacketPayload {
 	private static final Type<KnappingPayload> TYPE = new Type<>(EtApis.loadResource("knapping"));
+	private static final StreamCodec<ByteBuf, BitSet> MASK = ByteBufCodecs.BYTE_ARRAY.map(BitSet::valueOf, BitSet::toByteArray);
 	public static final int OPEN = -1;
 	public static final int CLOSE = -2;
 	public static final int CRACK = -3;
@@ -31,7 +35,9 @@ public class KnappingPayload implements CustomPacketPayload {
 
 	private final int session;
 	private final int action;
-	private final long mask;
+	private final String recipe;
+	private final BitSet mask;
+	private final int mistakes;
 
 	// 返回打制包类型
 	@Override
@@ -46,14 +52,16 @@ public class KnappingPayload implements CustomPacketPayload {
 				StreamCodec.composite(
 						ByteBufCodecs.INT, KnappingPayload::getSession,
 						ByteBufCodecs.VAR_INT, KnappingPayload::getAction,
-						ByteBufCodecs.VAR_LONG, KnappingPayload::getMask,
+						ByteBufCodecs.STRING_UTF8, KnappingPayload::getRecipe,
+						MASK, KnappingPayload::getMask,
+						ByteBufCodecs.VAR_INT, KnappingPayload::getMistakes,
 						KnappingPayload::new
 				),
 				(packet, context) -> {
 					if (context.flow().isClientbound()) {
 						KnappingScreen.receive(packet);
 					} else if (context.player() instanceof ServerPlayer player) {
-						KnappingSession.handle(player, packet.session, packet.action);
+						KnappingSession.handle(player, packet.session, packet.action, packet.recipe);
 					}
 				});
 	}
