@@ -5,6 +5,7 @@ import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
+import cn.erhio.erhiotech.tags.EtItemTags;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.Collection;
@@ -111,6 +113,14 @@ public class JournalEvent {
 		}
 	}
 
+	// 采石和打破地表石块后, 拾取掉落物时记录
+	@SubscribeEvent
+	public static void onPickup(ItemEntityPickupEvent.Post event) {
+		if (event.getOriginalStack().is(EtItemTags.STONE_PIECES)) {
+			EngineeringJournal.record(event.getPlayer(), EngineeringJournal.Entry.STONE);
+		}
+	}
+
 	/**
 	 * 记录玩家实际完成的制作, 允许跳过任意前置节点
 	 * @param event 合成事件
@@ -121,7 +131,9 @@ public class JournalEvent {
 			return;
 		}
 		ItemStack result = event.getCrafting();
-		if (EtItems.GRASS_ROPE.isIn(result)) {
+		if (EtTools.STONE_HAMMER.isIn(result)) {
+			EngineeringJournal.record(player, EngineeringJournal.Entry.HAMMER);
+		} else if (EtItems.GRASS_ROPE.isIn(result)) {
 			EngineeringJournal.record(player, EngineeringJournal.Entry.ROPE);
 		} else if (EtTools.FLINT_KNIFE.isIn(result)) {
 			EngineeringJournal.record(player, EngineeringJournal.Entry.KNIFE);

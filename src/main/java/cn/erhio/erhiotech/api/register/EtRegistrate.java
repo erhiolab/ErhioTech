@@ -3,13 +3,16 @@ package cn.erhio.erhiotech.api.register;
 import cn.erhio.erhiotech.api.register.builder.block.EtBlockBuilder;
 import cn.erhio.erhiotech.api.register.builder.block.OreBlockBuilder;
 import cn.erhio.erhiotech.api.register.builder.item.EtItemBuilder;
+import cn.erhio.erhiotech.api.register.builder.item.ToolBuilder;
+import cn.erhio.erhiotech.api.register.builder.item.ToolHeadBuilder;
+import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import cn.erhio.erhiotech.common.block.ore.OreType;
 import cn.erhio.erhiotech.datagen.DataGenerators;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.nullness.NonNullBiFunction;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
@@ -54,6 +57,52 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 		return entry(name, (callback) -> {
 			return new OreBlockBuilder(this, name, callback, factory);
 		});
+	}
+
+	// 创建独立的工具头
+	public ToolHeadBuilder toolHead(String name, ToolType type) {
+		return new ToolHeadBuilder(item(name, Item::new), type);
+	}
+
+	public ToolBuilder<AxeItem> axe(String name, Tier tier) {
+		return axe(name, tier, AxeItem::new);
+	}
+
+	// 斧允许传入带加工余物的实现
+	public <T extends AxeItem> ToolBuilder<T> axe(String name, Tier tier, NonNullBiFunction<Tier, Item.Properties, T> factory) {
+		return digger(name, ToolType.AXE, tier, factory, 7.0F, -3.2F);
+	}
+
+	public ToolBuilder<PickaxeItem> pickaxe(String name, Tier tier) {
+		return digger(name, ToolType.PICKAXE, tier, PickaxeItem::new, 1.0F, -2.8F);
+	}
+
+	public ToolBuilder<ShovelItem> shovel(String name, Tier tier) {
+		return digger(name, ToolType.SHOVEL, tier, ShovelItem::new, 1.5F, -3.0F);
+	}
+
+	public ToolBuilder<HoeItem> hoe(String name, Tier tier) {
+		return digger(name, ToolType.HOE, tier, HoeItem::new, -tier.getAttackDamageBonus(), -2.0F);
+	}
+
+	public ToolBuilder<SwordItem> sword(String name, Tier tier) {
+		return new ToolBuilder<>(item(name, (properties) -> {
+			return new SwordItem(tier, properties.attributes(SwordItem.createAttributes(tier, 3, -2.4F)));
+		}), ToolType.SWORD);
+	}
+
+	public ToolBuilder<Item> hammer(String name, int durability) {
+		return new ToolBuilder<>(item(name, Item::new).properties((properties) -> {
+			return properties.durability(durability);
+		}), ToolType.HAMMER);
+	}
+
+	// 采掘类工具共用等级和攻击属性配置
+	public <T extends DiggerItem> ToolBuilder<T> digger(String name, ToolType type, Tier tier,
+			NonNullBiFunction<Tier, Item.Properties, T> factory, float damage, float speed) {
+		return new ToolBuilder<T>(this.<T>item(name, (properties) -> {
+			return factory.apply(tier, properties.attributes(DiggerItem.createAttributes(tier, damage, speed)));
+		}), type);
 	}
 
 	@Override

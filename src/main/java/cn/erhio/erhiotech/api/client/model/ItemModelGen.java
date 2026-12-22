@@ -5,8 +5,30 @@ import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 
 public class ItemModelGen {
+	// 单独展示工具头时居中, 保留原贴图与把柄的对齐关系
+	public static NonNullBiConsumer<DataGenContext<Item, Item>, RegistrateItemModelProvider> toolHead(
+			String texture, float scale, float x, float y
+	) {
+		return (context, provider) -> {
+			provider.generated(context::getEntry, provider.modLoc(texture))
+					.transforms().transform(ItemDisplayContext.GUI)
+					.scale(scale).translation(x * scale, y * scale, 0.0F);
+		};
+	}
+
+	// 手柄位于底层, 工具头覆盖连接处
+	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> layeredTool(
+			String handle, String head
+	) {
+		return (context, provider) -> {
+			provider.handheld(context::getEntry, provider.modLoc(handle))
+					.texture("layer1", provider.modLoc(head));
+		};
+	}
+
 	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> generated(ResourceLocation texture) {
 		return (context, provider) -> {
 			provider.generated(context::getEntry, texture);

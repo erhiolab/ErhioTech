@@ -3,12 +3,16 @@ package cn.erhio.erhiotech.event;
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.common.gameplay.CampfireFuel;
 import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
+import cn.erhio.erhiotech.common.gameplay.KnappingSession;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -44,7 +48,13 @@ public class StoneAgeEvent {
 		BlockPos pos = event.getPos();
 		ItemStack stack = event.getItemStack();
 		BlockState state = level.getBlockState(pos);
-		if (stack.is(Items.FLINT) && canKnap(state)) {
+		if (event.getHand() == InteractionHand.MAIN_HAND && player.isShiftKeyDown()
+				&& event.getFace() == Direction.UP && canKnap(state)
+				&& (EtItems.FLINT_FLAKE.isIn(stack) || EtTools.STONE_HAMMER.isIn(stack))) {
+			if (player instanceof ServerPlayer serverPlayer) {
+				KnappingSession.open(serverPlayer, pos);
+			}
+		} else if (stack.is(Items.FLINT) && canKnap(state)) {
 			if (!level.isClientSide) {
 				stack.consume(1, player);
 				int roll = level.random.nextInt(10);
@@ -109,7 +119,7 @@ public class StoneAgeEvent {
 	 * @param player 玩家
 	 * @param stack  产物
 	 */
-	private static void give(Player player, ItemStack stack) {
+	public static void give(Player player, ItemStack stack) {
 		if (!player.addItem(stack)) {
 			player.drop(stack, false);
 		}

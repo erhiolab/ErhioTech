@@ -1,5 +1,6 @@
 package cn.erhio.erhiotech.datagen.recipe.type.vanilla;
 
+import cn.erhio.erhiotech.common.gameplay.KnappingPattern;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
 import cn.erhio.erhiotech.common.register.item.EtTools;
@@ -53,6 +54,18 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	 * 生成燧石工具与取火钻的有序配方
 	 */
 	private static void addTools(RecipeOutput output) {
+		for (KnappingPattern pattern : KnappingPattern.values()) {
+			ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, pattern.getTool())
+					.pattern("HR")
+					.pattern("S ")
+					.pattern("S ")
+					.define('H', pattern.getOutput())
+					.define('R', EtItems.GRASS_ROPE)
+					.define('S', Tags.Items.RODS_WOODEN)
+					.unlockedBy("has_head", has(pattern.getOutput()))
+					.save(output, save(pattern.assemblyPath()));
+		}
+
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, EtTools.FLINT_AXE)
 				.pattern("AA")
 				.pattern("BC")
@@ -266,84 +279,84 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	}
 
 	/**
-	 * 生成用燧石斧把原木加工成木板的无序配方
+	 * 生成用可劈板的斧加工原木的无序配方
 	 */
 	private static void addPlanks(RecipeOutput output) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.ACACIA_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.ACACIA_LOGS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/acacia_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.BAMBOO_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.BAMBOO_BLOCKS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/bamboo_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.BIRCH_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.BIRCH_LOGS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/birch_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.CHERRY_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.CHERRY_LOGS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/cherry_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.CRIMSON_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.CRIMSON_STEMS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/crimson_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.DARK_OAK_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.DARK_OAK_LOGS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/dark_oak_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.JUNGLE_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.JUNGLE_LOGS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/jungle_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.MANGROVE_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.MANGROVE_LOGS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/mangrove_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.OAK_LOGS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/oak_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.SPRUCE_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.SPRUCE_LOGS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/spruce_planks"));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.WARPED_PLANKS, 2)
 				.group("planks")
 				.requires(ItemTags.WARPED_STEMS)
-				.requires(EtTools.FLINT_AXE)
-				.unlockedBy("axe", has(EtTools.FLINT_AXE))
+				.requires(EtItemTags.PLANK_AXES)
+				.unlockedBy("axe", has(EtItemTags.PLANK_AXES))
 				.save(output, save(SHAPELESS + "material/planks/warped_planks"));
 	}
 }

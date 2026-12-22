@@ -3,6 +3,7 @@ package cn.erhio.erhiotech.client;
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
+import cn.erhio.erhiotech.common.gameplay.KnappingPattern;
 import cn.erhio.erhiotech.common.register.EtKeyMapping;
 import com.ibm.icu.text.BreakIterator;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIScreen;
@@ -382,6 +383,9 @@ public class JournalScreen extends ModularUIScreen {
 		}
 		y = paragraph(content, key + ".guide", y, 0xFF302C25);
 		if (page > 0) {
+			if (ENTRIES[page - 1] == EngineeringJournal.Entry.KNAPPING) {
+				y = outlines(content, y);
+			}
 			for (String name : recipes(ENTRIES[page - 1])) {
 				y = recipe(content, name, y);
 			}
@@ -443,6 +447,20 @@ public class JournalScreen extends ModularUIScreen {
 		return lines;
 	}
 
+	// 图样与服务端共用, 工具头图标可悬停查看
+	private int outlines(UIElement parent, int y) {
+		int columns = Math.max(1, (right - column - 24) / 80);
+		KnappingPattern[] patterns = KnappingPattern.values();
+		for (KnappingPattern pattern : patterns) {
+			int x = 12 + pattern.ordinal() % columns * 80;
+			int top = y + pattern.ordinal() / columns * 50;
+			parent.addChild(new KnappingGrid(pattern, 6, x, top));
+			parent.addChild(slot(x + 47, top + 4, pattern.getOutput().asStack()));
+			parent.addChild(label(x + 49, top + 27, Component.literal("×" + pattern.getCost()), 0xFF423728));
+		}
+		return y + ((patterns.length + columns - 1) / columns) * 50;
+	}
+
 	/**
 	 * 列出当前章节的示例配方
 	 *
@@ -451,6 +469,7 @@ public class JournalScreen extends ModularUIScreen {
 	 */
 	private List<String> recipes(EngineeringJournal.Entry entry) {
 		return switch (entry) {
+			case HAMMER -> Arrays.stream(KnappingPattern.values()).map(KnappingPattern::assemblyPath).toList();
 			case ROPE -> List.of("crafting/shaped/material/grass_rope");
 			case KNIFE -> List.of("crafting/shaped/tools/flint/knife", "crafting/shapeless/food/slice/mutton_slice");
 			case AXE -> List.of("crafting/shaped/tools/flint/axe", "crafting/shaped/tools/flint/pickaxe", "crafting/shaped/tools/flint/shovel");

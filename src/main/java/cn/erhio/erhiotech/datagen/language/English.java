@@ -2,6 +2,7 @@ package cn.erhio.erhiotech.datagen.language;
 
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.EnglishLangProvider;
+import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.tags.EtItemTags;
 
 public class English {
@@ -13,6 +14,20 @@ public class English {
 		addTooltip(provider);
 		addMessage(provider);
 		addJournal(provider);
+		provider.add(EtTranKeys.langKey("knapping", "title"), "Stone Knapping");
+		provider.add(EtTranKeys.langKey("knapping", "left"), "Cells left: %s");
+		provider.add(EtTranKeys.langKey("knapping", "cost"), "Stone pieces: %s");
+		provider.add(EtTranKeys.langKey("knapping", "fragile"), "Cracked: no retries");
+		provider.add(EtTranKeys.langKey("knapping", "hammer"), "Hammer: 1 durability");
+		provider.add(EtTranKeys.langKey("knapping", "flake"), "1 flint flake");
+		provider.add(EtTranKeys.langKey("knapping", "hint"), "Chip grey edges inward. Keep the gold cells.");
+		provider.add(EtTranKeys.langKey("knapping", "preview"), "Choose a head. First hit pays. Esc forfeits the blank.");
+		provider.add(EtTranKeys.langKey("knapping", "exit"), "Leaving now forfeits the blank.");
+		provider.add(EtTranKeys.langKey("knapping", "shortage"), "Check tool and stone pieces. Try another shape.");
+		provider.add(EtTranKeys.langKey("knapping", "crack"), "Cracked! Another hit on gold breaks the blank.");
+		provider.add(EtTranKeys.langKey("knapping", "broken"), "Blank shattered. Strike outside the gold outline.");
+		provider.add(EtTranKeys.langKey("knapping", "jei"), "Sneak + use on a rock top");
+		provider.add(EtTranKeys.langKey("knapping", "tools"), "1 flake or 1 hammer use");
 	}
 
 	/**
@@ -31,6 +46,14 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addTag(EnglishLangProvider provider) {
+		provider.add(EtItemTags.PLANK_AXES, "Plank Axes");
+		provider.add(EtItemTags.TOOL_HEADS, "Tool Heads");
+		provider.add(ToolType.HAMMER.getHeadTag(), "Hammer Heads");
+		provider.add(ToolType.AXE.getHeadTag(), "Axe Heads");
+		provider.add(ToolType.PICKAXE.getHeadTag(), "Pickaxe Heads");
+		provider.add(ToolType.SHOVEL.getHeadTag(), "Shovel Heads");
+		provider.add(ToolType.HOE.getHeadTag(), "Hoe Heads");
+		provider.add(ToolType.SWORD.getHeadTag(), "Sword Blades");
 		provider.add(EtItemTags.STONE_PIECES, "Stone Pieces");
 	}
 
@@ -79,6 +102,15 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addJournal(EnglishLangProvider provider) {
+		addChapter(provider, "stone", "River stones",
+				"A white vein ran around a river stone. One tap split it in half.\n\nThree strikes took just a corner off the grey one beside it. It knocked against my knee all the way back to camp.",
+				"Pick up loose stones or mine with a flint pickaxe. Mix pieces of cobblestone, andesite, basalt, diorite, granite or deepslate.\n\nGather 4 pieces and 1 flint flake. See Thick edge for the hammer head.");
+		addChapter(provider, "knapping", "Thick edge",
+				"I kept chasing the edge. By the time I remembered the haft I had a thin flake again.\n\nI drew a charcoal line on the next stone and laid it flat on a boulder. I worked inward and stopped at the line. That left just enough back for two turns of rope.",
+				"Sneak and use a flint flake or stone hammer on top of stone or cobblestone. Choose a head. Click exposed grey cells from the outside in. Keep the gold. Counts show pieces needed.\n\nFirst hit spends the pieces and 1 flake or 1 hammer durability. Leaving forfeits the blank. A flake allows no mistakes, a hammer allows one.");
+		addChapter(provider, "hammer", "Hafting",
+				"The knot left a white mark on my palm. I retied it on the far side of the handle.\n\nA dozen strikes later it still felt steady. Now I know why the quartermaster always asked which hand I used.",
+				"Bind a stone hammer head to two sticks with grass rope at the workbench. The hammer lasts 100 uses. The first misplaced blow only cracks the blank. Swap in an axe, pickaxe, shovel or hoe head, or a sword blade, to assemble the other stone tools.");
 		provider.add(EtTranKeys.JOURNAL_TITLE, "Engineering Journal");
 		provider.add(EtTranKeys.JOURNAL_SIGNAL, "[Station to pods, anyone copy? ...] Just wind now. Palms covered in ash.");
 		provider.add(EtTranKeys.JOURNAL_HINT, "Press %s or type /erhiotech journal to open the log.");
@@ -133,7 +165,7 @@ public class English {
 				"bench",
 				"Workbench",
 				"Spread the gear out on the board. Finally looks like somewhere you can actually work.",
-				"Craft any log with a flint axe for 2 matching planks (-1 axe durability). 2 logs cover a bench; save 1 extra plank for the fire drill.\n\nOak shown below."
+				"Craft any log with a flint or stone axe for 2 matching planks (-1 axe durability). Put two flints above a log and a plank in the 2x2 grid. Save the spare plank for the drill.\n\nOak shown below."
 		);
 
 		addChapter(

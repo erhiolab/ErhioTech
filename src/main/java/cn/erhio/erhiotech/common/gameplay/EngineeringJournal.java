@@ -40,7 +40,7 @@ public class EngineeringJournal implements CustomPacketPayload {
 	private static final String CACHE = EtApis.loadResource("journal_entries").toString();
 
 	/**
-	 * 第零阶段的独立记录, 位值只用于网络同步
+	 * 各阶段的独立记录, 位值只用于网络同步
 	 *
 	 * @author Erhai_lake
 	 */
@@ -72,7 +72,10 @@ public class EngineeringJournal implements CustomPacketPayload {
 		/**
 		 * 首次点燃营火
 		 */
-		FIRE("first_fire", 64);
+		FIRE("first_fire", 64),
+		STONE("stone", 128),
+		KNAPPING("knapping", 256),
+		HAMMER("hammer", 512);
 
 		/**
 		 * 章节标识

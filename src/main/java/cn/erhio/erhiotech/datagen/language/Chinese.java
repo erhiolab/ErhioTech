@@ -2,12 +2,14 @@ package cn.erhio.erhiotech.datagen.language;
 
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.ChineseLangProvider;
+import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.api.register.builder.block.OreEntry;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.block.OreBlocks;
 import cn.erhio.erhiotech.common.register.block.SurfaceBlocks;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
+import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import cn.erhio.erhiotech.tags.EtItemTags;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -24,6 +26,20 @@ public class Chinese {
 		addTooltip(provider);
 		addMessage(provider);
 		addJournal(provider);
+		provider.add(EtTranKeys.langKey("knapping", "title"), "石器打制");
+		provider.add(EtTranKeys.langKey("knapping", "left"), "待敲 %s 格");
+		provider.add(EtTranKeys.langKey("knapping", "cost"), "用料：%s 个石块");
+		provider.add(EtTranKeys.langKey("knapping", "fragile"), "已开裂 · 无容错");
+		provider.add(EtTranKeys.langKey("knapping", "hammer"), "石锤 · 耐久 −1");
+		provider.add(EtTranKeys.langKey("knapping", "flake"), "燧石石片 ×1");
+		provider.add(EtTranKeys.langKey("knapping", "hint"), "左键从外向内敲灰格，保留金色轮廓。");
+		provider.add(EtTranKeys.langKey("knapping", "preview"), "先选工具头，第一击扣料。开工后退出会损失石坯。");
+		provider.add(EtTranKeys.langKey("knapping", "exit"), "已开工，退出会损失石坯。");
+		provider.add(EtTranKeys.langKey("knapping", "shortage"), "碎块不足或手持工具已变。可换图样或退出补料。");
+		provider.add(EtTranKeys.langKey("knapping", "crack"), "石坯已开裂！再敲到金色区域就会碎。");
+		provider.add(EtTranKeys.langKey("knapping", "broken"), "石坯碎了。下次沿着金色轮廓的外侧敲。");
+		provider.add(EtTranKeys.langKey("knapping", "jei"), "持工具潜行右键岩石顶面");
+		provider.add(EtTranKeys.langKey("knapping", "tools"), "石片 ×1 或石锤耐久 −1");
 	}
 
 	/**
@@ -32,6 +48,18 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addItem(ChineseLangProvider provider) {
+		provider.addItem(EtToolHeads.STONE_HAMMER_HEAD, "石锤头");
+		provider.addItem(EtToolHeads.STONE_AXE_HEAD, "石斧头");
+		provider.addItem(EtToolHeads.STONE_PICKAXE_HEAD, "石镐头");
+		provider.addItem(EtToolHeads.STONE_SHOVEL_HEAD, "石铲头");
+		provider.addItem(EtToolHeads.STONE_HOE_HEAD, "石锄头");
+		provider.addItem(EtToolHeads.STONE_SWORD_HEAD, "石剑刃");
+		provider.addItem(EtTools.STONE_HAMMER, "石锤");
+		provider.addItem(EtTools.STONE_AXE, "石斧");
+		provider.addItem(EtTools.STONE_PICKAXE, "石镐");
+		provider.addItem(EtTools.STONE_SHOVEL, "石铲");
+		provider.addItem(EtTools.STONE_HOE, "石锄");
+		provider.addItem(EtTools.STONE_SWORD, "石剑");
 		provider.addItem(EtItems.COBBLESTONE_PIECE, "圆石碎块");
 		provider.addItem(EtItems.ANDESITE_PIECE, "安山岩碎块");
 		provider.addItem(EtItems.BASALT_PIECE, "玄武岩碎块");
@@ -116,6 +144,14 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addTag(ChineseLangProvider provider) {
+		provider.add(EtItemTags.PLANK_AXES, "劈板用斧");
+		provider.add(EtItemTags.TOOL_HEADS, "工具头");
+		provider.add(ToolType.HAMMER.getHeadTag(), "锤头");
+		provider.add(ToolType.AXE.getHeadTag(), "斧头");
+		provider.add(ToolType.PICKAXE.getHeadTag(), "镐头");
+		provider.add(ToolType.SHOVEL.getHeadTag(), "铲头");
+		provider.add(ToolType.HOE.getHeadTag(), "锄头");
+		provider.add(ToolType.SWORD.getHeadTag(), "剑刃");
 		provider.add(EtItemTags.STONE_PIECES, "石块");
 	}
 
@@ -164,6 +200,15 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addJournal(ChineseLangProvider provider) {
+		addChapter(provider, "stone", "河滩上的裂纹",
+				"河滩上有块石头，腰间绕着一圈白线。我朝白线上敲了一下，它就分成了两半。\n\n旁边那块灰石头挨了三下，只崩掉一个角。我把它揣进兜里。回去的路上，它一下下磕着我的膝盖。",
+				"右键拾取地表石块，或用燧石镐采石。圆石、安山岩、玄武岩、闪长岩、花岗岩和深板岩碎块可以混用。\n\n先攒 4 个碎块和 1 枚燧石石片，翻到「留一头厚的」看锤头图样。");
+		addChapter(provider, "knapping", "留一头厚的",
+				"我差点又把它削成了一枚石片。习惯了追着刃口敲，等想起还得往木柄上绑，手里只剩薄薄一片。\n\n第二块我先用炭灰画了条线。我把它平放在河边的大石头上，沿着外缘一圈圈往里敲。敲到线边就停。背上留出的那截，刚好够草绳绕两圈。",
+				"主手拿燧石石片或石锤，潜行右键石头或圆石顶面。选好工具头，从外沿向内左键敲浅灰格，保留金色部分。图标旁是碎块用量。\n\n第一击消耗碎块和 1 枚石片或 1 点锤耐久，之后退出会损失石坯。用石片敲错一次就碎，石锤能容错一次。");
+		addChapter(provider, "hammer", "石锤的柄",
+				"第一锤下去，掌心被绳结硌出个白印。我解开绳子，把结挪到手背那一侧。\n\n再敲了十几下，手里还稳稳的。以前领工具，库房里那个人总要问一句，左手还是右手。今天才想起他为什么问。",
+				"在工作台上，把石锤头和草绳并排放好，锤头下方竖放两根木棍。石锤耐久 100，打制时能承受一次误击。换上斧头、镐头、铲头、锄头或剑刃，就能装配其他石器。");
 		provider.add(EtTranKeys.JOURNAL_TITLE, "工程手记");
 		provider.add(EtTranKeys.JOURNAL_SIGNAL, "[观测站呼叫播种舱, 收到请回......]\n耳边全是风声, 嘴里一股泥土味.");
 		provider.add(EtTranKeys.JOURNAL_HINT, "按 %s 或输入 /erhiotech journal 打开手记.");
@@ -218,7 +263,7 @@ public class Chinese {
 				"bench",
 				"一张工作台",
 				"把刚凑出来的工具全摊在台面上, 多少有点像个干活的地方了.",
-				"任意原木和燧石斧合成, 出两块对应木板, 斧头掉1点耐久. 两根原木就够做张工作台, 记得多留一块木板给钻木取火器.\n\n下图以橡木为例."
+				"任意原木和燧石斧或石斧合成, 出两块对应木板, 斧头掉1点耐久. 在 2×2 合成栏上排放两枚燧石，下排放原木和木板。剩下的一块木板留给钻木取火器。\n\n下图以橡木为例."
 		);
 
 		addChapter(

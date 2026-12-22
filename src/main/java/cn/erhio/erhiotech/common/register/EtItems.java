@@ -3,6 +3,7 @@ package cn.erhio.erhiotech.common.register;
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.client.model.ItemModelGen;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
+import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.item.Item;
@@ -125,6 +126,7 @@ public class EtItems {
 
 	public static void init() {
 		EtFoods.init();
+		EtToolHeads.init();
 		EtTools.init();
 	}
 }

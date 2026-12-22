@@ -1,5 +1,7 @@
 package cn.erhio.erhiotech.common.block;
 
+import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
+import cn.erhio.erhiotech.tags.EtItemTags;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
@@ -122,6 +124,9 @@ public class SurfaceBlock extends Block {
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (!level.isClientSide && level.removeBlock(pos, false)) {
 			ItemStack stack = new ItemStack(resource);
+			if (stack.is(EtItemTags.STONE_PIECES)) {
+				EngineeringJournal.record(player, EngineeringJournal.Entry.STONE);
+			}
 			if (!player.addItem(stack)) {
 				player.drop(stack, false);
 			}
