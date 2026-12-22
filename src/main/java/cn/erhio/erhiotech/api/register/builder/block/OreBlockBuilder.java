@@ -356,7 +356,9 @@ public class OreBlockBuilder extends AbstractBuilder<Block, OreBlock, EtRegistra
 			return factory.apply(properties, type);
 		});
 		builder.properties((properties) -> {
-			return properties.destroyTime(OreBlock.getDestroyTime(type)).sound(OreBlock.getSound(type));
+			return properties.destroyTime(OreBlock.getDestroyTime(type))
+					.sound(OreBlock.getSound(type))
+					.requiresCorrectToolForDrops();
 		});
 		builder.blockstate((context, provider) -> {
 			provider.simpleBlock(context.get(), model(provider, variant, type, path));
