@@ -223,7 +223,7 @@ public class JournalScreen extends ModularUIScreen {
 	private void build() {
 		recipeStartMillis = Util.getMillis();
 		EngineeringJournal journal = EngineeringJournal.read(minecraft.player);
-		String progress = Integer.bitCount(journal.entries()) + " / " + ENTRIES.length;
+		String progress = Integer.bitCount(journal.getEntries()) + " / " + ENTRIES.length;
 		root.clearAllChildren();
 		content = null;
 		scrollbar = null;

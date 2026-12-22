@@ -3,6 +3,8 @@ package cn.erhio.erhiotech.common.gameplay;
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.EtTranKeys;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -16,11 +18,17 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * @param entries 已记录的工程节点
  * @author Erhai_lake
  */
 @EventBusSubscriber(modid = ErhioTech.MODID)
-public record EngineeringJournal(int entries) implements CustomPacketPayload {
+@Getter
+@RequiredArgsConstructor
+public class EngineeringJournal implements CustomPacketPayload {
+	/**
+	 * 已记录的工程节点
+	 */
+	private final int entries;
+
 	/**
 	 * 手记同步包
 	 */
@@ -105,10 +113,13 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
 	 */
 	@SubscribeEvent
 	public static void register(RegisterPayloadHandlersEvent event) {
-		event.registrar("1").playToClient(TYPE,
-				StreamCodec.composite(ByteBufCodecs.VAR_INT, EngineeringJournal::entries, EngineeringJournal::new),
-				(packet, context) -> context.player().getPersistentData().putInt(CACHE, packet.entries())
-		);
+		event.registrar("1")
+				.playToClient(
+						TYPE,
+						StreamCodec.composite(ByteBufCodecs.VAR_INT, EngineeringJournal::getEntries, EngineeringJournal::new),
+						(packet, context) -> {
+							context.player().getPersistentData().putInt(CACHE, packet.entries);
+						});
 	}
 
 	/**
@@ -146,8 +157,14 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
 		if (!data.getBoolean(key)) {
 			data.putBoolean(key, true);
 			sync(serverPlayer);
-			player.displayClientMessage(Component.translatable(EtTranKeys.JOURNAL_UPDATED,
-					Component.translatable(EtTranKeys.journalKey(entry.id, "title")), Component.keybind(EtTranKeys.KEY_JOURNAL)), true);
+			player.displayClientMessage(
+					Component.translatable(
+							EtTranKeys.JOURNAL_UPDATED,
+							Component.translatable(EtTranKeys.journalKey(entry.id, "title")),
+							Component.keybind(EtTranKeys.KEY_JOURNAL)
+					),
+					true
+			);
 		}
 	}
 
