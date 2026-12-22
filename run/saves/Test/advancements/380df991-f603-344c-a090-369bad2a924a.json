@@ -311,5 +311,47 @@
     },
     "done": true
   },
+  "erhiotech:recipes/tools/crafting/shaped/tools/flint/pickaxe": {
+    "criteria": {
+      "flint": "2026-12-22 17:20:05 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/tools/crafting/shaped/tools/flint/axe": {
+    "criteria": {
+      "flint": "2026-12-22 17:20:05 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/tools/crafting/shaped/tools/flint/knife": {
+    "criteria": {
+      "flint": "2026-12-22 17:20:05 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/tools/crafting/shaped/tools/stone/pickaxe": {
+    "criteria": {
+      "has_head": "2026-12-22 17:21:06 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/tools/crafting/shaped/tools/stone/hammer": {
+    "criteria": {
+      "has_head": "2026-12-22 17:30:15 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/tools/crafting/shaped/tools/stone/shovel": {
+    "criteria": {
+      "has_head": "2026-12-22 17:23:04 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/tools/crafting/shaped/tools/flint/shovel": {
+    "criteria": {
+      "flint": "2026-12-22 17:20:05 +0800"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }
