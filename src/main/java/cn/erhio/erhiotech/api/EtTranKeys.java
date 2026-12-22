@@ -27,6 +27,8 @@ public class EtTranKeys {
 			JOURNAL_SIGNAL,
 			JOURNAL_HINT,
 			JOURNAL_UPDATED,
+			JOURNAL_RESET,
+			JOURNAL_UNLOCKED_ALL,
 			JOURNAL_GUIDE,
 			JOURNAL_CONTROLS;
 
@@ -49,6 +51,8 @@ public class EtTranKeys {
 		JOURNAL_SIGNAL = langKey("journal", "signal");
 		JOURNAL_HINT = langKey("journal", "hint");
 		JOURNAL_UPDATED = langKey("journal", "updated");
+		JOURNAL_RESET = langKey("journal", "reset");
+		JOURNAL_UNLOCKED_ALL = langKey("journal", "unlocked_all");
 		JOURNAL_GUIDE = langKey("journal", "guide");
 		JOURNAL_CONTROLS = langKey("journal", "controls");
 	}

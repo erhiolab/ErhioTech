@@ -83,6 +83,8 @@ public class English {
 		provider.add(EtTranKeys.JOURNAL_SIGNAL, "[Station to pods, anyone copy? ...] Just wind now. Palms covered in ash.");
 		provider.add(EtTranKeys.JOURNAL_HINT, "Press %s or type /erhiotech journal to open the log.");
 		provider.add(EtTranKeys.JOURNAL_UPDATED, "Log updated: %s [%s]");
+		provider.add(EtTranKeys.JOURNAL_RESET, "Engineering Journal progress reset for %s player(s).");
+		provider.add(EtTranKeys.JOURNAL_UNLOCKED_ALL, "All Engineering Journal chapters unlocked for %s player(s).");
 		provider.add(EtTranKeys.JOURNAL_GUIDE, "Notes");
 		provider.add(EtTranKeys.JOURNAL_CONTROLS, "Click or <- -> pages | Scroll or Up/Down | Esc to close");
 

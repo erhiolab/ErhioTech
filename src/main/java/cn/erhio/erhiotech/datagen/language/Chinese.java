@@ -168,6 +168,8 @@ public class Chinese {
 		provider.add(EtTranKeys.JOURNAL_SIGNAL, "[观测站呼叫播种舱, 收到请回......]\n耳边全是风声, 嘴里一股泥土味.");
 		provider.add(EtTranKeys.JOURNAL_HINT, "按 %s 或输入 /erhiotech journal 打开手记.");
 		provider.add(EtTranKeys.JOURNAL_UPDATED, "手记已更新: %s [%s]");
+		provider.add(EtTranKeys.JOURNAL_RESET, "已重置 %s 名玩家的工程手记进度.");
+		provider.add(EtTranKeys.JOURNAL_UNLOCKED_ALL, "已为 %s 名玩家解锁工程手记的全部章节.");
 		provider.add(EtTranKeys.JOURNAL_GUIDE, "备忘");
 		provider.add(EtTranKeys.JOURNAL_CONTROLS, "点击目录或 <- -> 翻页 | 滚轮或上下键滚动 | Esc 关闭");
 

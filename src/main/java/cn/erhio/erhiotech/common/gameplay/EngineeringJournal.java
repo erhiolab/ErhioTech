@@ -151,6 +151,20 @@ public record EngineeringJournal(int entries) implements CustomPacketPayload {
 		}
 	}
 
+	// 批量更新手记节点, 仅同步一次
+	public static void setAllUnlocked(ServerPlayer player, boolean unlocked) {
+		CompoundTag data = progress(player);
+		for (Entry entry : Entry.values()) {
+			String key = EtApis.loadResource(entry.id).toString();
+			if (unlocked) {
+				data.putBoolean(key, true);
+			} else {
+				data.remove(key);
+			}
+		}
+		sync(player);
+	}
+
 	/**
 	 * 将持久化节点打包发送给对应玩家
 	 *
