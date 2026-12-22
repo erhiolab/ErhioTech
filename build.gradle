@@ -65,7 +65,7 @@ dependencies {
 }
 
 base {
-	archivesName = mod_id
+	archivesName = mod_display_name
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
