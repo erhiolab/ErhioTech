@@ -18,17 +18,16 @@ public class EtKnappingRecipeGen extends EtRecipeProvider {
 		super(output, future);
 	}
 
-	/**
-	 * 生成本类中的全部打制配方
-	 */
 	public static void addRecipes(RecipeOutput output) {
-		addTools(output);
+		addStoneTools(output);
 	}
 
 	/**
 	 * 生成全部石制工具头的打制配方
 	 */
-	private static void addTools(RecipeOutput output) {
+	private static void addStoneTools(RecipeOutput output) {
+		String stone = "stone/";
+
 		KnappingBuilder.create(EtToolHeads.STONE_HAMMER_HEAD)
 				.pattern("       ")
 				.pattern(" ##### ")
@@ -40,7 +39,7 @@ public class EtKnappingRecipeGen extends EtRecipeProvider {
 				.material(EtItemTags.STONE_PIECES, 4)
 				.catalyst(Catalyst.ofItem(EtItems.FLINT_FLAKE))
 				.catalyst(Catalyst.ofItem(EtTools.STONE_HAMMER, 1, 1))
-				.save(output, save(KNAPPING + "hammer"));
+				.save(output, save(KNAPPING + stone + "hammer"));
 
 		KnappingBuilder.create(EtToolHeads.STONE_AXE_HEAD)
 				.pattern("##     ")
@@ -53,7 +52,7 @@ public class EtKnappingRecipeGen extends EtRecipeProvider {
 				.material(EtItemTags.STONE_PIECES, 3)
 				.catalyst(Catalyst.ofItem(EtItems.FLINT_FLAKE))
 				.catalyst(Catalyst.ofItem(EtTools.STONE_HAMMER, 1, 1))
-				.save(output, save(KNAPPING + "axe"));
+				.save(output, save(KNAPPING + stone + "axe"));
 
 		KnappingBuilder.create(EtToolHeads.STONE_PICKAXE_HEAD)
 				.pattern("       ")
@@ -66,7 +65,7 @@ public class EtKnappingRecipeGen extends EtRecipeProvider {
 				.material(EtItemTags.STONE_PIECES, 3)
 				.catalyst(Catalyst.ofItem(EtItems.FLINT_FLAKE))
 				.catalyst(Catalyst.ofItem(EtTools.STONE_HAMMER, 1, 1))
-				.save(output, save(KNAPPING + "pickaxe"));
+				.save(output, save(KNAPPING + stone + "pickaxe"));
 
 		KnappingBuilder.create(EtToolHeads.STONE_SHOVEL_HEAD)
 				.pattern("  ###  ")
@@ -79,7 +78,7 @@ public class EtKnappingRecipeGen extends EtRecipeProvider {
 				.material(EtItemTags.STONE_PIECES, 2)
 				.catalyst(Catalyst.ofItem(EtItems.FLINT_FLAKE))
 				.catalyst(Catalyst.ofItem(EtTools.STONE_HAMMER, 1, 1))
-				.save(output, save(KNAPPING + "shovel"));
+				.save(output, save(KNAPPING + stone + "shovel"));
 
 		KnappingBuilder.create(EtToolHeads.STONE_HOE_HEAD)
 				.pattern("       ")
@@ -92,7 +91,7 @@ public class EtKnappingRecipeGen extends EtRecipeProvider {
 				.material(EtItemTags.STONE_PIECES, 2)
 				.catalyst(Catalyst.ofItem(EtItems.FLINT_FLAKE))
 				.catalyst(Catalyst.ofItem(EtTools.STONE_HAMMER, 1, 1))
-				.save(output, save(KNAPPING + "hoe"));
+				.save(output, save(KNAPPING  + stone+ "hoe"));
 
 		KnappingBuilder.create(EtToolHeads.STONE_SWORD_HEAD)
 				.pattern("   #   ")
@@ -105,6 +104,6 @@ public class EtKnappingRecipeGen extends EtRecipeProvider {
 				.material(EtItemTags.STONE_PIECES, 3)
 				.catalyst(Catalyst.ofItem(EtItems.FLINT_FLAKE))
 				.catalyst(Catalyst.ofItem(EtTools.STONE_HAMMER, 1, 1))
-				.save(output, save(KNAPPING + "sword"));
+				.save(output, save(KNAPPING + stone + "sword"));
 	}
 }
