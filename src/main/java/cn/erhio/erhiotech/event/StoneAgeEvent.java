@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
@@ -108,9 +109,7 @@ public class StoneAgeEvent {
 	 * @return 是否支持打制
 	 */
 	private static boolean canKnap(BlockState state) {
-		return state.is(Blocks.STONE) || state.is(Blocks.COBBLESTONE) || state.is(Blocks.ANDESITE)
-				|| state.is(Blocks.BASALT) || state.is(Blocks.GRANITE) || state.is(Blocks.DIORITE)
-				|| state.is(Blocks.DEEPSLATE);
+		return state.is(Tags.Blocks.STONES);
 	}
 
 	/**
