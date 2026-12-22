@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.api.register.builder.item;
 
 import cn.erhio.erhiotech.api.data.tags.TagsBuilder;
+import cn.erhio.erhiotech.tags.EtItemTags;
 import lombok.Getter;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -13,7 +14,7 @@ import java.util.Locale;
  */
 @Getter
 public enum ToolType {
-	HAMMER(TagsBuilder.item("tools/hammer").common(), 1.35F, -3.0F, -3.0F),
+	HAMMER(EtItemTags.HAMMER, 1.35F, -3.0F, -3.0F),
 	AXE(ItemTags.AXES, 1.65F, -2.0F, -3.0F),
 	PICKAXE(ItemTags.PICKAXES, 1.35F, -2.0F, -1.0F),
 	SHOVEL(ItemTags.SHOVELS, 1.9F, -3.5F, -2.5F),

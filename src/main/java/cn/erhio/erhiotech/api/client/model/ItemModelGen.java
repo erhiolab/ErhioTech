@@ -9,8 +9,11 @@ import net.minecraft.world.item.ItemDisplayContext;
 
 public class ItemModelGen {
 	// 单独展示工具头时居中, 保留原贴图与把柄的对齐关系
-	public static NonNullBiConsumer<DataGenContext<Item, Item>, RegistrateItemModelProvider> toolHead(
-			String texture, float scale, float x, float y
+	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> toolHead(
+			String texture,
+			float scale,
+			float x,
+			float y
 	) {
 		return (context, provider) -> {
 			provider.generated(context::getEntry, provider.modLoc(texture))
@@ -21,7 +24,8 @@ public class ItemModelGen {
 
 	// 手柄位于底层, 工具头覆盖连接处
 	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> layeredTool(
-			String handle, String head
+			String handle,
+			String head
 	) {
 		return (context, provider) -> {
 			provider.handheld(context::getEntry, provider.modLoc(handle))
@@ -83,7 +87,7 @@ public class ItemModelGen {
 	 * 使用材料目录下的同名贴图生成物品模型
 	 * @return 材料模型生成器
 	 */
-	public static NonNullBiConsumer<DataGenContext<Item, Item>, RegistrateItemModelProvider> materialModel() {
+	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> materialModel() {
 		return (context, provider) -> {
 			provider.generated(context::getEntry, provider.modLoc("item/material/" + provider.name(context::getEntry)));
 		};
@@ -95,7 +99,7 @@ public class ItemModelGen {
 	 * @param texture 石块贴图
 	 * @return 物品模型生成器
 	 */
-	public static NonNullBiConsumer<DataGenContext<Item, Item>, RegistrateItemModelProvider> pieceModel(String texture) {
+	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> pieceModel(String texture) {
 		return (context, provider) -> {
 			provider.withExistingParent(provider.name(context::getEntry), provider.modLoc("block/loose_stone"))
 					.texture("stone", texture);

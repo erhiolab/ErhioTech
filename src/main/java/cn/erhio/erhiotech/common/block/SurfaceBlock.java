@@ -1,5 +1,6 @@
 package cn.erhio.erhiotech.common.block;
 
+import cn.erhio.erhiotech.api.block.BasicBlock;
 import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
 import cn.erhio.erhiotech.tags.EtItemTags;
 import com.tterrag.registrate.providers.DataGenContext;
@@ -30,7 +31,7 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 /**
  * @author Erhai_lake
  */
-public class SurfaceBlock extends Block {
+public class SurfaceBlock extends BasicBlock {
 	/**
 	 * 拾取物品
 	 */
@@ -103,7 +104,7 @@ public class SurfaceBlock extends Block {
 	 * @return 更新后的状态
 	 */
 	@Override
-	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
 		return direction == Direction.DOWN
 				&& !canSurvive(state, level, pos)
 				? Blocks.AIR.defaultBlockState()

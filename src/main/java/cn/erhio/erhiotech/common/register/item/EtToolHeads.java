@@ -1,9 +1,9 @@
 package cn.erhio.erhiotech.common.register.item;
 
 import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.api.item.BasicItem;
 import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import com.tterrag.registrate.util.entry.ItemEntry;
-import net.minecraft.world.item.Item;
 
 /**
  * @author Erhai_lake
@@ -11,12 +11,12 @@ import net.minecraft.world.item.Item;
 public class EtToolHeads {
 	public static final int STONE_COLOR = 0x989892;
 
-	public static final ItemEntry<Item> STONE_HAMMER_HEAD;
-	public static final ItemEntry<Item> STONE_AXE_HEAD;
-	public static final ItemEntry<Item> STONE_PICKAXE_HEAD;
-	public static final ItemEntry<Item> STONE_SHOVEL_HEAD;
-	public static final ItemEntry<Item> STONE_HOE_HEAD;
-	public static final ItemEntry<Item> STONE_SWORD_HEAD;
+	public static final ItemEntry<BasicItem> STONE_HAMMER_HEAD;
+	public static final ItemEntry<BasicItem> STONE_AXE_HEAD;
+	public static final ItemEntry<BasicItem> STONE_PICKAXE_HEAD;
+	public static final ItemEntry<BasicItem> STONE_SHOVEL_HEAD;
+	public static final ItemEntry<BasicItem> STONE_HOE_HEAD;
+	public static final ItemEntry<BasicItem> STONE_SWORD_HEAD;
 
 	static {
 		STONE_HAMMER_HEAD = EtApis.REGISTRATE.toolHead("stone_hammer_head", ToolType.HAMMER)

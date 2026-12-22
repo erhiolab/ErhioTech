@@ -1,15 +1,15 @@
 package cn.erhio.erhiotech.common.block.ore;
 
+import cn.erhio.erhiotech.api.block.BasicBlock;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-public class OreBlock extends Block {
+public class OreBlock extends BasicBlock {
 	@Getter
 	public final OreType type;
 

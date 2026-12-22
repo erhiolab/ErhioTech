@@ -2,6 +2,7 @@ package cn.erhio.erhiotech.common.register.item;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.client.model.ItemModelGen;
+import cn.erhio.erhiotech.api.item.BasicItem;
 import cn.erhio.erhiotech.common.item.FlintAxeItem;
 import cn.erhio.erhiotech.common.item.FlintKnifeItem;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
@@ -31,7 +32,7 @@ public class EtTools {
 			Items.STONE_SWORD
 	);
 
-	public static final ItemEntry<Item> STONE_HAMMER;
+	public static final ItemEntry<BasicItem> STONE_HAMMER;
 	public static final ItemEntry<FlintAxeItem> STONE_AXE;
 	public static final ItemEntry<PickaxeItem> STONE_PICKAXE;
 	public static final ItemEntry<ShovelItem> STONE_SHOVEL;

@@ -1,7 +1,7 @@
 package cn.erhio.erhiotech.event.handler;
 
 import cn.erhio.erhiotech.ErhioTech;
-import cn.erhio.erhiotech.api.client.tooltip.TooltipContext;
+import cn.erhio.erhiotech.api.client.tooltip.TooltipsContext;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -16,9 +16,9 @@ import java.util.function.Consumer;
 
 @EventBusSubscriber(modid = ErhioTech.MODID, value = Dist.CLIENT)
 public class EtTooltipHandler {
-	private static final Map<Item, List<Consumer<TooltipContext>>> TOOLTIPS = new HashMap<>();
+	private static final Map<Item, List<Consumer<TooltipsContext>>> TOOLTIPS = new HashMap<>();
 
-	public static void addTooltip(Item item, Consumer<TooltipContext> tooltip) {
+	public static void addTooltip(Item item, Consumer<TooltipsContext> tooltip) {
 		TOOLTIPS.computeIfAbsent(item, (key) -> {
 			return new ArrayList<>();
 		}).add(tooltip);
@@ -26,12 +26,12 @@ public class EtTooltipHandler {
 
 	@SubscribeEvent
 	public static void onItemTooltip(ItemTooltipEvent event) {
-		List<Consumer<TooltipContext>> callbacks = TOOLTIPS.get(event.getItemStack().getItem());
+		List<Consumer<TooltipsContext>> callbacks = TOOLTIPS.get(event.getItemStack().getItem());
 		if (callbacks == null || callbacks.isEmpty()) {
 			return;
 		}
 
-		TooltipContext context = new TooltipContext(
+		TooltipsContext context = new TooltipsContext(
 				event.getItemStack(),
 				event.getEntity() != null ? event.getEntity().level() : null,
 				event.getToolTip(),

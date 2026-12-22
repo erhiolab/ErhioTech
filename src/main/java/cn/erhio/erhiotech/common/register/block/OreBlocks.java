@@ -1,7 +1,7 @@
 package cn.erhio.erhiotech.common.register.block;
 
 import cn.erhio.erhiotech.api.EtApis;
-import cn.erhio.erhiotech.api.register.builder.block.OreEntry;
+import cn.erhio.erhiotech.api.register.builder.block.ore.OreEntry;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import top.matcha.material_core.common.material.MiningLevels;
 

@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.api.register.builder.block;
+package cn.erhio.erhiotech.api.register.builder.block.ore;
 
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import com.tterrag.registrate.AbstractRegistrate;

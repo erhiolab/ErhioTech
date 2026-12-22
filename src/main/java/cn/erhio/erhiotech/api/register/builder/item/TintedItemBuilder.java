@@ -13,11 +13,11 @@ import java.util.function.Supplier;
  * @author Erhai_lake
  */
 public abstract class TintedItemBuilder<T extends Item, B extends TintedItemBuilder<T, B>> {
-	private final ItemBuilder<T, EtRegistrate> item;
+	private final EtItemBuilder<T, EtRegistrate> item;
 	private IntSupplier headColor;
 
 	// 工具头单独显示时位于第零层
-	protected TintedItemBuilder(ItemBuilder<T, EtRegistrate> item, int headLayer) {
+	protected TintedItemBuilder(EtItemBuilder<T, EtRegistrate> item, int headLayer) {
 		this.item = item;
 		item.color(() -> {
 			return () -> {

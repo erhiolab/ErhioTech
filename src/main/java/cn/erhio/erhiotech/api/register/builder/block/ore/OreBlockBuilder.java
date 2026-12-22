@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.api.register.builder.block;
+package cn.erhio.erhiotech.api.register.builder.block.ore;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.data.tags.TagsBuilder;

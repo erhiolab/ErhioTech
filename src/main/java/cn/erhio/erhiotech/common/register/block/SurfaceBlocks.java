@@ -56,7 +56,9 @@ public class SurfaceBlocks {
 					return new SurfaceBlock(properties, resource);
 				})
 				.properties((properties) -> {
-					return properties.noCollission().instabreak().sound(sound);
+					return properties.noCollission()
+							.instabreak()
+							.sound(sound);
 				});
 	}
 

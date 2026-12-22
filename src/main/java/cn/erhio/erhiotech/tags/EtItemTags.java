@@ -10,7 +10,8 @@ public class EtItemTags {
 			PLANK_AXES,
 			TOOL_HEADS,
 			HIDDEN_FROM_RECIPE_VIEWERS,
-			FLINTS;
+			FLINTS,
+			HAMMER;
 
 	static {
 		STONE_PIECES = TagsBuilder.item("stone_pieces").erhioTech();
@@ -18,5 +19,6 @@ public class EtItemTags {
 		TOOL_HEADS = TagsBuilder.item("tool_heads").erhioTech();
 		PLANK_AXES = TagsBuilder.item("plank_axes").erhioTech();
 		FLINTS = TagsBuilder.item("flints").common();
+		HAMMER = TagsBuilder.item("tools/hammer").common();
 	}
 }

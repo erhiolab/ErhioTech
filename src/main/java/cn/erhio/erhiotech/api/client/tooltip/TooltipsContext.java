@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-public class TooltipContext {
+public class TooltipsContext {
 	@Getter
 	private final ItemStack stack;
 	@Getter
@@ -26,7 +26,7 @@ public class TooltipContext {
 	private final TooltipFlag flag;
 	private final Player player;
 
-	public TooltipContext(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag, Player player) {
+	public TooltipsContext(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag, Player player) {
 		this.stack = stack;
 		this.level = level;
 		this.tooltip = tooltip;

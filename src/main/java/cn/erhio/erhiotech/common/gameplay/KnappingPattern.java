@@ -66,13 +66,13 @@ public enum KnappingPattern {
 	public static final long BLANK = (1L << CELLS) - 1;
 
 	private final ToolType type;
-	private final ItemEntry<Item> output;
+	private final ItemEntry<? extends Item> output;
 	private final ItemEntry<? extends Item> tool;
 	private final int cost;
 	private final long outline;
 
 	// 从左上角开始按行编码, 每个格子占一位
-	KnappingPattern(ToolType type, ItemEntry<Item> output, ItemEntry<? extends Item> tool, int cost, String... rows) {
+	KnappingPattern(ToolType type, ItemEntry<? extends Item> output, ItemEntry<? extends Item> tool, int cost, String... rows) {
 		this.type = type;
 		this.tool = tool;
 		this.output = output;

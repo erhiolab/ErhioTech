@@ -1,6 +1,6 @@
 package cn.erhio.erhiotech.api.register.builder.item;
 
-import cn.erhio.erhiotech.api.client.tooltip.TooltipContext;
+import cn.erhio.erhiotech.api.client.tooltip.TooltipsContext;
 import cn.erhio.erhiotech.event.handler.EtTooltipHandler;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.builders.BuilderCallback;
@@ -142,7 +142,7 @@ public class EtItemBuilder<T extends Item, P> extends ItemBuilder<T, P> {
 		return this;
 	}
 
-	public EtItemBuilder<T, P> tooltip(Consumer<TooltipContext> tooltip) {
+	public EtItemBuilder<T, P> tooltip(Consumer<TooltipsContext> tooltip) {
 		return onRegister((item) -> {
 			EtTooltipHandler.addTooltip(item, tooltip);
 		});

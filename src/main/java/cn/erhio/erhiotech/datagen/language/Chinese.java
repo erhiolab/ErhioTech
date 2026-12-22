@@ -3,7 +3,7 @@ package cn.erhio.erhiotech.datagen.language;
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.ChineseLangProvider;
 import cn.erhio.erhiotech.api.register.builder.item.ToolType;
-import cn.erhio.erhiotech.api.register.builder.block.OreEntry;
+import cn.erhio.erhiotech.api.register.builder.block.ore.OreEntry;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.block.OreBlocks;

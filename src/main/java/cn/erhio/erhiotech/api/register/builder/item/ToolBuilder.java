@@ -3,7 +3,6 @@ package cn.erhio.erhiotech.api.register.builder.item;
 import cn.erhio.erhiotech.api.client.model.ItemModelGen;
 import cn.erhio.erhiotech.api.register.EtRegistrate;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
-import com.tterrag.registrate.builders.ItemBuilder;
 import net.minecraft.world.item.Item;
 
 /**
@@ -13,7 +12,7 @@ public class ToolBuilder<T extends Item> extends TintedItemBuilder<T, ToolBuilde
 	private int handleColor = 0xFFFFFFFF;
 
 	// 成品使用柄和头两层, 仅成品加入工具标签
-	public ToolBuilder(ItemBuilder<T, EtRegistrate> item, ToolType type) {
+	public ToolBuilder(EtItemBuilder<T, EtRegistrate> item, ToolType type) {
 		super(item, 1);
 		item.model(ItemModelGen.layeredTool(type.getHandle(), type.getHead()))
 				.tab(EtCreativeTabs.TOOLS.getKey())
