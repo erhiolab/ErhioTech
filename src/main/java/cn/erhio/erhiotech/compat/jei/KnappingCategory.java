@@ -6,6 +6,7 @@ import cn.erhio.erhiotech.client.KnappingScreen;
 import cn.erhio.erhiotech.common.gameplay.KnappingPattern;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
+import cn.erhio.erhiotech.compat.jei.api.JeiRecipeType;
 import cn.erhio.erhiotech.tags.EtItemTags;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
@@ -20,11 +21,13 @@ import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
 
@@ -34,8 +37,6 @@ import java.util.Arrays;
 public class KnappingCategory extends ModularUIRecipeCategory<KnappingPattern> {
 	private static final int WIDTH = 154;
 	private static final int HEIGHT = 94;
-
-	public static final RecipeType<KnappingPattern> TYPE = new RecipeType<>(EtApis.loadResource("knapping"), KnappingPattern.class);
 
 	@Getter
 	private final IDrawable icon;
@@ -47,7 +48,7 @@ public class KnappingCategory extends ModularUIRecipeCategory<KnappingPattern> {
 
 	@Override
 	public RecipeType<KnappingPattern> getRecipeType() {
-		return TYPE;
+		return JeiRecipeType.KNAPPING;
 	}
 
 	@Override
@@ -72,19 +73,7 @@ public class KnappingCategory extends ModularUIRecipeCategory<KnappingPattern> {
 
 	// 复用打制轮廓, 将物品槽交给 LDLib2 绑定到 JEI
 	private static ModularUI createUI(KnappingPattern pattern) {
-		UIElement root = new UIElement() {
-			@Override
-			public void drawBackgroundTexture(GUIContext context) {
-				GuiGraphics graphics = context.graphics;
-				graphics.drawString(Minecraft.getInstance().font, "→", 114, 28, 0xFF38332B, false);
-				graphics.drawString(Minecraft.getInstance().font, KnappingScreen.text("jei"), 2, 68, 0xFF38332B, false);
-				graphics.drawString(Minecraft.getInstance().font, KnappingScreen.text("tools"), 2, 81, 0xFF38332B, false);
-			}
-		};
-		root.layout((layout) -> {
-			layout.width(WIDTH);
-			layout.height(HEIGHT);
-		});
+		UIElement root = createRoot();
 		root.addChild(new KnappingGrid(pattern, 8, 53, 5));
 		ItemStack[] pieces = Ingredient.of(EtItemTags.STONE_PIECES).getItems();
 		for (int index = 0; index < pattern.getCost(); index++) {
@@ -93,6 +82,25 @@ public class KnappingCategory extends ModularUIRecipeCategory<KnappingPattern> {
 		root.addChild(slot(11, 45, IngredientIO.INPUT, EtItems.FLINT_FLAKE.asStack(), EtTools.STONE_HAMMER.asStack()));
 		root.addChild(slot(131, 23, IngredientIO.OUTPUT, pattern.getOutput().asStack()));
 		return ModularUI.of(UI.of(root));
+	}
+
+	private static @NonNull UIElement createRoot() {
+		UIElement root = new UIElement() {
+			@Override
+			public void drawBackgroundTexture(GUIContext context) {
+				GuiGraphics graphics = context.graphics;
+				Font font = Minecraft.getInstance().font;
+
+				graphics.drawString(font, "→", 114, 28, 0xFF38332B, false);
+				graphics.drawString(font, KnappingScreen.text("jei"), 2, 68, 0xFF38332B, false);
+				graphics.drawString(font, KnappingScreen.text("tools"), 2, 81, 0xFF38332B, false);
+			}
+		};
+		root.layout((layout) -> {
+			layout.width(WIDTH);
+			layout.height(HEIGHT);
+		});
+		return root;
 	}
 
 	// 提供全部候选物品以支持轮换, 查询与悬停提示
