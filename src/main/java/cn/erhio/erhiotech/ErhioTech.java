@@ -28,6 +28,7 @@ public class ErhioTech {
 
 	private static void register(IEventBus bus) {
 		EtBlocks.init();
+		EtBlockEntities.init();
 		EtItems.init();
 		EtRecipeTypes.init();
 		EtConditionTypes.init(bus);
