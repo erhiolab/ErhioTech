@@ -11,7 +11,7 @@ import java.util.Collection;
 /**
  * @author Erhai_lake
  */
-public interface EtRecipeBuilder<SELF extends EtRecipeBuilder<SELF>> {
+public interface IRecipeBuilderSugar<SELF extends IRecipeBuilderSugar<SELF>> {
 	// 设置配方的加载条件
 	SELF withCondition(ICondition condition);
 

@@ -1,6 +1,6 @@
 package cn.erhio.erhiotech.api.data.recipe.builder.knapping;
 
-import cn.erhio.erhiotech.api.data.recipe.builder.EtRecipeBuilder;
+import cn.erhio.erhiotech.api.data.recipe.builder.IRecipeBuilderSugar;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingCatalyst;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
@@ -19,7 +19,7 @@ import java.util.List;
 /**
  * @author Erhai_lake
  */
-public class KnappingBuilder implements EtRecipeBuilder<KnappingBuilder> {
+public class KnappingBuilder implements IRecipeBuilderSugar<KnappingBuilder> {
 	private final List<String> pattern = new ArrayList<>();
 	private final List<KnappingCatalyst> catalysts = new ArrayList<>();
 	private final List<SizedIngredient> materials = new ArrayList<>();
