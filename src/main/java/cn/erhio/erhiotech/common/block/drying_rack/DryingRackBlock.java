@@ -64,7 +64,13 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 		return DryingRackBlockEntity.class;
 	}
 
-	// 支持含水状态
+	/**
+	 * 我知道为什么会有人问这个方块可以含水
+	 * <p>
+	 * 问就是含水可以当做装饰, 好看
+	 *
+	 * @return
+	 */
 	@Override
 	protected boolean useWaterlogged() {
 		return true;
