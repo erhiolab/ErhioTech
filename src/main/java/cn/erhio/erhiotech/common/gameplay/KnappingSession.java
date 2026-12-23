@@ -34,7 +34,7 @@ import java.util.WeakHashMap;
  */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class KnappingSession {
-	private static final Map<ServerPlayer, KnappingSession> ACTIVE = new WeakHashMap<>();
+	private static final Map<ServerPlayer, KnappingSession> ACTIVE = new WeakHashMap();
 
 	private final int id;
 	private final BlockPos pos;

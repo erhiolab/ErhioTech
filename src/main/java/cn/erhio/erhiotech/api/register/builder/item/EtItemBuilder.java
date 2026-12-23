@@ -37,7 +37,7 @@ public class EtItemBuilder<T extends Item, P> extends ItemBuilder<T, P> {
 			BuilderCallback callback,
 			NonNullFunction<Item.Properties, T> factory
 	) {
-		return new EtItemBuilder<>(registrate, parent, name, callback, factory);
+		return new EtItemBuilder(registrate, parent, name, callback, factory);
 	}
 
 	@Override

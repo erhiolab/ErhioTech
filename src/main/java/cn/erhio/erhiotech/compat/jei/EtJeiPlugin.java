@@ -3,7 +3,7 @@ package cn.erhio.erhiotech.compat.jei;
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.erhiotech.compat.jei.api.JeiRecipeType;
-import cn.erhio.erhiotech.compat.jei.category.KnappingCategory;
+import cn.erhio.erhiotech.compat.jei.category.knapping.KnappingCategory;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;

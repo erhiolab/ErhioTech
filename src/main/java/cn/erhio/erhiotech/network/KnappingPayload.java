@@ -2,7 +2,7 @@ package cn.erhio.erhiotech.network;
 
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.api.EtApis;
-import cn.erhio.erhiotech.client.KnappingScreen;
+import cn.erhio.erhiotech.client.knapping.KnappingScreen;
 import cn.erhio.erhiotech.common.gameplay.KnappingSession;
 import io.netty.buffer.ByteBuf;
 import lombok.AllArgsConstructor;
@@ -24,7 +24,7 @@ import java.util.BitSet;
 @AllArgsConstructor
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class KnappingPayload implements CustomPacketPayload {
-	private static final Type<KnappingPayload> TYPE = new Type<>(EtApis.loadResource("knapping"));
+	private static final Type<KnappingPayload> TYPE = new Type(EtApis.loadResource("knapping"));
 	private static final StreamCodec<ByteBuf, BitSet> MASK = ByteBufCodecs.BYTE_ARRAY.map(BitSet::valueOf, BitSet::toByteArray);
 	public static final int OPEN = -1;
 	public static final int CLOSE = -2;

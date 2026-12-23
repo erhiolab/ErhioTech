@@ -1,7 +1,7 @@
-package cn.erhio.erhiotech.compat.jei.category;
+package cn.erhio.erhiotech.compat.jei.category.knapping;
 
-import cn.erhio.erhiotech.client.KnappingGrid;
-import cn.erhio.erhiotech.client.KnappingScreen;
+import cn.erhio.erhiotech.client.knapping.KnappingGrid;
+import cn.erhio.erhiotech.client.knapping.KnappingScreen;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingCatalyst;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.erhiotech.common.register.item.EtTools;
@@ -10,7 +10,6 @@ import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
-import com.lowdragmc.lowdraglib2.gui.ui.rendering.GUIContext;
 import com.lowdragmc.lowdraglib2.integration.xei.IngredientIO;
 import com.lowdragmc.lowdraglib2.integration.xei.jei.ModularUIRecipeCategory;
 import dev.vfyjxf.taffy.style.TaffyPosition;
@@ -18,9 +17,6 @@ import lombok.Getter;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeType;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -90,23 +86,10 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 	}
 
 	private static @NonNull UIElement createRoot(KnappingRecipe recipe) {
-		UIElement root = new UIElement() {
-			@Override
-			public void drawBackgroundTexture(GUIContext context) {
-				GuiGraphics graphics = context.graphics;
-				Font font = Minecraft.getInstance().font;
-
-				graphics.drawString(font, "→", 114, 28, 0xFF38332B, false);
-				graphics.drawString(font, KnappingScreen.text("jei"), 2, 82, 0xFF38332B, false);
-				List<SizedIngredient> materials = recipe.getMaterials();
-				for (int index = 0; index < materials.size() && index < 3; index++) {
-					graphics.drawString(font, "×" + materials.get(index).count(), 20, 7 + index * 20, 0xFF38332B, false);
-				}
-			}
-		};
-		root.layout((layout) -> {
-			layout.width(WIDTH);
-			layout.height(HEIGHT);
+		UIElement root = new KnappingInfoElement(recipe);
+		root.layout((style) -> {
+			style.width(WIDTH);
+			style.height(HEIGHT);
 		});
 		return root;
 	}

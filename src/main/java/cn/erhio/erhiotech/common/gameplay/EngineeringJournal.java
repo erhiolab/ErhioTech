@@ -32,7 +32,7 @@ public class EngineeringJournal implements CustomPacketPayload {
 	/**
 	 * 手记同步包
 	 */
-	private static final Type<EngineeringJournal> TYPE = new Type<>(EtApis.loadResource("journal"));
+	private static final Type<EngineeringJournal> TYPE = new Type(EtApis.loadResource("journal"));
 
 	/**
 	 * 本地玩家的手记副本

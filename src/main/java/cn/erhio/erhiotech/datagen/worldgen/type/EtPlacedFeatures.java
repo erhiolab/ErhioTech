@@ -69,7 +69,8 @@ public class EtPlacedFeatures {
 	private static List<PlacementModifier> placement(int count) {
 		BlockPredicate predicate = BlockPredicate.allOf(
 				BlockPredicate.matchesBlocks(Blocks.AIR),
-				BlockPredicate.matchesBlocks(new Vec3i(0, -1, 0), GROUND));
+				BlockPredicate.matchesBlocks(new Vec3i(0, -1, 0), GROUND)
+		);
 		return List.of(
 				CountPlacement.of(count),
 				InSquarePlacement.spread(),
@@ -83,6 +84,9 @@ public class EtPlacedFeatures {
 	 * 生成地物摆放的资源键
 	 */
 	private static ResourceKey<PlacedFeature> create(String name) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, EtApis.loadResource(name));
+		return ResourceKey.create(
+				Registries.PLACED_FEATURE,
+				EtApis.loadResource(name)
+		);
 	}
 }

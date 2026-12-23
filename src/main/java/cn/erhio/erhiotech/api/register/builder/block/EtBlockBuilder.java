@@ -38,7 +38,7 @@ public class EtBlockBuilder <T extends Block, P> extends BlockBuilder<T, P> {
 			BuilderCallback callback,
 			NonNullFunction<BlockBehaviour.Properties, T> factory
 	) {
-		EtBlockBuilder<T, P> builder = new EtBlockBuilder<>(owner, parent, name, callback, factory, BlockBehaviour.Properties::of);
+		EtBlockBuilder<T, P> builder = new EtBlockBuilder(owner, parent, name, callback, factory, BlockBehaviour.Properties::of);
 		builder.defaultBlockstate();
 		builder.defaultLoot();
 		builder.defaultLang();

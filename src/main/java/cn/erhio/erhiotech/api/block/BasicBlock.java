@@ -7,7 +7,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -64,6 +66,27 @@ public class BasicBlock extends Block implements IFluidInteractable {
 	@Override
 	public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
 		return useOn(new UseContext(state, level, pos, player, hand, result));
+	}
+
+	// 1.21.1 起原版改走 useItemOn, 不再调用 use
+	@Override
+	protected ItemInteractionResult useItemOn(@NotNull ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+		return itemResult(use(state, level, pos, player, hand, result));
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult result) {
+		return use(state, level, pos, player, InteractionHand.MAIN_HAND, result);
+	}
+
+	private static ItemInteractionResult itemResult(InteractionResult result) {
+		return switch (result) {
+			case SUCCESS, SUCCESS_NO_ITEM_USED -> ItemInteractionResult.SUCCESS;
+			case CONSUME -> ItemInteractionResult.CONSUME;
+			case CONSUME_PARTIAL -> ItemInteractionResult.CONSUME_PARTIAL;
+			case FAIL -> ItemInteractionResult.FAIL;
+			default -> ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		};
 	}
 
 	public InteractionResult useOn(UseContext context) {

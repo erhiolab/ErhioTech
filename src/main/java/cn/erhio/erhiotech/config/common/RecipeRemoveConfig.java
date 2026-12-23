@@ -18,10 +18,10 @@ public class RecipeRemoveConfig extends ConfigModule {
 	 * 配方移除数据.
 	 */
 	@Getter
-	private final Set<String> modIds = new HashSet<>();
+	private final Set<String> modIds = new HashSet();
 
 	@Getter
-	private final Set<ResourceLocation> recipeIds = new HashSet<>();
+	private final Set<ResourceLocation> recipeIds = new HashSet();
 
 	public RecipeRemoveConfig(ModConfigSpec.Builder builder) {
 		super(builder, "recipe_remove");
@@ -58,7 +58,7 @@ public class RecipeRemoveConfig extends ConfigModule {
 	}
 
 	private static List<String> createDefaultRecipes() {
-		List<String> recipes = new ArrayList<>(List.of(
+		List<String> recipes = new ArrayList(List.of(
 				// 工作方块
 				"minecraft:crafting_table",
 				"minecraft:furnace",

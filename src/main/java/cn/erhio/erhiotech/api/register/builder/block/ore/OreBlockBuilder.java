@@ -68,7 +68,7 @@ public class OreBlockBuilder extends AbstractBuilder<Block, OreBlock, EtRegistra
 
 	public OreBlockBuilder(EtRegistrate registrate, String name, BuilderCallback callback, NonNullBiFunction<BlockBehaviour.Properties, OreType, OreBlock> factory) {
 		super(registrate, registrate, name, callback, Registries.BLOCK);
-		variants = new EnumMap<>(OreType.class);
+		variants = new EnumMap(OreType.class);
 		this.registrate = registrate;
 		this.factory = factory;
 		color = 0xFFFFFF;

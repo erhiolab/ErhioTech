@@ -16,11 +16,11 @@ import java.util.function.Consumer;
 
 @EventBusSubscriber(modid = ErhioTech.MODID, value = Dist.CLIENT)
 public class EtTooltipHandler {
-	private static final Map<Item, List<Consumer<TooltipsContext>>> TOOLTIPS = new HashMap<>();
+	private static final Map<Item, List<Consumer<TooltipsContext>>> TOOLTIPS = new HashMap();
 
 	public static void addTooltip(Item item, Consumer<TooltipsContext> tooltip) {
 		TOOLTIPS.computeIfAbsent(item, (key) -> {
-			return new ArrayList<>();
+			return new ArrayList();
 		}).add(tooltip);
 	}
 

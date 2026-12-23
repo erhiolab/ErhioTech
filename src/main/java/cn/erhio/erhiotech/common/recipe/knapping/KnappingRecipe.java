@@ -28,10 +28,18 @@ import java.util.Optional;
  */
 @Getter
 public class KnappingRecipe implements Recipe<SingleRecipeInput> {
+	private final List<String> pattern;
+	private final List<KnappingCatalyst> catalysts;
+	private final List<SizedIngredient> materials;
+	private final ItemStack result;
+	private final int width;
+	private final int height;
+	private final BitSet outline;
+
 	// 用料允许单条或数组
 	private static final Codec<List<SizedIngredient>> MATERIAL_CODEC = Codec.either(SizedIngredient.FLAT_CODEC, SizedIngredient.FLAT_CODEC.listOf())
 			.xmap((either) -> {
-				List<SizedIngredient> list = new ArrayList<>();
+				List<SizedIngredient> list = new ArrayList();
 				either.ifLeft(list::add);
 				either.ifRight(list::addAll);
 				return list;
@@ -55,14 +63,6 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 			ItemStack.STREAM_CODEC, KnappingRecipe::getResult,
 			KnappingRecipe::new
 	);
-
-	private final List<String> pattern;
-	private final List<KnappingCatalyst> catalysts;
-	private final List<SizedIngredient> materials;
-	private final ItemStack result;
-	private final int width;
-	private final int height;
-	private final BitSet outline;
 
 	// 由图样行推出尺寸与保留轮廓
 	public KnappingRecipe(List<String> pattern, List<KnappingCatalyst> catalysts, List<SizedIngredient> materials, ItemStack result) {
@@ -127,7 +127,7 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 	// 读取全部打制配方, 按标识排序
 	public static List<RecipeHolder<KnappingRecipe>> all(Level level) {
 		RecipeManager manager = level.getRecipeManager();
-		List<RecipeHolder<KnappingRecipe>> list = new ArrayList<>(manager.getAllRecipesFor(EtRecipeTypes.KNAPPING.getRecipeType()));
+		List<RecipeHolder<KnappingRecipe>> list = new ArrayList(manager.getAllRecipesFor(EtRecipeTypes.KNAPPING.getRecipeType()));
 		list.sort(Comparator.comparing(RecipeHolder::id));
 		return list;
 	}
@@ -139,12 +139,12 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		if (holder.isEmpty() || !(holder.get().value() instanceof KnappingRecipe recipe)) {
 			return null;
 		}
-		return new RecipeHolder<>(holder.get().id(), recipe);
+		return new RecipeHolder(holder.get().id(), recipe);
 	}
 
 	// 筛选主手物品可作催化剂的配方
 	public static List<RecipeHolder<KnappingRecipe>> collect(Level level, ItemStack tool) {
-		List<RecipeHolder<KnappingRecipe>> list = new ArrayList<>();
+		List<RecipeHolder<KnappingRecipe>> list = new ArrayList();
 
 		for (RecipeHolder<KnappingRecipe> holder : all(level)) {
 			if (holder.value().getCatalyst(tool) != null) {

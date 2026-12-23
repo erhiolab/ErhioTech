@@ -37,7 +37,7 @@ public class EtRecipeTypeBuilder<T extends Recipe<?>> extends NoConfigBuilder<Re
 
 	@Override
 	protected @NotNull RecipeEntry<T> createEntryWrapper(@NotNull DeferredHolder<RecipeType<?>, RecipeType<T>> type) {
-		return new RecipeEntry<>(
+		return new RecipeEntry(
 				getOwner(),
 				ResourceLocation.fromNamespaceAndPath(getOwner().getModid(), getName()),
 				type,

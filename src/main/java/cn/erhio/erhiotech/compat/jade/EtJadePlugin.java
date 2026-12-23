@@ -1,6 +1,8 @@
 package cn.erhio.erhiotech.compat.jade;
 
+import cn.erhio.erhiotech.common.block.drying_rack.DryingRackBlock;
 import cn.erhio.erhiotech.compat.jade.provider.CampfireTimeProvider;
+import cn.erhio.erhiotech.compat.jade.provider.DryingRackProvider;
 import net.minecraft.world.level.block.CampfireBlock;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -19,5 +21,6 @@ public class EtJadePlugin implements IWailaPlugin {
 	@Override
 	public void registerClient(IWailaClientRegistration registration) {
 		registration.registerBlockComponent(new CampfireTimeProvider(), CampfireBlock.class);
+		registration.registerBlockComponent(new DryingRackProvider(), DryingRackBlock.class);
 	}
 }

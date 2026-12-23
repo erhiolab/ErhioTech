@@ -34,7 +34,7 @@ public class EtRecipeBuilder<T extends Recipe<?>> {
 				.register();
 
 		return registrate.recipeType(name, () -> {
-			return new RecipeType<>() {
+			return new RecipeType() {
 				@Override
 				public String toString() {
 					return id.toString();

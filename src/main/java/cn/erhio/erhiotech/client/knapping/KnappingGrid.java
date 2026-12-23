@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.client;
+package cn.erhio.erhiotech.client.knapping;
 
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;

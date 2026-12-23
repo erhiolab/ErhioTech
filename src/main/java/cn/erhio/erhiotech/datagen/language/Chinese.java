@@ -6,6 +6,7 @@ import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.api.register.builder.block.ore.OreEntry;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import cn.erhio.erhiotech.common.register.EtItems;
+import cn.erhio.erhiotech.common.register.block.FunctionalBlocks;
 import cn.erhio.erhiotech.common.register.block.OreBlocks;
 import cn.erhio.erhiotech.common.register.block.SurfaceBlocks;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
@@ -92,6 +93,7 @@ public class Chinese {
 		provider.addBlock(SurfaceBlocks.TWIG, "枯枝");
 		provider.addBlock(SurfaceBlocks.ROCK_FLINT, "地表燧石");
 		provider.addBlock(SurfaceBlocks.LOOSE_STONE, "地表石块");
+		provider.addBlock(FunctionalBlocks.DRYING_RACK, "晾晒架");
 		addOre(provider, OreBlocks.TIN, "锡");
 	}
 
@@ -132,6 +134,7 @@ public class Chinese {
 	private static void addCreativeTab(ChineseLangProvider provider) {
 		provider.add(EtTranKeys.MAIN_TAB, "Erhio Tech");
 		provider.add(EtTranKeys.TOOLS_TAB, "Erhio Tech - 工具");
+		provider.add(EtTranKeys.FUNCTIONAL_TAB, "Erhio Tech - 功能性");
 	}
 
 	/**
@@ -169,6 +172,7 @@ public class Chinese {
 	private static void addJade(ChineseLangProvider provider) {
 		provider.add(EtTranKeys.JADE_PLUGIN, "洱海科技");
 		provider.add(EtTranKeys.JADE_CAMPFIRE_TIME, "营火燃烧时间");
+		provider.add(EtTranKeys.JADE_DRYING_RACK, "晾晒架");
 	}
 
 	/**
@@ -179,6 +183,7 @@ public class Chinese {
 	private static void addTooltip(ChineseLangProvider provider) {
 		provider.add(EtTranKeys.TOOLTIP_BURN_REMAINING, "剩余燃烧时间：%s");
 		provider.add(EtTranKeys.TOOLTIP_BURN_AVAILABLE, "可燃烧时间：%s");
+		provider.add(EtTranKeys.TOOLTIP_DRYING_SECONDS, "%s秒");
 	}
 
 	/**

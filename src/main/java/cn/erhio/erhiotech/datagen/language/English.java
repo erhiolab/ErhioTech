@@ -34,6 +34,7 @@ public class English {
 	private static void addCreativeTab(EnglishLangProvider provider) {
 		provider.add(EtTranKeys.MAIN_TAB, "Erhio Tech");
 		provider.add(EtTranKeys.TOOLS_TAB, "Erhio Tech - Tools");
+		provider.add(EtTranKeys.FUNCTIONAL_TAB, "Erhio Tech - Functional");
 	}
 
 	/**
@@ -71,6 +72,7 @@ public class English {
 	private static void addJade(EnglishLangProvider provider) {
 		provider.add(EtTranKeys.JADE_PLUGIN, "ErhioTech");
 		provider.add(EtTranKeys.JADE_CAMPFIRE_TIME, "Campfire Burn Time");
+		provider.add(EtTranKeys.JADE_DRYING_RACK, "Drying Rack");
 	}
 
 	/**
@@ -81,6 +83,7 @@ public class English {
 	private static void addTooltip(EnglishLangProvider provider) {
 		provider.add(EtTranKeys.TOOLTIP_BURN_REMAINING, "Burn time remaining: %s");
 		provider.add(EtTranKeys.TOOLTIP_BURN_AVAILABLE, "Available burn time: %s");
+		provider.add(EtTranKeys.TOOLTIP_DRYING_SECONDS, "%ss");
 	}
 
 	/**

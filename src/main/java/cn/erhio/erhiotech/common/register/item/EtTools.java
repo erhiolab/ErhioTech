@@ -116,6 +116,7 @@ public class EtTools {
 				.properties((properties) -> {
 					return properties.durability(8);
 				})
+				.tab(EtCreativeTabs.TOOLS.getKey())
 				.lang("Fire Drill")
 				.register();
 	}

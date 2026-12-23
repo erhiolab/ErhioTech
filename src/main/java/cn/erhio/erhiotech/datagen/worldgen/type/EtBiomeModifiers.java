@@ -39,10 +39,12 @@ public class EtBiomeModifiers {
 		HolderSet<PlacedFeature> surface = HolderSet.direct(List.of(
 				features.getOrThrow(EtPlacedFeatures.TWIG),
 				features.getOrThrow(EtPlacedFeatures.ROCK_FLINT),
-				features.getOrThrow(EtPlacedFeatures.LOOSE_STONE)));
+				features.getOrThrow(EtPlacedFeatures.LOOSE_STONE)
+		));
 		context.register(SURFACE_RESOURCES, new BiomeModifiers.AddFeaturesBiomeModifier(
 				biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
 				surface,
-				GenerationStep.Decoration.VEGETAL_DECORATION));
+				GenerationStep.Decoration.VEGETAL_DECORATION
+		));
 	}
 }

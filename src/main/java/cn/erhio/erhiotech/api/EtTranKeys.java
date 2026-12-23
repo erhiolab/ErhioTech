@@ -5,7 +5,8 @@ import cn.erhio.erhiotech.ErhioTech;
 public class EtTranKeys {
 	public static final String
 			MAIN_TAB,
-			TOOLS_TAB;
+			TOOLS_TAB,
+			FUNCTIONAL_TAB;
 
 	public static final String
 			KEY_CATEGORY,
@@ -13,11 +14,13 @@ public class EtTranKeys {
 
 	public static final String
 			JADE_PLUGIN,
-			JADE_CAMPFIRE_TIME;
+			JADE_CAMPFIRE_TIME,
+			JADE_DRYING_RACK;
 
 	public static final String
 			TOOLTIP_BURN_REMAINING,
-			TOOLTIP_BURN_AVAILABLE;
+			TOOLTIP_BURN_AVAILABLE,
+			TOOLTIP_DRYING_SECONDS;
 
 	public static final String
 			MESSAGE_NEEDS_FUEL;
@@ -35,15 +38,18 @@ public class EtTranKeys {
 	static {
 		MAIN_TAB = setCreativeTabKey("main");
 		TOOLS_TAB = setCreativeTabKey("tools");
+		FUNCTIONAL_TAB = setCreativeTabKey("functional");
 
 		KEY_CATEGORY = String.format("key.categories.%s", ErhioTech.MODID);
 		KEY_JOURNAL = langKey("key", "journal");
 
 		JADE_PLUGIN = String.format("config.jade.plugin_%s", ErhioTech.MODID);
 		JADE_CAMPFIRE_TIME = String.format("%s.campfire_time", JADE_PLUGIN);
+		JADE_DRYING_RACK = String.format("%s.drying_rack", JADE_PLUGIN);
 
 		TOOLTIP_BURN_REMAINING = langKey("tooltip", "burn_remaining");
 		TOOLTIP_BURN_AVAILABLE = langKey("tooltip", "burn_available");
+		TOOLTIP_DRYING_SECONDS = langKey("tooltip", "drying_seconds");
 
 		MESSAGE_NEEDS_FUEL = langKey("message", "needs_fuel");
 

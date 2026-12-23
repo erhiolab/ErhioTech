@@ -2,6 +2,7 @@ package cn.erhio.erhiotech.common.register;
 
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.api.EtTranKeys;
+import cn.erhio.erhiotech.common.register.block.FunctionalBlocks;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -19,7 +20,8 @@ public class EtCreativeTabs {
 
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab>
 			MAIN,
-			TOOLS;
+			TOOLS,
+			FUNCTIONAL;
 
 	static {
 		TABS = DeferredRegister.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), ErhioTech.MODID);
@@ -35,6 +37,13 @@ public class EtCreativeTabs {
 			return CreativeModeTab.builder()
 					.title(Component.translatable(EtTranKeys.TOOLS_TAB))
 					.icon(EtTools.FLINT_PICKAXE::asStack)
+					.build();
+		});
+
+		FUNCTIONAL = TABS.register("functional", () -> {
+			return CreativeModeTab.builder()
+					.title(Component.translatable(EtTranKeys.FUNCTIONAL_TAB))
+					.icon(FunctionalBlocks.DRYING_RACK::asStack)
 					.build();
 		});
 	}

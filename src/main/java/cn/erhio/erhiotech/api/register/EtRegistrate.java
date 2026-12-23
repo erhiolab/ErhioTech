@@ -95,13 +95,13 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 	}
 
 	public ToolBuilder<SwordItem> sword(String name, Tier tier) {
-		return new ToolBuilder<>(item(name, (properties) -> {
+		return new ToolBuilder(item(name, (properties) -> {
 			return new SwordItem(tier, properties.attributes(SwordItem.createAttributes(tier, 3, -2.4F)));
 		}), ToolType.SWORD);
 	}
 
 	public ToolBuilder<BasicItem> hammer(String name, int durability) {
-		return new ToolBuilder<>(item(name, BasicItem::new)
+		return new ToolBuilder(item(name, BasicItem::new)
 				.properties((properties) -> {
 					return properties.durability(durability);
 				}), ToolType.HAMMER);
@@ -116,7 +116,7 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 			float damage,
 			float speed
 	) {
-		return new ToolBuilder<>(item(name, (properties) -> {
+		return new ToolBuilder(item(name, (properties) -> {
 			return factory.apply(tier, properties.attributes(DiggerItem.createAttributes(tier, damage, speed)));
 		}), type);
 	}
@@ -162,10 +162,10 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 	}
 
 	public <T extends Recipe<?>> @NotNull EtRecipeBuilder<T> recipe(@NotNull String name, @NotNull NonNullSupplier<? extends RecipeSerializer<T>> serializer) {
-		return new EtRecipeBuilder<>(this, name, serializer);
+		return new EtRecipeBuilder(this, name, serializer);
 	}
 
 	public <T extends Recipe<?>> @NotNull EtRecipeTypeBuilder<T> recipeType(@NotNull String name, @NotNull NonNullSupplier<RecipeType<T>> factory, @NotNull Supplier<RecipeSerializer<T>> serializer) {
-		return new EtRecipeTypeBuilder<>(this, self(), name, this::accept, factory, serializer);
+		return new EtRecipeTypeBuilder(this, self(), name, this::accept, factory, serializer);
 	}
 }

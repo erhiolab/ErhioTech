@@ -1,7 +1,8 @@
-package cn.erhio.erhiotech.client;
+package cn.erhio.erhiotech.client.journal;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.EtTranKeys;
+import cn.erhio.erhiotech.client.knapping.KnappingGrid;
 import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.erhiotech.common.register.EtKeyMapping;
@@ -46,7 +47,7 @@ public class JournalScreen extends ModularUIScreen {
 	/**
 	 * 当前界面宽度下已排版的正文
 	 */
-	private final Map<String, List<String>> paragraphs = new HashMap<>();
+	private final Map<String, List<String>> paragraphs = new HashMap();
 
 	/**
 	 * 本地阅读位置
@@ -418,7 +419,7 @@ public class JournalScreen extends ModularUIScreen {
 	 */
 	private List<String> wrap(String text) {
 		int available = right - column - 24;
-		List<String> lines = new ArrayList<>();
+		List<String> lines = new ArrayList();
 		BreakIterator breaks = BreakIterator.getLineInstance(Locale.CHINESE);
 		for (String part : text.split("\\R", -1)) {
 			breaks.setText(part);

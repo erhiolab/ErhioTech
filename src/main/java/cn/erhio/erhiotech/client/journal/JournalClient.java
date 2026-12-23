@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.client;
+package cn.erhio.erhiotech.client.journal;
 
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.common.register.EtKeyMapping;

@@ -36,13 +36,16 @@ public class EtConfiguredFeatures {
 	 */
 	private static void register(BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, Block block) {
 		SimpleBlockConfiguration config = new SimpleBlockConfiguration(BlockStateProvider.simple(block));
-		context.register(key, new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, config));
+		context.register(key, new ConfiguredFeature(Feature.SIMPLE_BLOCK, config));
 	}
 
 	/**
 	 * 生成地物配置的资源键
 	 */
 	private static ResourceKey<ConfiguredFeature<?, ?>> create(String name) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, EtApis.loadResource(name));
+		return ResourceKey.create(
+				Registries.CONFIGURED_FEATURE,
+				EtApis.loadResource(name)
+		);
 	}
 }

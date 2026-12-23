@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.datagen.recipe;
 
 import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.datagen.recipe.type.erhiotech.EtDryingRecipeGen;
 import cn.erhio.erhiotech.datagen.recipe.type.erhiotech.EtKnappingRecipeGen;
 import cn.erhio.erhiotech.datagen.recipe.type.vanilla.EtCookingRecipeGen;
 import cn.erhio.erhiotech.datagen.recipe.type.vanilla.EtCraftingRecipeGen;
@@ -18,6 +19,7 @@ public class EtRecipeProvider extends RecipeProvider {
 	protected static final String SHAPELESS = "crafting/shapeless/";
 	protected static final String COOKING = "cooking/campfire/";
 	protected static final String KNAPPING = "knapping/";
+	protected static final String DRYING = "drying/";
 
 	public EtRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
 		super(output, future);
@@ -38,5 +40,6 @@ public class EtRecipeProvider extends RecipeProvider {
 		EtCraftingRecipeGen.addRecipes(output);
 		EtCookingRecipeGen.addRecipes(output);
 		EtKnappingRecipeGen.addRecipes(output);
+		EtDryingRecipeGen.addRecipes(output);
 	}
 }
