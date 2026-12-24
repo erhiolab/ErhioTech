@@ -1,5 +1,6 @@
 package cn.erhio.erhiotech.api.client.tooltip;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -15,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
+@AllArgsConstructor
 public class TooltipsContext {
 	@Getter
 	private final ItemStack stack;
@@ -25,14 +27,6 @@ public class TooltipsContext {
 	@Getter
 	private final TooltipFlag flag;
 	private final Player player;
-
-	public TooltipsContext(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag, Player player) {
-		this.stack = stack;
-		this.level = level;
-		this.tooltip = tooltip;
-		this.flag = flag;
-		this.player = player;
-	}
 
 	public Player getPlayer() {
 		if (player != null) {

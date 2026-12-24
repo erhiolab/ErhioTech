@@ -18,7 +18,9 @@ public class DryingSlotElement extends Element {
 
 	@Override
 	public void render(GuiGraphics graphics, float x, float y, float alpha, float frameTime) {
-		DisplayHelper.INSTANCE.drawItem(graphics, x + 1.0F, y + 1.0F, stack, 1.0F, label);
+		DisplayHelper helper = DisplayHelper.INSTANCE;
+
+		helper.drawItem(graphics, x + 1.0F, y + 1.0F, stack, 1.0F, label);
 
 		if (label == null) {
 			graphics.blitSprite(CHECKMARK, (int) x + 9, (int) y + 10, 9, 8);
