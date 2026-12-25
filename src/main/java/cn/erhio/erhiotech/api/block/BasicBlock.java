@@ -65,7 +65,7 @@ public class BasicBlock extends Block implements IFluidInteractable {
 
 	@Override
 	public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
-		return useOn(new UseContext(state, level, pos, player, hand, result));
+		return useOn(new UseContext(level, pos, player, hand, state, result));
 	}
 
 	// 1.21.1 起原版改走 useItemOn, 不再调用 use
