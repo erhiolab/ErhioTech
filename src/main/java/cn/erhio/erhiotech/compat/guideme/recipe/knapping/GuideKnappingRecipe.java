@@ -1,19 +1,11 @@
-package cn.erhio.erhiotech.compat.guideme;
+package cn.erhio.erhiotech.compat.guideme.recipe.knapping;
 
 import cn.erhio.erhiotech.client.knapping.KnappingScreen;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingCatalyst;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
-import cn.erhio.erhiotech.common.register.EtRecipeTypes;
 import cn.erhio.erhiotech.common.register.item.EtTools;
-import guideme.compiler.tags.RecipeTypeMappingSupplier;
 import guideme.document.LytSize;
-import guideme.document.block.AlignItems;
-import guideme.document.block.LytBlock;
-import guideme.document.block.LytGuiSprite;
-import guideme.document.block.LytHBox;
-import guideme.document.block.LytSlot;
-import guideme.document.block.LytSlotGrid;
-import guideme.document.block.LytVBox;
+import guideme.document.block.*;
 import guideme.document.block.recipes.LytStandardRecipeBox;
 import guideme.render.GuiAssets;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -23,15 +15,9 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EtGuideRecipeTypes implements RecipeTypeMappingSupplier {
-	// 把打制配方接入指南的配方框
-	@Override
-	public void collect(RecipeTypeMappings mappings) {
-		mappings.add(EtRecipeTypes.KNAPPING.getRecipeType(), EtGuideRecipeTypes::knapping);
-	}
-
+public class GuideKnappingRecipe {
 	// 打制配方以图样作自定义主体
-	private static LytBlock knapping(RecipeHolder<KnappingRecipe> holder) {
+	public static LytBlock knapping(RecipeHolder<KnappingRecipe> holder) {
 		KnappingRecipe recipe = holder.value();
 
 		return LytStandardRecipeBox.builder()

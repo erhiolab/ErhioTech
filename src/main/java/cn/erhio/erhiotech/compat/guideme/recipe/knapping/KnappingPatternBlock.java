@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.compat.guideme;
+package cn.erhio.erhiotech.compat.guideme.recipe.knapping;
 
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import guideme.color.ConstantColor;
