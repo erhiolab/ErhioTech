@@ -689,5 +689,17 @@
     },
     "done": true
   },
+  "erhiotech:recipes/misc/crafting/shaped/material/grass_rope": {
+    "criteria": {
+      "fiber": "2026-12-26 17:26:32 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/food/cooking/campfire/food/slice/mutton": {
+    "criteria": {
+      "slice": "2026-12-26 17:26:39 +0800"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }
