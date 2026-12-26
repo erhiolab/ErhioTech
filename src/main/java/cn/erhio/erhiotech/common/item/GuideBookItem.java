@@ -17,10 +17,12 @@ public class GuideBookItem extends BasicItem {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
+
 		if (level.isClientSide()) {
 			GuidesCommon.openGuide(player, EtApis.loadResource("guide"));
 			return InteractionResultHolder.sidedSuccess(stack, true);
 		}
+
 		return InteractionResultHolder.success(stack);
 	}
 }

@@ -2,8 +2,8 @@ package cn.erhio.erhiotech.datagen.language;
 
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.ChineseLangProvider;
-import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.api.register.builder.block.ore.OreEntry;
+import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.block.FunctionalBlocks;
@@ -82,6 +82,7 @@ public class Chinese {
 		provider.addItem(EtFoods.COOKED_CHICKEN_SLICE, "烤鸡肉片");
 		provider.addItem(EtFoods.RABBIT_SLICE, "生兔肉片");
 		provider.addItem(EtFoods.COOKED_RABBIT_SLICE, "烤兔肉片");
+		provider.addItem(EtItems.GUIDE_BOOK, "指南书");
 	}
 
 	/**

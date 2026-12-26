@@ -14,6 +14,11 @@ import com.tterrag.registrate.util.entry.ItemEntry;
  */
 public class EtItems {
 	/**
+	 * 指南书
+	 */
+	public static final ItemEntry<GuideBookItem> GUIDE_BOOK;
+
+	/**
 	 * 圆石碎块
 	 */
 	public static final ItemEntry<BasicItem> COBBLESTONE_PIECE;
@@ -62,11 +67,6 @@ public class EtItems {
 	 * 燧石碎屑
 	 */
 	public static final ItemEntry<BasicItem> FLINT_CHIPS;
-
-	/**
-	 * 指南书
-	 */
-	public static final ItemEntry<GuideBookItem> GUIDE_BOOK;
 
 	static {
 		GUIDE_BOOK = EtApis.REGISTRATE.item("guide_book", GuideBookItem::new)

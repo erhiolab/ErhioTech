@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.common.item;
+package cn.erhio.erhiotech.common.item.tool.flint;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;

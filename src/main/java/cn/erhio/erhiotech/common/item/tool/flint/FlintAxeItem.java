@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.common.item;
+package cn.erhio.erhiotech.common.item.tool.flint;
 
 import cn.erhio.erhiotech.api.item.ICraftingDamageItem;
 import net.minecraft.world.item.AxeItem;
