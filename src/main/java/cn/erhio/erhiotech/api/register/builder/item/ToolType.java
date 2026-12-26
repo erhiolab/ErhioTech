@@ -9,9 +9,6 @@ import net.minecraft.world.item.Item;
 
 import java.util.Locale;
 
-/**
- * @author Erhai_lake
- */
 @Getter
 public enum ToolType {
 	HAMMER(EtItemTags.HAMMER, 1.35F, -3.0F, -3.0F),

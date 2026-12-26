@@ -7,9 +7,6 @@ import top.matcha.material_core.common.material.MaterialDefinition;
 import top.matcha.material_core.common.material.MiningLevels;
 import top.matcha.material_core.common.material.event.RegisterMaterialEvent;
 
-/**
- * @author Erhai_lake
- */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class EtMaterials {
 	public static MaterialDefinition TIN;

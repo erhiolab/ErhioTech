@@ -14,9 +14,6 @@ import net.minecraft.world.item.*;
 import java.util.List;
 import java.util.function.BiFunction;
 
-/**
- * @author Erhai_lake
- */
 public class EtTools {
 	// 创造模式和配方浏览器共用的原版工具清单
 	public static final List<Item> HIDDEN_VANILLA_TOOLS = List.of(

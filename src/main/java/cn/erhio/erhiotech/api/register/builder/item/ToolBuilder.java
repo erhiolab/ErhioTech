@@ -5,9 +5,6 @@ import cn.erhio.erhiotech.api.register.EtRegistrate;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import net.minecraft.world.item.Item;
 
-/**
- * @author Erhai_lake
- */
 public class ToolBuilder<T extends Item> extends TintedItemBuilder<T, ToolBuilder<T>> {
 	private int handleColor = 0xFFFFFFFF;
 

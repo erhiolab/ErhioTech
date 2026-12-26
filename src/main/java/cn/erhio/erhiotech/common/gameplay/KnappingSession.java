@@ -29,9 +29,6 @@ import java.util.BitSet;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * @author Erhai_lake
- */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class KnappingSession {
 	private static final Map<ServerPlayer, KnappingSession> ACTIVE = new WeakHashMap();

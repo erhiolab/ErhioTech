@@ -5,9 +5,6 @@ import cn.erhio.erhiotech.api.item.BasicItem;
 import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
-/**
- * @author Erhai_lake
- */
 public class EtToolHeads {
 	public static final int STONE_COLOR = 0x989892;
 

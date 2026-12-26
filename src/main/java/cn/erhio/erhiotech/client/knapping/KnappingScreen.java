@@ -22,9 +22,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.BitSet;
 import java.util.List;
 
-/**
- * @author Erhai_lake
- */
 public class KnappingScreen extends ModularUIScreen {
 	private static final int WIDTH = 304;
 	private static final int HEIGHT = 210;

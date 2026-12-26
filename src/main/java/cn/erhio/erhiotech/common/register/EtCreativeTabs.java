@@ -14,9 +14,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * @author Erhai_lake
- */
 public class EtCreativeTabs {
 	private static final DeferredRegister<CreativeModeTab> TABS;
 

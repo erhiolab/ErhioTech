@@ -8,9 +8,6 @@ import net.neoforged.neoforge.common.conditions.NotCondition;
 
 import java.util.Collection;
 
-/**
- * @author Erhai_lake
- */
 public interface IRecipeBuilderSugar<SELF extends IRecipeBuilderSugar<SELF>> {
 	// 设置配方的加载条件
 	SELF withCondition(ICondition condition);

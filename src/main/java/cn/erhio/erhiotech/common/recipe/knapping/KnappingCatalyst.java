@@ -11,9 +11,6 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
-/**
- * @author Erhai_lake
- */
 @Getter
 @AllArgsConstructor
 public class KnappingCatalyst {

@@ -9,9 +9,6 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
 
-/**
- * @author Erhai_lake
- */
 public class EtFoods {
 	/**
 	 * 生羊肉片

@@ -23,9 +23,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * @author Erhai_lake
- */
 @Getter
 public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 	private final List<String> pattern;

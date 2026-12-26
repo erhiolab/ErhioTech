@@ -5,9 +5,6 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 
-/**
- * @author Erhai_lake
- */
 public class FlintAxeItem extends AxeItem implements ICraftingDamageItem {
 	/**
 	 * 创建可劈木板的燧石斧

@@ -14,9 +14,6 @@ import net.neoforged.fml.loading.FMLPaths;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * @author Erhai_lake
- */
 @Mod(ErhioTech.MODID)
 public class ErhioTech {
 	public static final String MODID = "erhiotech";

@@ -24,9 +24,6 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-/**
- * @author Erhai_lake
- */
 public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<KnappingRecipe>> {
 	private static final int WIDTH = 154;
 	private static final int HEIGHT = 94;

@@ -8,9 +8,6 @@ import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 
-/**
- * @author Erhai_lake
- */
 @WailaPlugin
 public class EtJadePlugin implements IWailaPlugin {
 	/**

@@ -10,9 +10,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import java.util.BitSet;
 import java.util.function.IntConsumer;
 
-/**
- * @author Erhai_lake
- */
 public class KnappingGrid extends UIElement {
 	private final int step;
 	private final int x;

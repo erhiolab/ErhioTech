@@ -27,9 +27,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-/**
- * @author Erhai_lake
- */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class StoneAgeEvent {
 	/**

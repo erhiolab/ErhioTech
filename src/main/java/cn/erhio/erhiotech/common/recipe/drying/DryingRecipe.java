@@ -27,9 +27,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * @author Erhai_lake
- */
 @Getter
 @AllArgsConstructor
 public class DryingRecipe implements Recipe<SingleRecipeInput> {

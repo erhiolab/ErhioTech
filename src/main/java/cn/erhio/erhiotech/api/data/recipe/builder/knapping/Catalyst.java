@@ -8,9 +8,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
-/**
- * @author Erhai_lake
- */
 public class Catalyst {
 	private final Ingredient ingredient;
 	private final int count;

@@ -14,9 +14,6 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * @author Erhai_lake
- */
 public class CampfireFuel {
 	/**
 	 * 点燃时记录熄灭时刻, 未点燃时记录已有燃料的刻数

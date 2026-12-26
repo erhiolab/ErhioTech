@@ -12,9 +12,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
-/**
- * @author Erhai_lake
- */
 public class DryingBuilder implements IRecipeBuilderSugar<DryingBuilder> {
 	private Ingredient ingredient;
 	private int time;

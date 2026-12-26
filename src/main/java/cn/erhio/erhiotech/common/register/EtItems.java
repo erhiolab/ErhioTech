@@ -9,9 +9,6 @@ import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
-/**
- * @author Erhai_lake
- */
 public class EtItems {
 	/**
 	 * 指南书

@@ -26,9 +26,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 
-/**
- * @author Erhai_lake
- */
 public class SurfaceBlock extends BasicBlock {
 	/**
 	 * 拾取物品

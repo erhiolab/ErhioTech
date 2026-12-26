@@ -17,9 +17,6 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 import java.util.BitSet;
 
-/**
- * @author Erhai_lake
- */
 @Getter
 @AllArgsConstructor
 @EventBusSubscriber(modid = ErhioTech.MODID)

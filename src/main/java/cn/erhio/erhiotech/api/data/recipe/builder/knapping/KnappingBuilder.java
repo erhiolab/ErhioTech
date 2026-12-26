@@ -16,9 +16,6 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author Erhai_lake
- */
 public class KnappingBuilder implements IRecipeBuilderSugar<KnappingBuilder> {
 	private final List<String> pattern = new ArrayList();
 	private final List<KnappingCatalyst> catalysts = new ArrayList();

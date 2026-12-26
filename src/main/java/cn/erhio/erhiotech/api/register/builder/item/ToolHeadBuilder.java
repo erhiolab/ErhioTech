@@ -6,9 +6,6 @@ import cn.erhio.erhiotech.api.register.EtRegistrate;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.tags.EtItemTags;
 
-/**
- * @author Erhai_lake
- */
 public class ToolHeadBuilder extends TintedItemBuilder<BasicItem, ToolHeadBuilder> {
 	@Override
 	protected ToolHeadBuilder self() {

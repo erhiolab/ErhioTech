@@ -9,9 +9,6 @@ import top.matcha.material_core.common.material.MaterialDefinition;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
-/**
- * @author Erhai_lake
- */
 public abstract class TintedItemBuilder<T extends Item, B extends TintedItemBuilder<T, B>> {
 	private final EtItemBuilder<T, EtRegistrate> item;
 	private IntSupplier headColor;

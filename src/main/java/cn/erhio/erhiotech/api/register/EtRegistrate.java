@@ -32,9 +32,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
 
-/**
- * @author Erhai_lake
- */
 public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 	/**
 	 * 私有构造函数

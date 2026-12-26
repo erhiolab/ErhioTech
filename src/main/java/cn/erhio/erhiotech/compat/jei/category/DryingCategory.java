@@ -25,9 +25,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-/**
- * @author Erhai_lake
- */
 public class DryingCategory extends ModularUIRecipeCategory<RecipeHolder<DryingRecipe>> {
 	private static final int WIDTH = 120;
 	private static final int HEIGHT = 52;

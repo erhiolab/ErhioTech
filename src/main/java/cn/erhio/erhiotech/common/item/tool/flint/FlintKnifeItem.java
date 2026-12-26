@@ -14,9 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 
-/**
- * @author Erhai_lake
- */
 public class FlintKnifeItem extends FlintAxeItem {
 	/**
 	 * 创建可割草, 剥皮和切肉的小刀

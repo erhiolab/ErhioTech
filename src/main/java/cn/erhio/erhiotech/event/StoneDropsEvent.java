@@ -19,9 +19,6 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import java.util.List;
 import java.util.Map;
 
-/**
- * @author Erhai_lake
- */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class StoneDropsEvent {
 	/**
