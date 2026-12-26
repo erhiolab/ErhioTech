@@ -42,7 +42,7 @@ public class EtMultiblocks {
 				.structure((draft) -> {
 					draft.fullStructure((structure) -> {
 						structure.ports((builder) -> {
-							builder.range("coke_oven_bus", 1, 7);
+							builder.range("coke_oven_bus", 2, 7);
 						});
 						structure.pattern((pattern) -> {
 							pattern.layer("XXX", "AAA", "BXD", "BED", "FGH")
