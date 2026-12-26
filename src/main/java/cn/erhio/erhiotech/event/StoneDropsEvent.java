@@ -1,13 +1,13 @@
 package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
+import cn.erhio.erhiotech.api.item.BasicItem;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Block;
@@ -32,7 +32,7 @@ public class StoneDropsEvent {
 	/**
 	 * 可拆分的普通掉落物及其对应碎块
 	 */
-	private static final Map<Block, ItemEntry<Item>> PIECES = Map.of(
+	private static final Map<Block, ItemEntry<BasicItem>> PIECES = Map.of(
 			Blocks.COBBLESTONE, EtItems.COBBLESTONE_PIECE,
 			Blocks.ANDESITE, EtItems.ANDESITE_PIECE,
 			Blocks.BASALT, EtItems.BASALT_PIECE,
@@ -66,7 +66,7 @@ public class StoneDropsEvent {
 			material = Blocks.COBBLED_DEEPSLATE;
 		}
 
-		ItemEntry<Item> piece = PIECES.get(material);
+		ItemEntry<BasicItem> piece = PIECES.get(material);
 		if (piece == null) {
 			return;
 		}
