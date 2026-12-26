@@ -39,6 +39,10 @@ dependencies {
 		}
 	}
 
+	// GuideME
+	compileOnly("org.appliedenergistics:guideme:${guideme_version}:api")
+	runtimeOnly("org.appliedenergistics:guideme:${guideme_version}")
+
 	// LDLib2
 	implementation("com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all")
 
