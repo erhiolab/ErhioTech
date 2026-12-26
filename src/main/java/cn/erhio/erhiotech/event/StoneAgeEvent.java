@@ -109,7 +109,7 @@ public class StoneAgeEvent {
 	 * @return 是否支持打制
 	 */
 	private static boolean canKnap(BlockState state) {
-		return state.is(Tags.Blocks.STONES);
+		return state.is(Tags.Blocks.STONES) || state.is(Blocks.BASALT);
 	}
 
 	/**
