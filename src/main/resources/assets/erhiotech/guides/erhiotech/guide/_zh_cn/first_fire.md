@@ -1,10 +1,10 @@
 ---
 navigation:
-  title: "营火燃料"
-  icon: minecraft:campfire
-  position: 7
+    title: "营火燃料"
+    icon: minecraft:campfire
+    position: 7
 item_ids:
-  - minecraft:campfire
+    - minecraft:campfire
 ---
 
 # 营火燃料

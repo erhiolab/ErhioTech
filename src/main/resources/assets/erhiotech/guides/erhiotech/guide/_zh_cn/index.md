@@ -1,10 +1,10 @@
 ---
 navigation:
-  title: "洱海科技指南"
-  icon: erhiotech:guide_book
-  position: 0
+    title: "洱海科技指南"
+    icon: erhiotech:guide_book
+    position: 0
 item_ids:
-  - erhiotech:guide_book
+    - erhiotech:guide_book
 ---
 
 # 洱海科技指南

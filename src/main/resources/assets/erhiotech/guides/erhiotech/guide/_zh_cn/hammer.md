@@ -1,15 +1,15 @@
 ---
 navigation:
-  title: "石制工具装配"
-  icon: erhiotech:stone_hammer
-  position: 10
+    title: "石制工具装配"
+    icon: erhiotech:stone_hammer
+    position: 10
 item_ids:
-  - erhiotech:stone_hammer
-  - erhiotech:stone_axe
-  - erhiotech:stone_pickaxe
-  - erhiotech:stone_shovel
-  - erhiotech:stone_hoe
-  - erhiotech:stone_sword
+    - erhiotech:stone_hammer
+    - erhiotech:stone_axe
+    - erhiotech:stone_pickaxe
+    - erhiotech:stone_shovel
+    - erhiotech:stone_hoe
+    - erhiotech:stone_sword
 ---
 
 # 石制工具装配

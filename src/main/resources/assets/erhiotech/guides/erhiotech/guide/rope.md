@@ -1,6 +1,6 @@
 ---
 navigation:
-    title: "植物纤维与草绳"
+    title: "Plant Fiber and Grass Rope"
     icon: erhiotech:grass_rope
     position: 1
 item_ids:
@@ -8,10 +8,10 @@ item_ids:
     - erhiotech:grass_rope
 ---
 
-# 植物纤维与草绳
+# Plant Fiber and Grass Rope
 
-植物纤维来自短草和高草。空手破坏草有概率获得植物纤维，使用燧石小刀可以稳定获得纤维。
+Plant fiber comes from short grass and tall grass. Breaking grass by hand has a chance to yield plant fiber. A flint knife provides a reliable yield.
 
-三个植物纤维可以合成一根草绳。草绳用于制作燧石工具、取火器和石制工具。
+Three plant fibers make one grass rope. Grass rope is used to make flint tools, the fire drill and stone tools.
 
 <RecipeFor id="erhiotech:grass_rope"></RecipeFor>

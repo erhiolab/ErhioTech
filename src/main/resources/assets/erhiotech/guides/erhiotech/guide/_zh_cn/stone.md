@@ -1,15 +1,15 @@
 ---
 navigation:
-  title: "石块"
-  icon: erhiotech:cobblestone_piece
-  position: 8
+    title: "石块"
+    icon: erhiotech:cobblestone_piece
+    position: 8
 item_ids:
-  - erhiotech:andesite_piece
-  - erhiotech:basalt_piece
-  - erhiotech:cobblestone_piece
-  - erhiotech:deepslate_piece
-  - erhiotech:diorite_piece
-  - erhiotech:granite_piece
+    - erhiotech:andesite_piece
+    - erhiotech:basalt_piece
+    - erhiotech:cobblestone_piece
+    - erhiotech:deepslate_piece
+    - erhiotech:diorite_piece
+    - erhiotech:granite_piece
 ---
 
 # 石块

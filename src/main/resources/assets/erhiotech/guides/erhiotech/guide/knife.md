@@ -1,6 +1,6 @@
 ---
 navigation:
-    title: "燧石小刀"
+    title: "Flint Knife"
     icon: erhiotech:flint_knife
     position: 3
 item_ids:
@@ -12,10 +12,10 @@ item_ids:
     - erhiotech:rabbit_slice
 ---
 
-# 燧石小刀
+# Flint Knife
 
-燧石小刀由燧石石片、木棍和草绳制作。使用小刀破坏草可以获得植物纤维，右键原木可以剥去树皮。
+A flint knife is made from a flint flake, a stick and grass rope. Use the knife on grass to obtain plant fiber, or use it on logs to strip bark.
 
-小刀可以将牛肉、猪排、羊肉、鸡肉和兔肉切成肉片。生肉和熟肉都支持切片。
+The knife cuts beef, pork, mutton, chicken and rabbit into slices. Both raw and cooked meat can be sliced.
 
 <RecipeFor id="erhiotech:flint_knife"></RecipeFor>

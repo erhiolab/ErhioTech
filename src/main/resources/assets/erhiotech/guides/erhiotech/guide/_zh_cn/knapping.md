@@ -1,15 +1,15 @@
 ---
 navigation:
-  title: "打制工具头"
-  icon: erhiotech:stone_axe_head
-  position: 9
+    title: "打制工具头"
+    icon: erhiotech:stone_axe_head
+    position: 9
 item_ids:
-  - erhiotech:stone_axe_head
-  - erhiotech:stone_hammer_head
-  - erhiotech:stone_hoe_head
-  - erhiotech:stone_pickaxe_head
-  - erhiotech:stone_shovel_head
-  - erhiotech:stone_sword_head
+    - erhiotech:stone_axe_head
+    - erhiotech:stone_hammer_head
+    - erhiotech:stone_hoe_head
+    - erhiotech:stone_pickaxe_head
+    - erhiotech:stone_shovel_head
+    - erhiotech:stone_sword_head
 ---
 
 # 打制工具头

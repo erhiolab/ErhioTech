@@ -1,10 +1,10 @@
 ---
 navigation:
-  title: "工作台"
-  icon: minecraft:crafting_table
-  position: 5
+    title: "工作台"
+    icon: minecraft:crafting_table
+    position: 5
 item_ids:
-  - minecraft:crafting_table
+    - minecraft:crafting_table
 ---
 
 # 工作台

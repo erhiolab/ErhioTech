@@ -1,12 +1,12 @@
 ---
 navigation:
-  title: "燧石工具"
-  icon: erhiotech:flint_axe
-  position: 4
+    title: "燧石工具"
+    icon: erhiotech:flint_axe
+    position: 4
 item_ids:
-  - erhiotech:flint_axe
-  - erhiotech:flint_pickaxe
-  - erhiotech:flint_shovel
+    - erhiotech:flint_axe
+    - erhiotech:flint_pickaxe
+    - erhiotech:flint_shovel
 ---
 
 # 燧石工具

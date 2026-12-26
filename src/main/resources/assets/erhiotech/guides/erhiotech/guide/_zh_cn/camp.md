@@ -1,11 +1,11 @@
 ---
 navigation:
-  title: "取火器与营火"
-  icon: erhiotech:fire_drill
-  position: 6
+    title: "取火器与营火"
+    icon: erhiotech:fire_drill
+    position: 6
 item_ids:
-  - erhiotech:fire_drill
-  - minecraft:campfire
+    - erhiotech:fire_drill
+    - minecraft:campfire
 ---
 
 # 取火器与营火

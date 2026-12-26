@@ -1,15 +1,15 @@
 ---
 navigation:
-  title: "燧石小刀"
-  icon: erhiotech:flint_knife
-  position: 3
+    title: "燧石小刀"
+    icon: erhiotech:flint_knife
+    position: 3
 item_ids:
-  - erhiotech:flint_knife
-  - erhiotech:mutton_slice
-  - erhiotech:beef_slice
-  - erhiotech:porkchop_slice
-  - erhiotech:chicken_slice
-  - erhiotech:rabbit_slice
+    - erhiotech:flint_knife
+    - erhiotech:mutton_slice
+    - erhiotech:beef_slice
+    - erhiotech:porkchop_slice
+    - erhiotech:chicken_slice
+    - erhiotech:rabbit_slice
 ---
 
 # 燧石小刀

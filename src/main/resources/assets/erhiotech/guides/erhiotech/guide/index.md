@@ -1,16 +1,16 @@
 ---
 navigation:
-    title: "洱海科技指南"
+    title: "ErhioTech Guide"
     icon: erhiotech:guide_book
     position: 0
 item_ids:
     - erhiotech:guide_book
 ---
 
-# 洱海科技指南
+# ErhioTech Guide
 
-本指南按物品和方块整理。点击目录进入对应条目，配方栏会显示当前可用配方。
+This guide is organized by item and block. Select an entry from the navigation to view its instructions and available recipes.
 
-## 基础顺序
+## Basic progression
 
-先收集植物纤维和燧石，再制作草绳、燧石工具和工作台。石制工具需要先打制工具头，再在工作台装配。
+Collect plant fiber and flint first, then make grass rope, flint tools and a crafting table. Stone tools require knapping their heads before assembly at the crafting table.
