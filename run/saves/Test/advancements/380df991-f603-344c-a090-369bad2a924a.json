@@ -827,5 +827,77 @@
     },
     "done": true
   },
+  "minecraft:recipes/decorations/brick_wall": {
+    "criteria": {
+      "has_bricks": "2026-12-26 21:03:32 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/brick_stairs": {
+    "criteria": {
+      "has_bricks": "2026-12-26 21:03:32 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/brick_slab_from_bricks_stonecutting": {
+    "criteria": {
+      "has_bricks": "2026-12-26 21:03:32 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/brick_stairs_from_bricks_stonecutting": {
+    "criteria": {
+      "has_bricks": "2026-12-26 21:03:32 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/brick_slab": {
+    "criteria": {
+      "has_bricks": "2026-12-26 21:03:32 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/brick_wall_from_bricks_stonecutting": {
+    "criteria": {
+      "has_bricks": "2026-12-26 21:03:32 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/building_blocks/coke_oven_bricks_stairs": {
+    "criteria": {
+      "has_coke_oven_bricks": "2026-12-26 22:01:03 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/building_blocks/coke_oven_bricks_slab": {
+    "criteria": {
+      "has_coke_oven_bricks": "2026-12-26 22:01:03 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/building_blocks/coke_oven_bricks_slab_from_coke_oven_bricks_stonecutting": {
+    "criteria": {
+      "has_coke_oven_bricks": "2026-12-26 22:01:03 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/building_blocks/coke_oven_bricks_wall": {
+    "criteria": {
+      "has_coke_oven_bricks": "2026-12-26 22:01:03 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/building_blocks/coke_oven_bricks_stairs_from_coke_oven_bricks_stonecutting": {
+    "criteria": {
+      "has_coke_oven_bricks": "2026-12-26 22:01:03 +0800"
+    },
+    "done": true
+  },
+  "erhiotech:recipes/building_blocks/coke_oven_bricks_wall_from_coke_oven_bricks_stonecutting": {
+    "criteria": {
+      "has_coke_oven_bricks": "2026-12-26 22:01:03 +0800"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }

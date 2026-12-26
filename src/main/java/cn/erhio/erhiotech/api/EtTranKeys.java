@@ -6,7 +6,9 @@ public class EtTranKeys {
 	public static final String
 			MAIN_TAB,
 			TOOLS_TAB,
-			FUNCTIONAL_TAB;
+			ARCHITECTURE_TAB,
+			FUNCTIONAL_TAB,
+			MACHINE_TAB;
 
 	public static final String
 			KEY_CATEGORY,
@@ -41,7 +43,9 @@ public class EtTranKeys {
 	static {
 		MAIN_TAB = setCreativeTabKey("main");
 		TOOLS_TAB = setCreativeTabKey("tools");
+		ARCHITECTURE_TAB = setCreativeTabKey("architecture");
 		FUNCTIONAL_TAB = setCreativeTabKey("functional");
+		MACHINE_TAB = setCreativeTabKey("machines");
 
 		KEY_CATEGORY = String.format("key.categories.%s", ErhioTech.MODID);
 		KEY_JOURNAL = langKey("key", "journal");

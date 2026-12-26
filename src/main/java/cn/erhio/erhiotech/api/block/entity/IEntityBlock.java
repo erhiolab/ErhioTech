@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.api.block;
+package cn.erhio.erhiotech.api.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;

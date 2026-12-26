@@ -3,6 +3,7 @@ package cn.erhio.erhiotech.datagen.language;
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.EnglishLangProvider;
 import cn.erhio.erhiotech.api.register.builder.item.ToolType;
+import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.tags.EtItemTags;
 
 public class English {
@@ -33,9 +34,11 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addCreativeTab(EnglishLangProvider provider) {
-		provider.add(EtTranKeys.MAIN_TAB, "Erhio Tech");
-		provider.add(EtTranKeys.TOOLS_TAB, "Erhio Tech - Tools");
-		provider.add(EtTranKeys.FUNCTIONAL_TAB, "Erhio Tech - Functional");
+		provider.addCreativeTab(EtCreativeTabs.MAIN, "Erhio Tech");
+		provider.addCreativeTab(EtCreativeTabs.TOOLS, "Erhio Tech - Tools");
+		provider.addCreativeTab(EtCreativeTabs.ARCHITECTURES, "Erhio Tech - Architectures");
+		provider.addCreativeTab(EtCreativeTabs.FUNCTIONAL, "Erhio Tech - Functional");
+		provider.addCreativeTab(EtCreativeTabs.MACHINES, "Erhio Tech - Machines");
 	}
 
 	/**

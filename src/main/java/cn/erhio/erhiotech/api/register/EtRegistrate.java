@@ -1,7 +1,9 @@
 package cn.erhio.erhiotech.api.register;
 
+import cn.erhio.erhiotech.api.block.architecture.ArchitectureBlock;
 import cn.erhio.erhiotech.api.item.BasicItem;
 import cn.erhio.erhiotech.api.register.builder.block.EtBlockBuilder;
+import cn.erhio.erhiotech.api.register.builder.block.architecture.ArchitectureBlockBuilder;
 import cn.erhio.erhiotech.api.register.builder.block.ore.OreBlockBuilder;
 import cn.erhio.erhiotech.api.register.builder.item.EtItemBuilder;
 import cn.erhio.erhiotech.api.register.builder.item.ToolBuilder;
@@ -65,6 +67,19 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 	public OreBlockBuilder oreBlock(String name, NonNullBiFunction<BlockBehaviour.Properties, OreType, OreBlock> factory) {
 		return entry(name, (callback) -> {
 			return new OreBlockBuilder(this, name, callback, factory);
+		});
+	}
+
+	/**
+	 * 创建建筑方块构建器
+	 *
+	 * @param name    方块前缀
+	 * @param factory 方块工厂
+	 * @return 建筑方块构建器
+	 */
+	public <T extends ArchitectureBlock> ArchitectureBlockBuilder<T> architecture(String name, NonNullFunction<BlockBehaviour.Properties, T> factory) {
+		return entry(name, (callback) -> {
+			return new ArchitectureBlockBuilder(this, name, callback, factory);
 		});
 	}
 

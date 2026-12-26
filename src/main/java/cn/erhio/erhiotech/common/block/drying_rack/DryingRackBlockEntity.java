@@ -1,7 +1,7 @@
 package cn.erhio.erhiotech.common.block.drying_rack;
 
-import cn.erhio.erhiotech.api.block.BasicBlockEntity;
-import cn.erhio.erhiotech.api.block.ITickableBlockEntity;
+import cn.erhio.erhiotech.api.block.entity.BasicBlockEntity;
+import cn.erhio.erhiotech.api.block.entity.ITickableBlockEntity;
 import cn.erhio.erhiotech.common.block.drying_rack.capability.DryingRackItemHandler;
 import cn.erhio.erhiotech.common.recipe.drying.DryingRecipe;
 import lombok.Getter;

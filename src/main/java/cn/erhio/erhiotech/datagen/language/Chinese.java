@@ -2,10 +2,13 @@ package cn.erhio.erhiotech.datagen.language;
 
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.ChineseLangProvider;
+import cn.erhio.erhiotech.api.register.builder.block.architecture.ArchitectureEntry;
 import cn.erhio.erhiotech.api.register.builder.block.ore.OreEntry;
 import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
+import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.common.register.EtItems;
+import cn.erhio.erhiotech.common.register.block.ArchitectureBlocks;
 import cn.erhio.erhiotech.common.register.block.FunctionalBlocks;
 import cn.erhio.erhiotech.common.register.block.OreBlocks;
 import cn.erhio.erhiotech.common.register.block.SurfaceBlocks;
@@ -97,6 +100,7 @@ public class Chinese {
 		provider.addBlock(SurfaceBlocks.LOOSE_STONE, "地表石块");
 		provider.addBlock(FunctionalBlocks.DRYING_RACK, "晾晒架");
 		addOre(provider, OreBlocks.TIN, "锡");
+		addArchitecture(provider, ArchitectureBlocks.COKE_OVEN_BRICKS, "焦炉砖");
 	}
 
 	/**
@@ -111,6 +115,35 @@ public class Chinese {
 		addOreBlock(provider, entry.getDeepslate(), "深板岩" + name + "矿石");
 		addOreBlock(provider, entry.getNether(), "下界" + name + "矿石");
 		addOreBlock(provider, entry.getEnd(), "末地" + name + "矿石");
+	}
+
+	/**
+	 * 添加建筑方块名称
+	 *
+	 * @param provider 中文语言文件生成器
+	 * @param entry    建筑方块注册项
+	 * @param name     建筑方块名称
+	 */
+	private static void addArchitecture(ChineseLangProvider provider, ArchitectureEntry<?> entry, String name) {
+		addArchitectureBlock(provider, entry.getFull(), name);
+		addArchitectureBlock(provider, entry.getSlab(), name + "台阶");
+		addArchitectureBlock(provider, entry.getStairs(), name + "楼梯");
+		addArchitectureBlock(provider, entry.getWall(), name + "墙");
+	}
+
+	/**
+	 * 添加单个建筑方块名称
+	 *
+	 * @param provider 中文语言文件生成器
+	 * @param block    建筑方块
+	 * @param name     显示名称
+	 */
+	private static void addArchitectureBlock(ChineseLangProvider provider, @Nullable BlockEntry<?> block, String name) {
+		if (block == null) {
+			return;
+		}
+
+		provider.addBlock(block, name);
 	}
 
 	/**
@@ -134,9 +167,11 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addCreativeTab(ChineseLangProvider provider) {
-		provider.add(EtTranKeys.MAIN_TAB, "Erhio Tech");
-		provider.add(EtTranKeys.TOOLS_TAB, "Erhio Tech - 工具");
-		provider.add(EtTranKeys.FUNCTIONAL_TAB, "Erhio Tech - 功能性");
+		provider.addCreativeTab(EtCreativeTabs.MAIN, "Erhio Tech");
+		provider.addCreativeTab(EtCreativeTabs.TOOLS, "Erhio Tech - 工具");
+		provider.addCreativeTab(EtCreativeTabs.ARCHITECTURES, "Erhio Tech - 建筑方块");
+		provider.addCreativeTab(EtCreativeTabs.FUNCTIONAL, "Erhio Tech - 功能性");
+		provider.addCreativeTab(EtCreativeTabs.MACHINES, "Erhio Tech - 机器");
 	}
 
 	/**

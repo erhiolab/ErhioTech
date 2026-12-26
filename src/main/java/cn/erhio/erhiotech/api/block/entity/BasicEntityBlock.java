@@ -1,5 +1,6 @@
-package cn.erhio.erhiotech.api.block;
+package cn.erhio.erhiotech.api.block.entity;
 
+import cn.erhio.erhiotech.api.block.BasicBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**

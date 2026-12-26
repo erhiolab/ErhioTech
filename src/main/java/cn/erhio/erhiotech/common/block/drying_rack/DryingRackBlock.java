@@ -1,6 +1,6 @@
 package cn.erhio.erhiotech.common.block.drying_rack;
 
-import cn.erhio.erhiotech.api.block.BasicEntityBlock;
+import cn.erhio.erhiotech.api.block.entity.BasicEntityBlock;
 import cn.erhio.erhiotech.api.data.context.UseContext;
 import cn.erhio.erhiotech.common.recipe.drying.DryingRecipe;
 import cn.erhio.erhiotech.common.register.EtBlockEntities;
