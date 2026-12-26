@@ -1,42 +1,42 @@
 package cn.erhio.erhiotech.common.multiblock;
 
 import cn.erhio.erhiotech.ErhioTech;
-import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
 import cn.howxu.mmcr.publicapi.event.RegisterMachineDefinitionsEvent;
 import cn.howxu.mmcr.publicapi.event.RegisterMachineStructuresEvent;
 import cn.howxu.mmcr.publicapi.registration.MachineDefinitionProvider;
-import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
+/**
+ * 多方块机器注册入口
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class EtMultiblockProvider implements MachineDefinitionProvider {
-	private static final ResourceLocation COKE_OVEN = EtApis.loadResource("coke_oven");
-
+	/**
+	 * 注册机器定义
+	 *
+	 * @param event 机器定义注册事件
+	 */
 	@Override
 	public void register(RegisterMachineDefinitionsEvent event) {
-		event.registerMachine(COKE_OVEN, (draft) -> {
-			draft.displayNameKey(setName("coke_oven"));
-			draft.recipePool(COKE_OVEN);
-			draft.appearance((appearance) -> {
-				appearance.controllerBaseTexture(EtApis.loadMachine("coke_oven/bricks"));
-				appearance.controllerIdleOverlayTexture(EtApis.loadMachine("coke_oven/off"));
-				appearance.controllerActiveOverlayTexture(EtApis.loadMachine("coke_oven/on"));
-			});
-			draft.controller((controller) -> {
-				controller.frontTexture(EtApis.loadMachine("coke_oven/off"));
-			});
-			draft.build();
+		EtMultiblocks.getAll().forEach((entry) -> {
+			event.registerMachine(entry.getId(), entry::configureMachine);
 		});
 	}
 
+	/**
+	 * 注册机器结构
+	 *
+	 * @param event 机器结构注册事件
+	 */
 	@SubscribeEvent
 	public static void registerStructures(RegisterMachineStructuresEvent event) {
-		event.registerStructure(COKE_OVEN, (draft) -> {
+		EtMultiblocks.getAll().forEach((entry) -> {
+			if (entry.getStructure() == null) {
+				return;
+			}
+			event.registerStructure(entry.getId(), entry::configureStructure);
 		});
-	}
-
-	private static String setName(String name) {
-		return "machine.%s.%s".formatted(ErhioTech.MODID, name);
 	}
 }

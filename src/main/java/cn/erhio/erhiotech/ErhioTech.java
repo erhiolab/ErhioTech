@@ -2,6 +2,8 @@ package cn.erhio.erhiotech;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.register.*;
+import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
+import cn.erhio.erhiotech.common.register.multiblock.EtPorts;
 import cn.erhio.erhiotech.config.CommonConfigs;
 import guideme.Guide;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +31,8 @@ public class ErhioTech {
 
 	private static void register(IEventBus bus) {
 		Guide.builder(EtApis.loadResource("guide")).build();
+		EtPorts.init();
+		EtMultiblocks.init();
 		EtBlocks.init();
 		EtBlockEntities.init();
 		EtItems.init();

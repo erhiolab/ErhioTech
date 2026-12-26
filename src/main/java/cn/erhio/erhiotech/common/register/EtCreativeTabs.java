@@ -1,11 +1,11 @@
 package cn.erhio.erhiotech.common.register;
 
 import cn.erhio.erhiotech.ErhioTech;
-import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.common.register.block.ArchitectureBlocks;
 import cn.erhio.erhiotech.common.register.block.FunctionalBlocks;
 import cn.erhio.erhiotech.common.register.item.EtTools;
+import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -61,7 +61,7 @@ public class EtCreativeTabs {
 		MACHINES = TABS.register("machine", () -> {
 			return CreativeModeTab.builder()
 					.title(Component.translatable(EtTranKeys.MACHINE_TAB))
-					.icon(BuiltInRegistries.ITEM.get(EtApis.loadMMCR("coke_oven_controller"))::getDefaultInstance)
+					.icon(EtMultiblocks.COKE_OVEN::getControllerStack)
 					.build();
 		});
 	}

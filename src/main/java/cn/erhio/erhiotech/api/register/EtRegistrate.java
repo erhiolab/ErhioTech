@@ -9,6 +9,8 @@ import cn.erhio.erhiotech.api.register.builder.item.EtItemBuilder;
 import cn.erhio.erhiotech.api.register.builder.item.ToolBuilder;
 import cn.erhio.erhiotech.api.register.builder.item.ToolHeadBuilder;
 import cn.erhio.erhiotech.api.register.builder.item.ToolType;
+import cn.erhio.erhiotech.api.register.builder.multiblock.MultiblockBuilder;
+import cn.erhio.erhiotech.api.register.builder.port.PortBuilder;
 import cn.erhio.erhiotech.api.register.builder.recipe.EtRecipeBuilder;
 import cn.erhio.erhiotech.api.register.builder.recipe.EtRecipeTypeBuilder;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
@@ -81,6 +83,26 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 		return entry(name, (callback) -> {
 			return new ArchitectureBlockBuilder(this, name, callback, factory);
 		});
+	}
+
+	/**
+	 * 创建多方块机器构建器
+	 *
+	 * @param name 机器名称
+	 * @return 多方块机器构建器
+	 */
+	public MultiblockBuilder multiblock(String name) {
+		return new MultiblockBuilder(name);
+	}
+
+	/**
+	 * 创建输入输出总线构建器
+	 *
+	 * @param name 端口名称
+	 * @return 输入输出总线构建器
+	 */
+	public PortBuilder port(String name) {
+		return new PortBuilder(name);
 	}
 
 	// 创建独立的工具头

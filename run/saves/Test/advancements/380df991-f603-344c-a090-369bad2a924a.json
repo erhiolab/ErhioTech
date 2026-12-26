@@ -899,5 +899,23 @@
     },
     "done": true
   },
+  "mmcr:recipes/misc/blueprint": {
+    "criteria": {
+      "has_blueprint": "2026-12-26 23:01:54 +0800"
+    },
+    "done": true
+  },
+  "mmcr:recipes/misc/blueprint_reset": {
+    "criteria": {
+      "has_blueprint": "2026-12-26 23:01:54 +0800"
+    },
+    "done": true
+  },
+  "mmcr:recipes/misc/multiblock_detector_reset": {
+    "criteria": {
+      "has_multiblock_detector": "2026-12-26 23:02:01 +0800"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }
