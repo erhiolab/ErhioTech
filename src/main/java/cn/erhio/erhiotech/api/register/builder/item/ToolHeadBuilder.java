@@ -15,7 +15,7 @@ public class ToolHeadBuilder extends TintedItemBuilder<BasicItem, ToolHeadBuilde
 	// 零件放入主标签页, 不继承成品的工具标签
 	public ToolHeadBuilder(EtItemBuilder<BasicItem, EtRegistrate> item, ToolType type) {
 		super(item, 0);
-		item.model(ItemModelGen.toolHead(type.getHead(), type.getScale(), type.getOffsetX(), type.getOffsetY()))
+		item.model(ItemModelGen.generated(type.getHead()))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.tag(EtItemTags.TOOL_HEADS, type.getHeadTag());
 	}
