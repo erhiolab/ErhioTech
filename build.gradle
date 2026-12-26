@@ -39,6 +39,12 @@ dependencies {
 		}
 	}
 
+	// MMCR
+	compileOnly files("libs/ModularMachinery-Community-Refoxed-1.21.1-0.2.8-api.jar")
+	compileOnly files("libs/ModularMachinery-Community-Refoxed-1.21.1-0.2.8-javadoc.jar")
+	compileOnly files("libs/ModularMachinery-Community-Refoxed-1.21.1-0.1.8-sources.jar")
+	runtimeOnly files("libs/ModularMachinery-Community-Refoxed-1.21.1-0.2.8.jar")
+
 	// GuideME
 	compileOnly("org.appliedenergistics:guideme:${guideme_version}:api")
 	runtimeOnly("org.appliedenergistics:guideme:${guideme_version}")
