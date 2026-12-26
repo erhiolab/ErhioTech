@@ -15,7 +15,6 @@ public class English {
 		addTooltip(provider);
 		addMessage(provider);
 		addJournal(provider);
-		provider.add(EtTranKeys.DRYING_TIME, "Drying time: %ss");
 		provider.add(EtTranKeys.langKey("knapping", "title"), "Stone Knapping");
 		provider.add(EtTranKeys.langKey("knapping", "left"), "Cells left: %s");
 		provider.add(EtTranKeys.langKey("knapping", "tolerance"), "Mistakes left: %s");

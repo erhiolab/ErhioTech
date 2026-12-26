@@ -30,7 +30,6 @@ public class Chinese {
 		addTooltip(provider);
 		addMessage(provider);
 		addJournal(provider);
-		provider.add(EtTranKeys.DRYING_TIME, "加工时间：%s秒");
 		provider.add(EtTranKeys.langKey("knapping", "title"), "石器打制");
 		provider.add(EtTranKeys.langKey("knapping", "left"), "待敲 %s 格");
 		provider.add(EtTranKeys.langKey("knapping", "tolerance"), "还可容错 %s 次");

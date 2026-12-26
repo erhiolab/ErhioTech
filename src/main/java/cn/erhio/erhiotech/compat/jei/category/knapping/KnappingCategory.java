@@ -9,21 +9,19 @@ import cn.erhio.erhiotech.compat.jei.api.JeiRecipeType;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
-import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
-import com.lowdragmc.lowdraglib2.integration.xei.IngredientIO;
 import com.lowdragmc.lowdraglib2.integration.xei.jei.ModularUIRecipeCategory;
-import dev.vfyjxf.taffy.style.TaffyPosition;
 import lombok.Getter;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.jspecify.annotations.NonNull;
 
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -64,7 +62,28 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 		return HEIGHT;
 	}
 
-	// 复用打制轮廓, 将物品槽交给 LDLib2 绑定到 JEI
+	// 使用 JEI 原生槽位展示材料、工具与产物, 输入使用常规底图, 输出使用产物底图
+	@Override
+	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<KnappingRecipe> holder, IFocusGroup focuses) {
+		KnappingRecipe recipe = holder.value();
+		List<SizedIngredient> materials = recipe.getMaterials();
+		for (int index = 0; index < materials.size() && index < 3; index++) {
+			builder.addSlot(RecipeIngredientRole.INPUT, 2, 3 + index * 20)
+					.addIngredients(materials.get(index).ingredient())
+					.setStandardSlotBackground();
+		}
+		List<KnappingCatalyst> catalysts = recipe.getCatalysts();
+		for (int index = 0; index < catalysts.size() && index < 7; index++) {
+			builder.addSlot(RecipeIngredientRole.INPUT, 2 + index * 20, 64)
+					.addIngredients(catalysts.get(index).getIngredient())
+					.setStandardSlotBackground();
+		}
+		builder.addSlot(RecipeIngredientRole.OUTPUT, 131, 23)
+				.addItemStack(recipe.getResult())
+				.setOutputSlotBackground();
+	}
+
+	// 复用打制轮廓绘制底图信息, 不再创建 LDLib 物品槽
 	private static ModularUI createUI(RecipeHolder<KnappingRecipe> holder) {
 		KnappingRecipe recipe = holder.value();
 		UIElement root = createRoot(recipe);
@@ -73,15 +92,6 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 		int gridX = BOARD_X + (BOARD - step * recipe.getWidth()) / 2;
 		int gridY = BOARD_Y + (BOARD - step * recipe.getHeight()) / 2;
 		root.addChild(new KnappingGrid(recipe, step, gridX, gridY));
-		List<SizedIngredient> materials = recipe.getMaterials();
-		for (int index = 0; index < materials.size() && index < 3; index++) {
-			root.addChild(slot(2, 3 + index * 20, IngredientIO.INPUT, materials.get(index).getItems()));
-		}
-		List<KnappingCatalyst> catalysts = recipe.getCatalysts();
-		for (int index = 0; index < catalysts.size() && index < 7; index++) {
-			root.addChild(slot(2 + index * 20, 64, IngredientIO.INPUT, catalysts.get(index).getIngredient().getItems()));
-		}
-		root.addChild(slot(131, 23, IngredientIO.OUTPUT, recipe.getResult()));
 		return ModularUI.of(UI.of(root));
 	}
 
@@ -92,22 +102,5 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 			style.height(HEIGHT);
 		});
 		return root;
-	}
-
-	// 提供全部候选物品以支持轮换, 查询与悬停提示
-	private static ItemSlot slot(int x, int y, IngredientIO role, ItemStack... choices) {
-		ItemSlot slot = new ItemSlot();
-		slot.layout((layout) -> {
-			layout.positionType(TaffyPosition.ABSOLUTE);
-			layout.left(x);
-			layout.top(y);
-		});
-		if (choices.length > 0) {
-			slot.setItem(choices[0], false);
-			slot.xeiRecipeSlot(role, 1.0F, 1, () -> {
-				return Arrays.stream(choices);
-			});
-		}
-		return slot;
 	}
 }
