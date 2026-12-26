@@ -3,6 +3,9 @@ navigation:
   title: "第一根绳"
   icon: erhiotech:grass_rope
   position: 1
+item_ids:
+  - erhiotech:plant_fiber
+  - erhiotech:grass_rope
 ---
 
 # 第一根绳
@@ -15,4 +18,4 @@ navigation:
 
 顺道右键捡地上的枯枝和燧石. 找不到枯枝就空手打树叶, 掉木棍的概率是35%.
 
-<RecipeFor id="erhiotech:grass_rope" />
+<RecipeFor id="erhiotech:grass_rope"></RecipeFor>

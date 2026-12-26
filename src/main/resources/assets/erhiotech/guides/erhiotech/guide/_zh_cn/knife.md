@@ -1,8 +1,20 @@
 ---
 navigation:
-  title: "把刃绑牢"
-  icon: erhiotech:flint_knife
-  position: 3
+    title: "把刃绑牢"
+    icon: erhiotech:flint_knife
+    position: 3
+item_ids:
+    - erhiotech:flint_knife
+    - erhiotech:mutton_slice
+    - erhiotech:cooked_mutton_slice
+    - erhiotech:beef_slice
+    - erhiotech:cooked_beef_slice
+    - erhiotech:porkchop_slice
+    - erhiotech:cooked_porkchop_slice
+    - erhiotech:chicken_slice
+    - erhiotech:cooked_chicken_slice
+    - erhiotech:rabbit_slice
+    - erhiotech:cooked_rabbit_slice
 ---
 
 # 把刃绑牢
@@ -15,6 +27,6 @@ navigation:
 
 小刀和生/熟的牛, 猪, 羊, 鸡, 兔肉无序合成, 一次切成两片. 耐久25, 切一次掉1点.
 
-<RecipeFor id="erhiotech:flint_knife" />
+<RecipeFor id="erhiotech:flint_knife"></RecipeFor>
 
-<RecipeFor id="erhiotech:mutton_slice" />
+<RecipeFor id="erhiotech:mutton_slice"></RecipeFor>

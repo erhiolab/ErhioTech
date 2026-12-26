@@ -1,8 +1,12 @@
 ---
 navigation:
-  title: "第一把斧"
-  icon: erhiotech:flint_axe
-  position: 4
+    title: "第一把斧"
+    icon: erhiotech:flint_axe
+    position: 4
+item_ids:
+    - erhiotech:flint_axe
+    - erhiotech:flint_pickaxe
+    - erhiotech:flint_shovel
 ---
 
 # 第一把斧
@@ -16,7 +20,7 @@ navigation:
 斧, 镐, 铲的耐久都是25.
 
 <Row>
-	<RecipeFor id="erhiotech:flint_axe" />
-	<RecipeFor id="erhiotech:flint_pickaxe" />
-	<RecipeFor id="erhiotech:flint_shovel" />
+	<RecipeFor id="erhiotech:flint_axe"></RecipeFor>
+	<RecipeFor id="erhiotech:flint_pickaxe"></RecipeFor>
+	<RecipeFor id="erhiotech:flint_shovel"></RecipeFor>
 </Row>

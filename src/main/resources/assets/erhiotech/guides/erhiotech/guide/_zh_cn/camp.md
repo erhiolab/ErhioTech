@@ -1,8 +1,10 @@
 ---
 navigation:
-  title: "留住火种"
-  icon: erhiotech:fire_drill
-  position: 6
+    title: "留住火种"
+    icon: erhiotech:fire_drill
+    position: 6
+item_ids:
+    - erhiotech:fire_drill
 ---
 
 # 留住火种
@@ -16,6 +18,6 @@ navigation:
 放下的时候是灭的, 拿取火器或打火石右键点火.
 
 <Row>
-	<RecipeFor id="erhiotech:fire_drill" />
-	<Recipe id="erhiotech:crafting/shaped/workbench/campfire" />
+	<RecipeFor id="erhiotech:fire_drill"></RecipeFor>
+	<Recipe id="erhiotech:crafting/shaped/workbench/campfire"></Recipe>
 </Row>

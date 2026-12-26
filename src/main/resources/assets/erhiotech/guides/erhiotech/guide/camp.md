@@ -1,8 +1,10 @@
 ---
 navigation:
-  title: "Hearth"
-  icon: erhiotech:fire_drill
-  position: 6
+    title: "Hearth"
+    icon: erhiotech:fire_drill
+    position: 6
+item_ids:
+    - erhiotech:fire_drill
 ---
 
 # Hearth
@@ -16,6 +18,6 @@ Stuffed dry fiber between three logs and left an air gap. Hope it catches.
 Starts unlit. Right-click with drill or flint and steel.
 
 <Row>
-	<RecipeFor id="erhiotech:fire_drill" />
-	<Recipe id="erhiotech:crafting/shaped/workbench/campfire" />
+	<RecipeFor id="erhiotech:fire_drill"></RecipeFor>
+	<Recipe id="erhiotech:crafting/shaped/workbench/campfire"></Recipe>
 </Row>

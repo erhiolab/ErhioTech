@@ -1,8 +1,10 @@
 ---
 navigation:
-  title: "First flame"
-  icon: minecraft:campfire
-  position: 7
+    title: "First flame"
+    icon: minecraft:campfire
+    position: 7
+item_ids:
+    - minecraft:campfire
 ---
 
 # First flame

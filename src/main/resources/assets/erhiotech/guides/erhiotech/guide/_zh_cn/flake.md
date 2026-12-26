@@ -1,8 +1,11 @@
 ---
 navigation:
-  title: "石头的刃口"
-  icon: erhiotech:flint_flake
-  position: 2
+    title: "石头的刃口"
+    icon: erhiotech:flint_flake
+    position: 2
+item_ids:
+    - erhiotech:flint_flake
+    - erhiotech:flint_chips
 ---
 
 # 石头的刃口

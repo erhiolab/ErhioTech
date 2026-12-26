@@ -1,8 +1,15 @@
 ---
 navigation:
-  title: "留一头厚的"
-  icon: erhiotech:stone_axe_head
-  position: 9
+    title: "留一头厚的"
+    icon: erhiotech:stone_axe_head
+    position: 9
+item_ids:
+    - erhiotech:stone_axe_head
+    - erhiotech:stone_hammer_head
+    - erhiotech:stone_hoe_head
+    - erhiotech:stone_pickaxe_head
+    - erhiotech:stone_shovel_head
+    - erhiotech:stone_sword_head
 ---
 
 # 留一头厚的
@@ -18,10 +25,10 @@ navigation:
 第一击消耗碎块和 1 枚石片或 1 点锤耐久，之后退出会损失石坯。用石片敲错一次就碎，石锤能容错一次。
 
 <Row>
-	<RecipeFor id="erhiotech:stone_axe_head" />
-	<RecipeFor id="erhiotech:stone_hammer_head" />
-	<RecipeFor id="erhiotech:stone_hoe_head" />
-	<RecipeFor id="erhiotech:stone_pickaxe_head" />
-	<RecipeFor id="erhiotech:stone_shovel_head" />
-	<RecipeFor id="erhiotech:stone_sword_head" />
+	<RecipeFor id="erhiotech:stone_axe_head"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_hammer_head"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_hoe_head"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_pickaxe_head"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_shovel_head"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_sword_head"></RecipeFor>
 </Row>

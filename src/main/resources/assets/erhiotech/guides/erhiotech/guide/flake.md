@@ -1,8 +1,11 @@
 ---
 navigation:
-  title: "Sharp edge"
-  icon: erhiotech:flint_flake
-  position: 2
+    title: "Sharp edge"
+    icon: erhiotech:flint_flake
+    position: 2
+item_ids:
+    - erhiotech:flint_flake
+    - erhiotech:flint_chips
 ---
 
 # Sharp edge

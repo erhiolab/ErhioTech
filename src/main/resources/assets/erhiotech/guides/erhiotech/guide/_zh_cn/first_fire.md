@@ -1,8 +1,10 @@
 ---
 navigation:
-  title: "第一簇火"
-  icon: minecraft:campfire
-  position: 7
+    title: "第一簇火"
+    icon: minecraft:campfire
+    position: 7
+item_ids:
+    - minecraft:campfire
 ---
 
 # 第一簇火

@@ -1,8 +1,10 @@
 ---
 navigation:
-  title: "一张工作台"
-  icon: minecraft:crafting_table
-  position: 5
+    title: "一张工作台"
+    icon: minecraft:crafting_table
+    position: 5
+item_ids:
+    - minecraft:crafting_table
 ---
 
 # 一张工作台
@@ -16,6 +18,6 @@ navigation:
 下图以橡木为例.
 
 <Row>
-	<Recipe id="erhiotech:crafting/shapeless/material/planks/oak_planks" />
-	<Recipe id="erhiotech:crafting/shaped/workbench/crafting_table" />
+	<Recipe id="erhiotech:crafting/shapeless/material/planks/oak_planks"></Recipe>
+	<Recipe id="erhiotech:crafting/shaped/workbench/crafting_table"></Recipe>
 </Row>

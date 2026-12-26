@@ -1,8 +1,15 @@
 ---
 navigation:
-  title: "石锤的柄"
-  icon: erhiotech:stone_hammer
-  position: 10
+    title: "石锤的柄"
+    icon: erhiotech:stone_hammer
+    position: 10
+item_ids:
+    - erhiotech:stone_hammer
+    - erhiotech:stone_axe
+    - erhiotech:stone_pickaxe
+    - erhiotech:stone_shovel
+    - erhiotech:stone_hoe
+    - erhiotech:stone_sword
 ---
 
 # 石锤的柄
@@ -16,10 +23,10 @@ navigation:
 在工作台上，把石锤头和草绳并排放好，锤头下方竖放两根木棍。石锤耐久 100，打制时能承受一次误击。换上斧头、镐头、铲头、锄头或剑刃，就能装配其他石器。
 
 <Row>
-	<RecipeFor id="erhiotech:stone_hammer" />
-	<RecipeFor id="erhiotech:stone_axe" />
-	<RecipeFor id="erhiotech:stone_pickaxe" />
-	<RecipeFor id="erhiotech:stone_shovel" />
-	<RecipeFor id="erhiotech:stone_hoe" />
-	<RecipeFor id="erhiotech:stone_sword" />
+	<RecipeFor id="erhiotech:stone_hammer"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_axe"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_pickaxe"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_shovel"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_hoe"></RecipeFor>
+	<RecipeFor id="erhiotech:stone_sword"></RecipeFor>
 </Row>

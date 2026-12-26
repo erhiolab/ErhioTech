@@ -1,8 +1,15 @@
 ---
 navigation:
-  title: "河滩上的裂纹"
-  icon: erhiotech:cobblestone_piece
-  position: 8
+    title: "河滩上的裂纹"
+    icon: erhiotech:cobblestone_piece
+    position: 8
+item_ids:
+    - erhiotech:andesite_piece
+    - erhiotech:basalt_piece
+    - erhiotech:cobblestone_piece
+    - erhiotech:deepslate_piece
+    - erhiotech:diorite_piece
+    - erhiotech:granite_piece
 ---
 
 # 河滩上的裂纹
