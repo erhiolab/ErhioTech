@@ -8,9 +8,12 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class EtCapabilites {
-	// 向晾晒架暴露物品处理器
 	@SubscribeEvent
 	public static void register(RegisterCapabilitiesEvent event) {
+		addDryingRack(event);
+	}
+
+	private static void addDryingRack(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EtBlockEntities.DRYING_RACK.get(), (entity, direction) -> {
 			return entity.getItemHandler();
 		});

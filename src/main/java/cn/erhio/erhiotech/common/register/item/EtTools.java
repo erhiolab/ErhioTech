@@ -70,27 +70,27 @@ public class EtTools {
 				.lang("Stone Hammer")
 				.register();
 
-		STONE_AXE = EtApis.REGISTRATE.axe("stone_axe", EtToolTiers.STONE_AXE, FlintAxeItem::new)
+		STONE_AXE = EtApis.REGISTRATE.axe("stone_axe", Tiers.STONE, FlintAxeItem::new)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Axe")
 				.register();
 
-		STONE_PICKAXE = EtApis.REGISTRATE.pickaxe("stone_pickaxe", EtToolTiers.STONE_PICKAXE)
+		STONE_PICKAXE = EtApis.REGISTRATE.pickaxe("stone_pickaxe", Tiers.STONE)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Pickaxe")
 				.register();
 
-		STONE_SHOVEL = EtApis.REGISTRATE.shovel("stone_shovel", EtToolTiers.STONE_SHOVEL)
+		STONE_SHOVEL = EtApis.REGISTRATE.shovel("stone_shovel", Tiers.STONE)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Shovel")
 				.register();
 
-		STONE_HOE = EtApis.REGISTRATE.hoe("stone_hoe", EtToolTiers.STONE_HOE)
+		STONE_HOE = EtApis.REGISTRATE.hoe("stone_hoe", Tiers.STONE)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Hoe")
 				.register();
 
-		STONE_SWORD = EtApis.REGISTRATE.sword("stone_sword", EtToolTiers.STONE_SWORD)
+		STONE_SWORD = EtApis.REGISTRATE.sword("stone_sword", Tiers.STONE)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Sword")
 				.register();

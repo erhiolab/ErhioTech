@@ -40,9 +40,8 @@ dependencies {
 	}
 
 	// MMCR
-	compileOnly files("libs/ModularMachinery-Community-Refoxed-1.21.1-0.2.8-api.jar")
-	compileOnly files("libs/ModularMachinery-Community-Refoxed-1.21.1-0.1.8-sources.jar")
-	runtimeOnly files("libs/ModularMachinery-Community-Refoxed-1.21.1-0.2.8.jar")
+	implementation files("libs/ModularMachinery-Community-Refoxed-1.21.1-0.2.8.jar")
+	compileOnly files("libs/rModularMachinery-Community-Refoxed-1.21.1-0.2.8-api.jar")
 
 	// GuideME
 	compileOnly("org.appliedenergistics:guideme:${guideme_version}:api")
