@@ -205,7 +205,6 @@ public class KnappingSession {
 		if (recipe.remaining(mask) == 0) {
 			finish(player, KnappingPayload.DONE);
 			StoneAgeEvent.give(player, recipe.getResult().copy());
-			EngineeringJournal.record(player, EngineeringJournal.Entry.KNAPPING);
 		} else {
 			send(player, index);
 		}

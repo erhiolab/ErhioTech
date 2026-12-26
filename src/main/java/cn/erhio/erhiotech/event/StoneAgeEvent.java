@@ -2,7 +2,6 @@ package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.common.gameplay.CampfireFuel;
-import cn.erhio.erhiotech.common.gameplay.EngineeringJournal;
 import cn.erhio.erhiotech.common.gameplay.KnappingSession;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
@@ -62,7 +61,6 @@ public class StoneAgeEvent {
 				int flakes = roll < 7 ? 2 : roll < 9 ? 1 : 0;
 				if (flakes > 0) {
 					give(player, EtItems.FLINT_FLAKE.asStack(flakes));
-					EngineeringJournal.record(player, EngineeringJournal.Entry.FLAKE);
 				}
 				if (flakes < 2) {
 					give(player, EtItems.FLINT_CHIPS.asStack(2 - flakes));
@@ -89,7 +87,6 @@ public class StoneAgeEvent {
 				if (!level.isClientSide() && CampfireFuel.ignite(fire, player)) {
 					stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
 					level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1, 1);
-					EngineeringJournal.record(player, EngineeringJournal.Entry.FIRE);
 				}
 			} else {
 				return;
