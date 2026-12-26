@@ -1,6 +1,6 @@
 ---
 navigation:
-    title: "River stones"
+    title: "Stone pieces"
     icon: erhiotech:cobblestone_piece
     position: 8
 item_ids:
@@ -12,15 +12,8 @@ item_ids:
     - erhiotech:granite_piece
 ---
 
-# River stones
+# Stone pieces
 
-A white vein ran around a river stone. One tap split it in half.
+Surface stone resources can be picked up by hand. A flint pickaxe can also mine stone resources.
 
-Three strikes took just a corner off the grey one beside it. It knocked against my knee all the way back to camp.
-
-## Notes
-
-Pick up loose stones or mine with a flint pickaxe. Mix pieces of cobblestone, andesite, basalt, diorite, granite or
-deepslate.
-
-Gather 4 pieces and 1 flint flake. See [Thick edge](knapping.md) for the hammer head.
+Cobblestone, andesite, basalt, diorite, granite and deepslate pieces share the same stone-piece material group. They can be mixed for knapping.

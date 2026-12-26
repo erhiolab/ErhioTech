@@ -1,29 +1,16 @@
 ---
 navigation:
-    title: "Engineering Journal"
+    title: "洱海科技指南"
     icon: erhiotech:guide_book
     position: 0
 item_ids:
     - erhiotech:guide_book
 ---
 
-# Went down
+# 洱海科技指南
 
-2419, orbital station.
+本指南按物品和方块整理。点击目录进入对应条目，配方栏会显示当前可用配方。
 
-Alarm went off right as I was swapping a pump bearing. Wrench still on the nut, every screen in the room went flat
-white. Gamma-ray burst, ground comms died on the spot. Tried pulling the emergency manual, server just showed empty
-folders.
+## 基础顺序
 
-Orbit started dropping. Final order was firing the seed pods at that greened-up rock below. Right before the hatch
-sealed, someone asked if anyone down there was even picking it up.
-
-Re-entry turned the glass cherry red, then the line went dead.
-
-## Notes
-
-Woke up face-down in wet mud. Pod burned to slag, wrench gone from my pocket. Sounds like water somewhere nearby.
-
-At least I still remember twisting grass into cord. Start with that.
-
-Click [First rope](rope.md) on the left. Come back whenever you forget how it is made.
+先收集植物纤维和燧石，再制作草绳、燧石工具和工作台。石制工具需要先打制工具头，再在工作台装配。

@@ -1,6 +1,6 @@
 ---
 navigation:
-    title: "First rope"
+    title: "植物纤维与草绳"
     icon: erhiotech:grass_rope
     position: 1
 item_ids:
@@ -8,14 +8,10 @@ item_ids:
     - erhiotech:grass_rope
 ---
 
-# First rope
+# 植物纤维与草绳
 
-Grass cord holds better than expected. Same knot we used for cable bundles back on the station still works.
+植物纤维来自短草和高草。空手破坏草有概率获得植物纤维，使用燧石小刀可以稳定获得纤维。
 
-## Notes
-
-Hit short or tall grass barehanded for a 20% shot at one fiber. Put three in an L shape in your crafting grid.
-
-Right-click loose twigs and flint on the ground. No twigs? Punch leaves, 35% chance for a stick.
+三个植物纤维可以合成一根草绳。草绳用于制作燧石工具、取火器和石制工具。
 
 <RecipeFor id="erhiotech:grass_rope"></RecipeFor>

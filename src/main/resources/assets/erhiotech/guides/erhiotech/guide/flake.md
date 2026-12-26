@@ -1,6 +1,6 @@
 ---
 navigation:
-    title: "Sharp edge"
+    title: "燧石石片与碎屑"
     icon: erhiotech:flint_flake
     position: 2
 item_ids:
@@ -8,16 +8,8 @@ item_ids:
     - erhiotech:flint_chips
 ---
 
-# Sharp edge
+# 燧石石片与碎屑
 
-Cut my thumb on a flake. Stings, which means it bites. Watch where you set it down.
+燧石可以从砂砾中获得，也可以在地表找到。手持燧石右键石头、圆石、安山岩、玄武岩、花岗岩、闪长岩或深板岩，可以敲出石片或碎屑。
 
-## Notes
-
-Pick up flint or dig gravel. Hold flint and right-click stone, cobble, andesite, basalt, granite, diorite, or deepslate.
-
-- 70% two flakes
-- 20% one flake + chips
-- 10% two piles of chips
-
-Only chips? Swap flint and try again. 1 flake for a knife, 2 for an axe.
+石片用于制作燧石工具和启动石器打制。碎屑用于制作石制工具头。

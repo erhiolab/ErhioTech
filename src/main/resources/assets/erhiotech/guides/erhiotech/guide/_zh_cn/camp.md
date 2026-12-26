@@ -1,23 +1,20 @@
 ---
 navigation:
-    title: "留住火种"
-    icon: erhiotech:fire_drill
-    position: 6
+  title: "取火器与营火"
+  icon: erhiotech:fire_drill
+  position: 6
 item_ids:
-    - erhiotech:fire_drill
+  - erhiotech:fire_drill
+  - minecraft:campfire
 ---
 
-# 留住火种
+# 取火器与营火
 
-往三根木头底下塞了点干纤维, 留了条进风的缝. 希望待会儿能顺利点着.
+取火器由木棍、草绳和木板制作。营火在工作台上使用木棍、原木和植物纤维制作。
 
-## 备忘
-
-两根木棍, 一根草绳和一块木板做取火器. 工作台上用三根木棍, 三根原木和一根植物纤维搭营火, 木材随便换.
-
-放下的时候是灭的, 拿取火器或打火石右键点火.
+营火放下时未点燃。使用取火器或打火石可以点燃营火。
 
 <Row>
-	<RecipeFor id="erhiotech:fire_drill"></RecipeFor>
-	<Recipe id="erhiotech:crafting/shaped/workbench/campfire"></Recipe>
+  <RecipeFor id="erhiotech:fire_drill"></RecipeFor>
+  <Recipe id="erhiotech:crafting/shaped/workbench/campfire"></Recipe>
 </Row>

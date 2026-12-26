@@ -1,6 +1,6 @@
 ---
 navigation:
-    title: "First axe"
+    title: "Flint tools"
     icon: erhiotech:flint_axe
     position: 4
 item_ids:
@@ -9,21 +9,16 @@ item_ids:
     - erhiotech:flint_shovel
 ---
 
-# First axe
+# Flint tools
 
-Swung it hard and my palm went numb. Nothing clears your head like real work.
+Flint axe, pickaxe and shovel are the first mining tools.
 
-## Notes
+The axe harvests logs and makes planks. The pickaxe mines surface stone and stone ores. The shovel digs dirt, gravel and clay.
 
-Get a flint axe going. Bare hands or random junk won't drop logs. Pick for surface rock, shovel for
-dirt,
-gravel,
-and clay.
-
-Axe, pick, and shovel all have 25 durability.
+Bare hands do not drop logs. Use the correct tool for each block.
 
 <Row>
-	<RecipeFor id="erhiotech:flint_axe"></RecipeFor>
-	<RecipeFor id="erhiotech:flint_pickaxe"></RecipeFor>
-	<RecipeFor id="erhiotech:flint_shovel"></RecipeFor>
+    <RecipeFor id="erhiotech:flint_axe"></RecipeFor>
+    <RecipeFor id="erhiotech:flint_pickaxe"></RecipeFor>
+    <RecipeFor id="erhiotech:flint_shovel"></RecipeFor>
 </Row>

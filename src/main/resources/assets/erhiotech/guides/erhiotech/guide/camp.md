@@ -1,23 +1,20 @@
 ---
 navigation:
-    title: "Hearth"
+    title: "Fire drill and campfire"
     icon: erhiotech:fire_drill
     position: 6
 item_ids:
     - erhiotech:fire_drill
+    - minecraft:campfire
 ---
 
-# Hearth
+# Fire drill and campfire
 
-Stuffed dry fiber between three logs and left an air gap. Hope it catches.
+The fire drill uses sticks, grass rope and a plank. A campfire uses sticks, logs and plant fiber at a crafting table.
 
-## Notes
-
-2 sticks + rope + plank = drill. On the bench, 3 sticks + 3 logs + 1 fiber = campfire (any wood works).
-
-Starts unlit. Right-click with drill or flint and steel.
+Campfires are placed unlit. Use a fire drill or flint and steel to light one.
 
 <Row>
-	<RecipeFor id="erhiotech:fire_drill"></RecipeFor>
-	<Recipe id="erhiotech:crafting/shaped/workbench/campfire"></Recipe>
+    <RecipeFor id="erhiotech:fire_drill"></RecipeFor>
+    <Recipe id="erhiotech:crafting/shaped/workbench/campfire"></Recipe>
 </Row>

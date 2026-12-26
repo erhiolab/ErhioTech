@@ -1,26 +1,16 @@
 ---
 navigation:
-    title: "First flame"
+    title: "Campfire fuel"
     icon: minecraft:campfire
     position: 7
 item_ids:
     - minecraft:campfire
 ---
 
-# First flame
+# Campfire fuel
 
-Blew on the coal till my eyes burned before the grass caught. Said 'copy' out loud when it flared up.
+A new campfire starts with a short burn time. Add fuel by right-clicking the campfire. The storage limit is 20 minutes.
 
-Nobody answered, obviously, just warmer. Check the riverbank tomorrow for clay - might be able to bake a water jar.
+A burned-out campfire must receive fuel before it can be lit again. Raw meat slices can be cooked on the campfire.
 
-## Notes
-
-Fresh fire runs 30s. Right-click with fuel up to 20m. Dead fire needs fuel before relighting.
-
-- Fiber +15s
-- Stick +30s
-- Planks +45s
-- Log +90s
-- Coal/charcoal +180s
-
-Put a raw slice on it, 15s to cook.
+Jade shows the remaining burn time above the campfire.
