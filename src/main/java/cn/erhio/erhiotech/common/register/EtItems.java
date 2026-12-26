@@ -76,37 +76,37 @@ public class EtItems {
 				.register();
 
 		COBBLESTONE_PIECE = EtApis.REGISTRATE.item("cobblestone_piece", BasicItem::new)
-				.model(ItemModelGen.pieceModel("minecraft:block/cobblestone"))
+				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/cobblestone")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Cobblestone Piece")
 				.register();
 
 		ANDESITE_PIECE = EtApis.REGISTRATE.item("andesite_piece", BasicItem::new)
-				.model(ItemModelGen.pieceModel("minecraft:block/andesite"))
+				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/andesite")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Andesite Piece")
 				.register();
 
 		BASALT_PIECE = EtApis.REGISTRATE.item("basalt_piece", BasicItem::new)
-				.model(ItemModelGen.pieceModel("minecraft:block/basalt_side"))
+				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/basalt_side")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Basalt Piece")
 				.register();
 
 		DIORITE_PIECE = EtApis.REGISTRATE.item("diorite_piece", BasicItem::new)
-				.model(ItemModelGen.pieceModel("minecraft:block/diorite"))
+				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/diorite")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Diorite Piece")
 				.register();
 
 		GRANITE_PIECE = EtApis.REGISTRATE.item("granite_piece", BasicItem::new)
-				.model(ItemModelGen.pieceModel("minecraft:block/granite"))
+				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/granite")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Granite Piece")
 				.register();
 
 		DEEPSLATE_PIECE = EtApis.REGISTRATE.item("deepslate_piece", BasicItem::new)
-				.model(ItemModelGen.pieceModel("minecraft:block/cobbled_deepslate"))
+				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/cobbled_deepslate")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Deepslate Piece")
 				.register();
