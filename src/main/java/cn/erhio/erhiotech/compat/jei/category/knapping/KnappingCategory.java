@@ -24,6 +24,9 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
+/**
+ * JEI 石器打制配方分类
+ */
 public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<KnappingRecipe>> {
 	private static final int WIDTH = 154;
 	private static final int HEIGHT = 94;
@@ -34,32 +37,63 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 	@Getter
 	private final IDrawable icon;
 
+	/**
+	 * 初始化石器打制分类并使用石锤作为图标
+	 *
+	 * @param helper JEI 界面助手
+	 */
 	public KnappingCategory(IGuiHelper helper) {
 		super(KnappingCategory::createUI);
 		icon = helper.createDrawableItemStack(EtTools.STONE_HAMMER.asStack());
 	}
 
+	/**
+	 * 提供石器打制配方类型
+	 *
+	 * @return JEI 石器打制配方类型
+	 */
 	@Override
 	public RecipeType<RecipeHolder<KnappingRecipe>> getRecipeType() {
 		return JeiRecipeType.KNAPPING;
 	}
 
+	/**
+	 * 复用石器打制界面的本地化标题
+	 *
+	 * @return 配方分类标题
+	 */
 	@Override
 	public Component getTitle() {
 		return KnappingScreen.text("title");
 	}
 
+	/**
+	 * 提供石器打制配方页的宽度
+	 *
+	 * @return 配方页宽度, 单位为像素
+	 */
 	@Override
 	public int getWidth() {
 		return WIDTH;
 	}
 
+	/**
+	 * 提供石器打制配方页的高度
+	 *
+	 * @return 配方页高度, 单位为像素
+	 */
 	@Override
 	public int getHeight() {
 		return HEIGHT;
 	}
 
-	// 使用 JEI 原生槽位展示材料、工具与产物, 输入使用常规底图, 输出使用产物底图
+	/**
+	 * 用 JEI 槽位展示材料, 打制工具和产物
+	 *
+	 * @param builder JEI 配方布局构建器
+	 * @param holder  打制配方条目
+	 * @param focuses 当前 JEI 查询焦点
+	 */
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<KnappingRecipe> holder, IFocusGroup focuses) {
 		KnappingRecipe recipe = holder.value();
@@ -80,7 +114,12 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 				.setOutputSlotBackground();
 	}
 
-	// 复用打制轮廓绘制底图信息, 不再创建 LDLib 物品槽
+	/**
+	 * 按图样尺寸缩放网格并居中放置
+	 *
+	 * @param holder 打制配方条目
+	 * @return 包含打制图样的 LDLib2 界面
+	 */
 	private static ModularUI createUI(RecipeHolder<KnappingRecipe> holder) {
 		KnappingRecipe recipe = holder.value();
 		UIElement root = createRoot(recipe);
@@ -92,6 +131,12 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 		return ModularUI.of(UI.of(root));
 	}
 
+	/**
+	 * 创建指定尺寸的配方信息区域
+	 *
+	 * @param recipe 打制配方
+	 * @return 配方页根元素
+	 */
 	private static @NonNull UIElement createRoot(KnappingRecipe recipe) {
 		UIElement root = new KnappingInfoElement(recipe);
 		root.layout((style) -> {

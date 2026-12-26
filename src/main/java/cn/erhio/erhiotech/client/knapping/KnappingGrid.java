@@ -10,6 +10,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import java.util.BitSet;
 import java.util.function.IntConsumer;
 
+/**
+ * 石器打制网格, 支持配方预览和敲击操作
+ */
 public class KnappingGrid extends UIElement {
 	private final int step;
 	private final int x;
@@ -18,12 +21,27 @@ public class KnappingGrid extends UIElement {
 	private KnappingRecipe target;
 	private BitSet mask;
 
-	// 手记和 JEI 仅显示轮廓
+	/**
+	 * 创建用于配方预览的网格
+	 *
+	 * @param recipe 打制配方
+	 * @param step   每格边长, 单位为像素
+	 * @param x      相对父元素的左边位置
+	 * @param y      相对父元素的顶部位置
+	 */
 	public KnappingGrid(KnappingRecipe recipe, int step, int x, int y) {
 		this(recipe, step, x, y, null);
 	}
 
-	// 一个元素处理整张图样, 仅实操界面接收落点
+	/**
+	 * 创建网格, 有回调时接收对已暴露格子的左键敲击
+	 *
+	 * @param recipe 打制配方
+	 * @param step   每格边长, 单位为像素
+	 * @param x      相对父元素的左边位置
+	 * @param y      相对父元素的顶部位置
+	 * @param strike 接收敲击格子下标的回调, 可为 null
+	 */
 	public KnappingGrid(KnappingRecipe recipe, int step, int x, int y, IntConsumer strike) {
 		this.step = step;
 		this.x = x;
@@ -43,7 +61,12 @@ public class KnappingGrid extends UIElement {
 		}
 	}
 
-	// 切换预览或同步服务器确认的石坯
+	/**
+	 * 切换打制图样或同步石坯状态
+	 *
+	 * @param recipe 要展示的打制配方
+	 * @param mask   当前尚未敲除的格子
+	 */
 	public void update(KnappingRecipe recipe, BitSet mask) {
 		target = recipe;
 		this.mask = mask;
@@ -57,7 +80,13 @@ public class KnappingGrid extends UIElement {
 		});
 	}
 
-	// 排除格线以免误击相邻格
+	/**
+	 * 根据鼠标位置查找格子, 跳过格线
+	 *
+	 * @param mouseX 鼠标横坐标
+	 * @param mouseY 鼠标纵坐标
+	 * @return 从上到下按行排列的格子下标, 未命中时为 -1
+	 */
 	private int cellAt(float mouseX, float mouseY) {
 		int cellX = (int) Math.floor(mouseX - getPositionX());
 		int cellY = (int) Math.floor(mouseY - getPositionY());
@@ -70,7 +99,11 @@ public class KnappingGrid extends UIElement {
 		return cellY / step * target.getWidth() + cellX / step;
 	}
 
-	// 金色保留, 浅灰可敲, 深灰尚未暴露
+	/**
+	 * 金色绘制保留格, 浅灰色绘制可敲格, 深灰色绘制未暴露格
+	 *
+	 * @param context LDLib2 界面绘制上下文
+	 */
 	@Override
 	public void drawBackgroundTexture(GUIContext context) {
 		GuiGraphics graphics = context.graphics;

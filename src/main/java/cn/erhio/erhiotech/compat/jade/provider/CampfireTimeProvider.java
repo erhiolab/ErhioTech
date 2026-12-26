@@ -16,9 +16,12 @@ import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 
+/**
+ * 普通营火的 Jade 燃料提示
+ */
 public class CampfireTimeProvider implements IBlockComponentProvider {
 	/**
-	 * 在普通营火的原有信息下追加可燃时长
+	 * 显示普通营火的可燃时长或剩余燃烧时间
 	 *
 	 * @param tooltip  方块提示框
 	 * @param accessor 当前方块访问器
@@ -38,6 +41,11 @@ public class CampfireTimeProvider implements IBlockComponentProvider {
 		tooltip.add(Component.translatable(key, time));
 	}
 
+	/**
+	 * 提供营火燃料提示的标识
+	 *
+	 * @return Jade 组件 ID
+	 */
 	@Override
 	public ResourceLocation getUid() {
 		return EtApis.loadResource("campfire_time");

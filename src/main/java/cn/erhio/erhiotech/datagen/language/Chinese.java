@@ -15,29 +15,32 @@ import cn.erhio.erhiotech.common.register.block.SurfaceBlocks;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
 import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
+import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
+import cn.erhio.erhiotech.common.register.multiblock.EtPorts;
+import cn.erhio.erhiotech.tags.EtBlockTags;
 import cn.erhio.erhiotech.tags.EtItemTags;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * 中文语言文件生成器
+ */
 public class Chinese {
+	/**
+	 * 添加翻译
+	 *
+	 * @param provider 中文语言文件生成器
+	 */
 	public static void addTranslations(ChineseLangProvider provider) {
 		addItem(provider);
 		addBlock(provider);
+		addMachine(provider);
 		addCreativeTab(provider);
 		addTag(provider);
 		addJade(provider);
 		addTooltip(provider);
 		addMessage(provider);
-		provider.add(EtTranKeys.langKey("knapping", "title"), "石器打制");
-		provider.add(EtTranKeys.langKey("knapping", "left"), "待敲 %s 格");
-		provider.add(EtTranKeys.langKey("knapping", "tolerance"), "还可容错 %s 次");
-		provider.add(EtTranKeys.langKey("knapping", "hint"), "左键从外向内敲灰格，保留金色轮廓。");
-		provider.add(EtTranKeys.langKey("knapping", "preview"), "先选图样，第一击扣料。开工后退出会损失石坯。");
-		provider.add(EtTranKeys.langKey("knapping", "exit"), "已开工，退出会损失石坯。");
-		provider.add(EtTranKeys.langKey("knapping", "shortage"), "材料不足或手持工具已变。可换图样或退出补料。");
-		provider.add(EtTranKeys.langKey("knapping", "crack"), "石坯已开裂！再敲到金色区域就会碎。");
-		provider.add(EtTranKeys.langKey("knapping", "broken"), "石坯碎了。下次沿着金色轮廓的外侧敲。");
-		provider.add(EtTranKeys.langKey("knapping", "jei"), "持工具潜行右键岩石顶面");
+		addKnapping(provider);
 	}
 
 	/**
@@ -159,24 +162,39 @@ public class Chinese {
 	}
 
 	/**
+	 * 添加多方块机器、控制器和端口名称
+	 *
+	 * @param provider 中文语言文件生成器
+	 */
+	private static void addMachine(ChineseLangProvider provider) {
+		provider.add(EtMultiblocks.COKE_OVEN.getId().toLanguageKey("machine"), "焦炉");
+		provider.addBlock(EtMultiblocks.COKE_OVEN.getController(), "焦炉控制器");
+		provider.add(EtPorts.COKE_OVEN_BUS.getBlockId().toLanguageKey("block"), "焦炉物品输入总线");
+	}
+
+	/**
 	 * 添加创造模式标签页名称
 	 *
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addCreativeTab(ChineseLangProvider provider) {
-		provider.addCreativeTab(EtCreativeTabs.MAIN, "Erhio Tech");
-		provider.addCreativeTab(EtCreativeTabs.TOOLS, "Erhio Tech - 工具");
-		provider.addCreativeTab(EtCreativeTabs.ARCHITECTURES, "Erhio Tech - 建筑方块");
-		provider.addCreativeTab(EtCreativeTabs.FUNCTIONAL, "Erhio Tech - 功能性");
-		provider.addCreativeTab(EtCreativeTabs.MACHINES, "Erhio Tech - 机器");
+		provider.addCreativeTab(EtCreativeTabs.MAIN, "洱海科技");
+		provider.addCreativeTab(EtCreativeTabs.TOOLS, "洱海科技 - 工具");
+		provider.addCreativeTab(EtCreativeTabs.ARCHITECTURES, "洱海科技 - 建筑方块");
+		provider.addCreativeTab(EtCreativeTabs.FUNCTIONAL, "洱海科技 - 功能方块");
+		provider.addCreativeTab(EtCreativeTabs.MACHINES, "洱海科技 - 机器");
 	}
 
 	/**
-	 * 添加物品标签名称
+	 * 添加方块和物品标签名称
 	 *
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addTag(ChineseLangProvider provider) {
+		provider.add(EtBlockTags.INCORRECT_FOR_FLINT_TOOL, "燧石工具无法采集的方块");
+		provider.add(EtItemTags.FLINTS, "燧石");
+		provider.add(EtItemTags.HAMMER, "锤");
+		provider.add(EtItemTags.HIDDEN_FROM_RECIPE_VIEWERS, "配方查看器中隐藏的物品");
 		provider.add(EtItemTags.PLANK_AXES, "劈板用斧");
 		provider.add(EtItemTags.TOOL_HEADS, "工具头");
 		provider.add(ToolType.HAMMER.getHeadTag(), "锤头");
@@ -185,9 +203,8 @@ public class Chinese {
 		provider.add(ToolType.SHOVEL.getHeadTag(), "铲头");
 		provider.add(ToolType.HOE.getHeadTag(), "锄头");
 		provider.add(ToolType.SWORD.getHeadTag(), "剑刃");
-		provider.add(EtItemTags.STONE_PIECES, "石块");
+		provider.add(EtItemTags.STONE_PIECES, "岩石碎块");
 	}
-
 
 	/**
 	 * 添加 Jade 配置项名称
@@ -208,7 +225,7 @@ public class Chinese {
 	private static void addTooltip(ChineseLangProvider provider) {
 		provider.add(EtTranKeys.TOOLTIP_BURN_REMAINING, "剩余燃烧时间：%s");
 		provider.add(EtTranKeys.TOOLTIP_BURN_AVAILABLE, "可燃烧时间：%s");
-		provider.add(EtTranKeys.TOOLTIP_DRYING_SECONDS, "%s秒");
+		provider.add(EtTranKeys.TOOLTIP_DRYING_SECONDS, "%s 秒");
 	}
 
 	/**
@@ -217,7 +234,24 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addMessage(ChineseLangProvider provider) {
-		provider.add(EtTranKeys.MESSAGE_NEEDS_FUEL, "请先向篝火添加燃料");
+		provider.add(EtTranKeys.MESSAGE_NEEDS_FUEL, "请先给营火添加燃料。");
 	}
 
+	/**
+	 * 添加石器打制界面与 JEI 提示
+	 *
+	 * @param provider 中文语言文件生成器
+	 */
+	private static void addKnapping(ChineseLangProvider provider) {
+		provider.add(EtTranKeys.langKey("knapping", "title"), "石器打制");
+		provider.add(EtTranKeys.langKey("knapping", "left"), "剩余 %s 格");
+		provider.add(EtTranKeys.langKey("knapping", "tolerance"), "还可误击 %s 次");
+		provider.add(EtTranKeys.langKey("knapping", "hint"), "从外向内左键敲击灰色格子，保留金色区域。");
+		provider.add(EtTranKeys.langKey("knapping", "preview"), "首次敲击消耗材料，中途退出会损失石坯。");
+		provider.add(EtTranKeys.langKey("knapping", "exit"), "打制中途退出会损失石坯。");
+		provider.add(EtTranKeys.langKey("knapping", "shortage"), "材料不足或工具不匹配，请检查背包和主手工具。");
+		provider.add(EtTranKeys.langKey("knapping", "crack"), "石坯已开裂！再敲到金色区域就会碎。");
+		provider.add(EtTranKeys.langKey("knapping", "broken"), "石坯已破碎。请只敲击灰色格子。");
+		provider.add(EtTranKeys.langKey("knapping", "jei"), "手持工具，潜行右击岩石顶面");
+	}
 }

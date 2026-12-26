@@ -22,6 +22,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.BitSet;
 import java.util.List;
 
+/**
+ * 石器打制界面, 负责选择图样并显示服务端确认的石坯进度
+ */
 public class KnappingScreen extends ModularUIScreen {
 	private static final int WIDTH = 304;
 	private static final int HEIGHT = 210;
@@ -46,7 +49,11 @@ public class KnappingScreen extends ModularUIScreen {
 	private boolean finished;
 	private String notice;
 
-	// 开启界面或接收当前会话的敲击结果
+	/**
+	 * 按会话编号打开打制界面或同步已有界面
+	 *
+	 * @param packet 服务端发来的打制数据包
+	 */
 	public static void receive(KnappingPayload packet) {
 		Minecraft client = Minecraft.getInstance();
 		if (client.player == null) {
@@ -62,7 +69,13 @@ public class KnappingScreen extends ModularUIScreen {
 		}
 	}
 
-	// 根元素跟随屏幕尺寸
+	/**
+	 * 初始化打制会话的界面和默认图样
+	 *
+	 * @param root    随屏幕调整尺寸的根元素
+	 * @param session 服务端分配的打制会话编号
+	 * @param recipes 按主手工具筛选后的可选配方
+	 */
 	private KnappingScreen(UIElement root, int session, List<RecipeHolder<KnappingRecipe>> recipes) {
 		super(ModularUI.of(UI.of(root, (size) -> {
 			return size;
@@ -74,11 +87,18 @@ public class KnappingScreen extends ModularUIScreen {
 		mask = target.value().createMask();
 	}
 
-	// 创建图样列表和格子, 调整分辨率时保留进度
+	/**
+	 * 重建图样列表和打制网格, 保留当前石坯进度
+	 */
 	@Override
 	public void init() {
 		root.clearAllChildren();
 		panel = new UIElement() {
+			/**
+			 * 按面板当前位置绘制背景与配方说明
+			 *
+			 * @param context LDLib2 界面绘制上下文
+			 */
 			@Override
 			public void drawBackgroundTexture(GUIContext context) {
 				drawPanel(context.graphics, (int) getPositionX(), (int) getPositionY());
@@ -108,7 +128,15 @@ public class KnappingScreen extends ModularUIScreen {
 		super.init();
 	}
 
-	// 使用相对父容器的固定尺寸
+	/**
+	 * 设置元素相对父容器的固定位置和尺寸
+	 *
+	 * @param element 要设置布局的界面元素
+	 * @param x       元素左边位置
+	 * @param y       元素顶部位置
+	 * @param width   元素宽度
+	 * @param height  元素高度
+	 */
 	private static void position(UIElement element, int x, int y, int width, int height) {
 		element.layout((layout) -> {
 			layout.positionType(TaffyPosition.ABSOLUTE);
@@ -119,7 +147,11 @@ public class KnappingScreen extends ModularUIScreen {
 		});
 	}
 
-	// 按图样尺寸铺满左侧区域
+	/**
+	 * 在石坯区域内居中布置网格, 等待服务器确认后才允许下一次敲击
+	 *
+	 * @return 显示当前石坯状态的交互网格
+	 */
 	private KnappingGrid createGrid() {
 		KnappingRecipe recipe = target.value();
 		int span = Math.max(1, Math.max(recipe.getWidth(), recipe.getHeight()));
@@ -136,7 +168,9 @@ public class KnappingScreen extends ModularUIScreen {
 		return created;
 	}
 
-	// 换配方后重建格子以重新铺满左侧区域
+	/**
+	 * 切换图样后按新尺寸重建网格
+	 */
 	private void refreshGrid() {
 		if (grid != null) {
 			panel.removeChild(grid);
@@ -145,7 +179,11 @@ public class KnappingScreen extends ModularUIScreen {
 		panel.addChild(grid);
 	}
 
-	// 未开工时可切换要打的配方
+	/**
+	 * 在尚未开工且没有待确认敲击时切换图样
+	 *
+	 * @param holder 玩家选中的配方条目
+	 */
 	private void select(RecipeHolder<KnappingRecipe> holder) {
 		if (started() || waiting || holder == target) {
 			return;
@@ -156,13 +194,23 @@ public class KnappingScreen extends ModularUIScreen {
 		notice = null;
 	}
 
-	// 列表超出六行时滚动
+	/**
+	 * 更新图样列表的滚动偏移
+	 *
+	 * @param delta 滚动方向对应的行数
+	 */
 	private void scroll(int delta) {
 		int max = Math.max(0, recipes.size() - VISIBLE);
 		offset = Math.clamp(max, 0, offset + delta);
 	}
 
-	// 绘制用料, 容错次数和实时剩余格数
+	/**
+	 * 绘制图样列表, 材料, 容错次数和待敲除格数
+	 *
+	 * @param graphics 界面绘制上下文
+	 * @param x        面板左上角的横坐标
+	 * @param y        面板左上角的纵坐标
+	 */
 	private void drawPanel(GuiGraphics graphics, int x, int y) {
 		graphics.fill(x, y, x + WIDTH, y + HEIGHT, 0xFF192C30);
 		graphics.renderOutline(x, y, WIDTH, HEIGHT, 0xFFBA9360);
@@ -188,7 +236,14 @@ public class KnappingScreen extends ModularUIScreen {
 		graphics.drawString(font, text(status), x + 12, y + 197, notice == null ? GOLD : 0xFFFF9473, false);
 	}
 
-	// 每个用料候选占一个格子并标出数量
+	/**
+	 * 为每组材料绘制一个代表物品和所需数量
+	 *
+	 * @param graphics 界面绘制上下文
+	 * @param x        面板左上角的横坐标
+	 * @param y        面板左上角的纵坐标
+	 * @param recipe   当前打制配方
+	 */
 	private void drawMaterials(GuiGraphics graphics, int x, int y, KnappingRecipe recipe) {
 		List<SizedIngredient> materials = recipe.getMaterials();
 		for (int index = 0; index < materials.size(); index++) {
@@ -205,7 +260,12 @@ public class KnappingScreen extends ModularUIScreen {
 		}
 	}
 
-	// 剩余容错次数取自当前主手匹配的催化剂
+	/**
+	 * 根据主手工具和已误击次数计算剩余容错
+	 *
+	 * @param recipe 当前打制配方
+	 * @return 剩余容错次数, 工具不匹配时为 0
+	 */
 	private int tolerance(KnappingRecipe recipe) {
 		KnappingCatalyst catalyst = recipe.getCatalyst(minecraft.player.getMainHandItem());
 		if (catalyst == null) {
@@ -214,13 +274,22 @@ public class KnappingScreen extends ModularUIScreen {
 		return Math.max(0, catalyst.getTolerance() - mistakes);
 	}
 
-	// 首次误击也算开工
+	/**
+	 * 根据石坯缺格或误击记录判断是否已经开工
+	 *
+	 * @return 已敲除格子或已误击时返回 {@code true}
+	 */
 	private boolean started() {
 		KnappingRecipe recipe = target.value();
 		return mistakes > 0 || mask.cardinality() != recipe.getWidth() * recipe.getHeight();
 	}
 
-	// 按标识回查列表中的配方
+	/**
+	 * 在界面的可选图样中查找服务端指定的配方
+	 *
+	 * @param name 配方 ID
+	 * @return 匹配的配方条目, 未找到时为 null
+	 */
 	private RecipeHolder<KnappingRecipe> find(String name) {
 		for (RecipeHolder<KnappingRecipe> holder : recipes) {
 			if (holder.id().toString().equals(name)) {
@@ -230,7 +299,11 @@ public class KnappingScreen extends ModularUIScreen {
 		return null;
 	}
 
-	// 服务端确认后更新石坯
+	/**
+	 * 同步服务端确认的石坯, 误击次数和会话状态
+	 *
+	 * @param packet 当前会话的服务端数据包
+	 */
 	private void update(KnappingPayload packet) {
 		waiting = false;
 		mask = packet.getMask();
@@ -256,12 +329,18 @@ public class KnappingScreen extends ModularUIScreen {
 		}
 	}
 
-	// 客户端只上传目标配方和落点
+	/**
+	 * 将当前会话的敲击或关闭请求发给服务端
+	 *
+	 * @param action 敲击格子下标或会话控制值
+	 */
 	private void send(int action) {
 		PacketDistributor.sendToServer(new KnappingPayload(session, action, target.id().toString(), mask, mistakes));
 	}
 
-	// 退出后销毁未完成的石坯
+	/**
+	 * 界面退出时通知服务端关闭尚未结束的会话
+	 */
 	@Override
 	public void removed() {
 		if (!finished && minecraft.getConnection() != null) {
@@ -270,7 +349,13 @@ public class KnappingScreen extends ModularUIScreen {
 		super.removed();
 	}
 
-	// 打制界面与 JEI 共用翻译
+	/**
+	 * 创建打制界面与 JEI 共用的本地化文本
+	 *
+	 * @param key  打制翻译键的后缀
+	 * @param args 翻译文本的格式化参数
+	 * @return 可翻译的文本组件
+	 */
 	public static Component text(String key, Object... args) {
 		return Component.translatable(EtTranKeys.langKey("knapping", key), args);
 	}

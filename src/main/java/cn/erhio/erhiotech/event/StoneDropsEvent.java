@@ -19,6 +19,9 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 石器时代掉落事件
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class StoneDropsEvent {
 	/**
@@ -55,7 +58,7 @@ public class StoneDropsEvent {
 			return;
 		}
 
-		// 只替换普通掉落, 保留精准采集得到的石头和深板岩.
+		// 只替换普通掉落, 保留精准采集得到的石头和深板岩
 		Block material = event.getState().getBlock();
 		if (material == Blocks.STONE) {
 			material = Blocks.COBBLESTONE;

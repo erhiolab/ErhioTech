@@ -9,6 +9,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * 普通篝火放置时不自动点燃
+ */
 @Mixin(CampfireBlock.class)
 public abstract class CampfireBlockMixin {
 	/**

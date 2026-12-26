@@ -20,6 +20,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/**
+ * 在附近燃烧的篝火上方绘制剩余时间
+ */
 @Mixin(CampfireRenderer.class)
 public abstract class CampfireRendererMixin {
 	/**
@@ -47,11 +50,11 @@ public abstract class CampfireRendererMixin {
 		pose.pushPose();
 		pose.translate(0.5, 1.25, 0.5);
 		pose.mulPose(camera.rotation());
-		// 沿用原版名称标签的朝向, 向镜头偏移以避开烟柱.
+		// 沿用原版名称标签的朝向, 向镜头偏移以避开烟柱
 		pose.translate(0, 0, 0.35);
 		pose.scale(0.025F, -0.025F, 0.025F);
 
-		// 背板沿镜头方向后退半个字体像素, 避免与数字争夺同一深度.
+		// 背板沿镜头方向后退半个字体像素, 避免与数字争夺同一深度
 		float halfWidth = font.width(text) / 2.0F;
 		float edge = halfWidth + 1;
 		Matrix4f matrix = pose.last().pose();
@@ -61,7 +64,7 @@ public abstract class CampfireRendererMixin {
 		background.addVertex(matrix, edge, -1, -0.5F).setColor(0xA0000000).setLight(LightTexture.FULL_BRIGHT);
 		background.addVertex(matrix, -edge, -1, -0.5F).setColor(0xA0000000).setLight(LightTexture.FULL_BRIGHT);
 
-		// 只绘制一次字形, 关闭字体自带的阴影和背景.
+		// 只绘制一次字形, 关闭字体自带的阴影和背景
 		font.drawInBatch(
 				text,
 				-halfWidth,

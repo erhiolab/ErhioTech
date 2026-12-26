@@ -20,7 +20,13 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 
 import java.util.List;
 
+/**
+ * 地表资源的放置地物生成器
+ */
 public class EtPlacedFeatures {
+	/**
+	 * 可以承托地表资源的方块
+	 */
 	private static final List<Block> GROUND = List.of(
 			Blocks.GRASS_BLOCK,
 			Blocks.DIRT,
@@ -37,8 +43,19 @@ public class EtPlacedFeatures {
 			Blocks.SNOW_BLOCK
 	);
 
+	/**
+	 * 枯枝的放置地物注册键
+	 */
 	public static final ResourceKey<PlacedFeature> TWIG;
+
+	/**
+	 * 地表燧石的放置地物注册键
+	 */
 	public static final ResourceKey<PlacedFeature> ROCK_FLINT;
+
+	/**
+	 * 地表石块的放置地物注册键
+	 */
 	public static final ResourceKey<PlacedFeature> LOOSE_STONE;
 
 	static {
@@ -48,7 +65,9 @@ public class EtPlacedFeatures {
 	}
 
 	/**
-	 * 生成模组全部地物摆放配置
+	 * 注册枯枝, 地表燧石和地表石块的放置地物
+	 *
+	 * @param context 放置地物的注册上下文
 	 */
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
 		register(context, TWIG, EtConfiguredFeatures.TWIG, 3);
@@ -57,14 +76,22 @@ public class EtPlacedFeatures {
 	}
 
 	/**
-	 * 注册单个地表资源地物摆放
+	 * 为指定的配置地物注册放置规则
+	 *
+	 * @param context 放置地物的注册上下文
+	 * @param key     放置地物注册键
+	 * @param feature 对应的配置地物注册键
+	 * @param count   每个区块的放置尝试次数
 	 */
 	private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, ResourceKey<ConfiguredFeature<?, ?>> feature, int count) {
 		context.register(key, new PlacedFeature(context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(feature), placement(count)));
 	}
 
 	/**
-	 * 生成地表资源地物的摆放修饰器列表
+	 * 在区块内选取地表位置, 仅在合适地面上方的空气中放置
+	 *
+	 * @param count 每个区块的放置尝试次数
+	 * @return 按执行顺序排列的放置修饰器
 	 */
 	private static List<PlacementModifier> placement(int count) {
 		BlockPredicate predicate = BlockPredicate.allOf(
@@ -74,6 +101,7 @@ public class EtPlacedFeatures {
 		return List.of(
 				CountPlacement.of(count),
 				InSquarePlacement.spread(),
+				// 取表面高度时忽略树叶
 				HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
 				BlockPredicateFilter.forPredicate(predicate),
 				BiomeFilter.biome()
@@ -81,7 +109,10 @@ public class EtPlacedFeatures {
 	}
 
 	/**
-	 * 生成地物摆放的资源键
+	 * 创建模组命名空间下的放置地物注册键
+	 *
+	 * @param name 地物名称
+	 * @return 放置地物注册键
 	 */
 	private static ResourceKey<PlacedFeature> create(String name) {
 		return ResourceKey.create(

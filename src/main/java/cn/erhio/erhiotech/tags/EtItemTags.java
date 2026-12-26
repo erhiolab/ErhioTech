@@ -4,6 +4,9 @@ import cn.erhio.erhiotech.api.data.tags.TagsBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
+/**
+ * 物品标签工具类
+ */
 public class EtItemTags {
 	public static final TagKey<Item>
 			STONE_PIECES,

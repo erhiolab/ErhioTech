@@ -12,6 +12,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
+/**
+ * 添加创造模式物品栏
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID, value = Dist.CLIENT)
 public class AddCreativeTabs {
 	/**
@@ -25,6 +28,11 @@ public class AddCreativeTabs {
 		onMultiblock(event);
 	}
 
+	/**
+	 * 把控制器加入物品栏
+	 *
+	 * @param event 事件
+	 */
 	private static void onMultiblock(BuildCreativeModeTabContentsEvent event) {
 		ResourceKey<CreativeModeTab> key = event.getTabKey();
 
@@ -40,7 +48,7 @@ public class AddCreativeTabs {
 	/**
 	 * 从创造模式和搜索页移除原版工具
 	 *
-	 * @param event
+	 * @param event 事件
 	 */
 	private static void removeVanillaTools(BuildCreativeModeTabContentsEvent event) {
 		for (Item tool : EtTools.HIDDEN_VANILLA_TOOLS) {

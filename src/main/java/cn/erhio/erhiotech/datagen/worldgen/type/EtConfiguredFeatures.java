@@ -11,9 +11,24 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
+/**
+ * 地表资源的配置地物生成器
+ */
 public class EtConfiguredFeatures {
+
+	/**
+	 * 枯枝的配置地物注册键
+	 */
 	public static final ResourceKey<ConfiguredFeature<?, ?>> TWIG;
+
+	/**
+	 * 地表燧石的配置地物注册键
+	 */
 	public static final ResourceKey<ConfiguredFeature<?, ?>> ROCK_FLINT;
+
+	/**
+	 * 地表石块的配置地物注册键
+	 */
 	public static final ResourceKey<ConfiguredFeature<?, ?>> LOOSE_STONE;
 
 	static {
@@ -23,7 +38,9 @@ public class EtConfiguredFeatures {
 	}
 
 	/**
-	 * 生成模组全部地物配置
+	 * 注册枯枝, 地表燧石和地表石块的配置地物
+	 *
+	 * @param context 配置地物的注册上下文
 	 */
 	public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
 		register(context, TWIG, SurfaceBlocks.TWIG.get());
@@ -32,7 +49,11 @@ public class EtConfiguredFeatures {
 	}
 
 	/**
-	 * 注册单个地表资源地物
+	 * 使用方块的默认状态创建单方块地物
+	 *
+	 * @param context 配置地物的注册上下文
+	 * @param key     地物注册键
+	 * @param block   要生成的方块
 	 */
 	private static void register(BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, Block block) {
 		SimpleBlockConfiguration config = new SimpleBlockConfiguration(BlockStateProvider.simple(block));
@@ -40,7 +61,10 @@ public class EtConfiguredFeatures {
 	}
 
 	/**
-	 * 生成地物配置的资源键
+	 * 创建模组命名空间下的配置地物注册键
+	 *
+	 * @param name 地物名称
+	 * @return 配置地物注册键
 	 */
 	private static ResourceKey<ConfiguredFeature<?, ?>> create(String name) {
 		return ResourceKey.create(

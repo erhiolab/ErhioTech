@@ -17,9 +17,12 @@ import snownee.jade.api.ui.IElement;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 晾晒架的 Jade 槽位进度提示
+ */
 public class DryingRackProvider implements IBlockComponentProvider {
 	/**
-	 * 按层逐行摆出晾晒格，每格只显示物品与剩余秒数
+	 * 按层显示晾晒架上的物品, 剩余秒数和完成状态
 	 *
 	 * @param tooltip  方块提示框
 	 * @param accessor 当前方块访问器
@@ -52,11 +55,11 @@ public class DryingRackProvider implements IBlockComponentProvider {
 	}
 
 	/**
-	 * 取该格芯片上的剩余秒数短文本
+	 * 生成指定槽位的剩余时间文本
 	 *
 	 * @param rack 晾晒架方块实体
 	 * @param slot 槽位下标
-	 * @return 短文本
+	 * @return 本地化的剩余秒数文本
 	 */
 	private String label(DryingRackBlockEntity rack, int slot) {
 		return Component.translatable(
@@ -66,25 +69,30 @@ public class DryingRackProvider implements IBlockComponentProvider {
 	}
 
 	/**
-	 * 将剩余刻数向上取整为秒
+	 * 将剩余游戏刻数向上取整为秒
 	 *
-	 * @param ticks 剩余刻数
-	 * @return 剩余秒数
+	 * @param ticks 剩余游戏刻数
+	 * @return 非负的剩余秒数
 	 */
 	private int seconds(int ticks) {
 		return Math.max(0, (ticks + 19) / 20);
 	}
 
 	/**
-	 * 排在通用物品存储之后执行，才能移除通用物品存储的元素
+	 * 安排在通用物品存储提示之后执行
 	 *
-	 * @return 优先级
+	 * @return Jade 组件优先级
 	 */
 	@Override
 	public int getDefaultPriority() {
 		return 2000;
 	}
 
+	/**
+	 * 提供晾晒架提示的标识
+	 *
+	 * @return Jade 组件 ID
+	 */
 	@Override
 	public ResourceLocation getUid() {
 		return EtApis.loadResource("drying_rack");

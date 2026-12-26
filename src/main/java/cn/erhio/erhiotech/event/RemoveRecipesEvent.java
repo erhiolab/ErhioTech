@@ -17,26 +17,49 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * 移除指定的配方
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID, value = {
 		Dist.CLIENT,
 		Dist.DEDICATED_SERVER
 })
 public class RemoveRecipesEvent {
+	/**
+	 * 服务器启动时加载配置
+	 *
+	 * @param event 事件
+	 */
 	@SubscribeEvent
 	public static void onServerStarting(ServerStartingEvent event) {
 		CommonConfigs.RECIPE_REMOVE.reload();
 	}
 
+	/**
+	 * 当配方更新时, 移除指定的配方
+	 *
+	 * @param event 事件
+	 */
 	@SubscribeEvent
 	public static void onRecipesUpdated(RecipesUpdatedEvent event) {
 		removeRecipes(event.getRecipeManager());
 	}
 
+	/**
+	 * 服务器启动时, 移除指定的配方
+	 *
+	 * @param event 事件
+	 */
 	@SubscribeEvent
 	public static void onServerStarted(ServerStartedEvent event) {
 		removeRecipes(event.getServer().getRecipeManager());
 	}
 
+	/**
+	 * 移除指定的配方
+	 *
+	 * @param recipeManager 配方管理器
+	 */
 	private static void removeRecipes(RecipeManager recipeManager) {
 		RecipeRemoveConfig config = CommonConfigs.RECIPE_REMOVE;
 		Set<String> modsToRemove = config.getModIds();

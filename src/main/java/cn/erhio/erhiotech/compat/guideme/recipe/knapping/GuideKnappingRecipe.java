@@ -15,8 +15,16 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * GuideME 石器打制配方布局
+ */
 public class GuideKnappingRecipe {
-	// 打制配方以图样作自定义主体
+	/**
+	 * 创建以石锤为图标的打制配方框
+	 *
+	 * @param holder 打制配方条目
+	 * @return 指南配方框
+	 */
 	public static LytBlock knapping(RecipeHolder<KnappingRecipe> holder) {
 		KnappingRecipe recipe = holder.value();
 
@@ -27,7 +35,12 @@ public class GuideKnappingRecipe {
 				.build(holder);
 	}
 
-	// 用料, 图样, 箭头与产物排成一行
+	/**
+	 * 排列材料, 打制图样, 产物和可用工具
+	 *
+	 * @param recipe 打制配方
+	 * @return 配方框的内容区
+	 */
 	private static LytBlock createBody(KnappingRecipe recipe) {
 		LytVBox materials = new LytVBox();
 		for (SizedIngredient material : recipe.getMaterials()) {
@@ -52,6 +65,12 @@ public class GuideKnappingRecipe {
 		return box;
 	}
 
+	/**
+	 * 按配方中的顺序排列可用工具
+	 *
+	 * @param recipe 打制配方
+	 * @return 展示可用工具的一行物品槽
+	 */
 	private static LytSlotGrid createCatalysts(KnappingRecipe recipe) {
 		List<Ingredient> ingredients = new ArrayList<>();
 		for (KnappingCatalyst catalyst : recipe.getCatalysts()) {

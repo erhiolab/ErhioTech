@@ -20,6 +20,9 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 import java.util.List;
 
+/**
+ * 调整原木, 树叶和草丛的采集掉落
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class PlantDropsEvent {
 	/**
@@ -58,7 +61,7 @@ public class PlantDropsEvent {
 		}
 
 		if (tool.isEmpty() && state.is(BlockTags.LEAVES)) {
-			// 替换原版木棍掉落, 避免两次独立判定抬高总概率.
+			// 替换原版木棍掉落, 避免两次独立判定抬高总概率
 			drops.removeIf((drop) -> {
 				return drop.getItem().is(Items.STICK);
 			});

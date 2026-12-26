@@ -9,6 +9,9 @@ import guideme.render.RenderContext;
 import lombok.AllArgsConstructor;
 import net.minecraft.client.renderer.MultiBufferSource;
 
+/**
+ * 在 GuideME 中绘制石器打制图样
+ */
 @AllArgsConstructor
 public class KnappingPatternBlock extends LytBlock {
 	private static final int STEP = 8;
@@ -19,6 +22,15 @@ public class KnappingPatternBlock extends LytBlock {
 
 	private final KnappingRecipe recipe;
 
+	/**
+	 * 按图样尺寸计算显示区域, 超宽时等比缩小
+	 *
+	 * @param context        指南布局上下文
+	 * @param x              区域左边位置
+	 * @param y              区域顶部位置
+	 * @param availableWidth 可用宽度
+	 * @return 图样的布局区域
+	 */
 	@Override
 	protected LytRect computeLayout(LayoutContext context, int x, int y, int availableWidth) {
 		int width = recipe.getWidth() * STEP + PADDING * 2;
@@ -33,15 +45,31 @@ public class KnappingPatternBlock extends LytBlock {
 		return new LytRect(x, y, width, height);
 	}
 
+	/**
+	 * 位置变更后直接使用新的边界绘制图样
+	 *
+	 * @param deltaX 水平方向位移
+	 * @param deltaY 垂直方向位移
+	 */
 	@Override
 	protected void onLayoutMoved(int deltaX, int deltaY) {
 	}
 
+	/**
+	 * 图样没有需要批量渲染的内容
+	 *
+	 * @param context 指南渲染上下文
+	 * @param buffers 批量渲染缓冲区
+	 */
 	@Override
 	public void renderBatch(RenderContext context, MultiBufferSource buffers) {
 	}
 
-	// 底板与图样, 金色保留, 深灰待敲
+	/**
+	 * 用金色标出保留格, 用灰色标出待敲除格
+	 *
+	 * @param context 指南渲染上下文
+	 */
 	@Override
 	public void render(RenderContext context) {
 		context.fillRect(bounds, BOARD_COLOR);

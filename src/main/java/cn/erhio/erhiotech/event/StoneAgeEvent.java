@@ -5,6 +5,7 @@ import cn.erhio.erhiotech.common.gameplay.CampfireFuel;
 import cn.erhio.erhiotech.common.gameplay.KnappingSession;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
+import cn.erhio.erhiotech.tags.EtBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,9 +25,11 @@ import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
+/**
+ * 石器时代事件
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class StoneAgeEvent {
 	/**
@@ -65,7 +68,7 @@ public class StoneAgeEvent {
 				level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 1, 1.3F);
 			}
 		} else if (state.is(Blocks.TNT) && EtTools.FIRE_DRILL.isIn(stack)) {
-			// 原版 TNT 按物品身份判断点火工具, 单独处理钻木取火器.
+			// 原版 TNT 按物品身份判断点火工具, 单独处理钻木取火器
 			if (!level.isClientSide()) {
 				Blocks.TNT.onCaughtFire(state, level, pos, event.getHitVec().getDirection(), player);
 				level.setBlock(pos, Blocks.AIR.defaultBlockState(), 11);
@@ -97,13 +100,13 @@ public class StoneAgeEvent {
 	}
 
 	/**
-	 * 判断岩石能否打制燧石
+	 * 判断方块能否用于敲燧石或打开石器打制界面
 	 *
 	 * @param state 方块状态
 	 * @return 是否支持打制
 	 */
 	private static boolean canKnap(BlockState state) {
-		return state.is(Tags.Blocks.STONES) || state.is(Blocks.BASALT);
+		return state.is(EtBlockTags.KNAPPING_SURFACES);
 	}
 
 	/**

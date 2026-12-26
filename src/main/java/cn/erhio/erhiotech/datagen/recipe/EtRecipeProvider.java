@@ -14,6 +14,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
+/**
+ * 模组配方的数据生成入口
+ */
 public class EtRecipeProvider extends RecipeProvider {
 	protected static final String SHAPED = "crafting/shaped/";
 	protected static final String SHAPELESS = "crafting/shapeless/";
@@ -21,19 +24,30 @@ public class EtRecipeProvider extends RecipeProvider {
 	protected static final String KNAPPING = "knapping/";
 	protected static final String DRYING = "drying/";
 
+	/**
+	 * 初始化配方生成器
+	 *
+	 * @param output 数据包输出位置
+	 * @param future 注册表查询的异步结果
+	 */
 	public EtRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
 		super(output, future);
 	}
 
 	/**
-	 * 生成模组命名空间内的配方资源路径
+	 * 构建模组命名空间内的配方 ID
+	 *
+	 * @param path 配方相对路径
+	 * @return 带模组命名空间的资源标识
 	 */
 	protected static ResourceLocation save(String path) {
 		return EtApis.loadResource(path);
 	}
 
 	/**
-	 * 生成模组内全部配方
+	 * 调用合成, 营火烹饪, 打制和晾晒配方生成器
+	 *
+	 * @param output 配方输出
 	 */
 	@Override
 	protected void buildRecipes(@NotNull RecipeOutput output) {

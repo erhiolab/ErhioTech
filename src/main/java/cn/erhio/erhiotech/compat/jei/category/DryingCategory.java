@@ -25,6 +25,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
+/**
+ * JEI 晾晒配方分类
+ */
 public class DryingCategory extends ModularUIRecipeCategory<RecipeHolder<DryingRecipe>> {
 	private static final int WIDTH = 120;
 	private static final int HEIGHT = 52;
@@ -49,32 +52,63 @@ public class DryingCategory extends ModularUIRecipeCategory<RecipeHolder<DryingR
 	@Getter
 	private final IDrawable icon;
 
+	/**
+	 * 初始化晾晒配方分类并使用晾晒架作为图标
+	 *
+	 * @param helper JEI 界面助手
+	 */
 	public DryingCategory(IGuiHelper helper) {
 		super(DryingCategory::createUI);
 		icon = helper.createDrawableItemStack(FunctionalBlocks.DRYING_RACK.asStack());
 	}
 
+	/**
+	 * 提供晾晒配方类型
+	 *
+	 * @return JEI 晾晒配方类型
+	 */
 	@Override
 	public RecipeType<RecipeHolder<DryingRecipe>> getRecipeType() {
 		return JeiRecipeType.DRYING;
 	}
 
+	/**
+	 * 使用晾晒架的本地化名称作为分类标题
+	 *
+	 * @return 配方分类标题
+	 */
 	@Override
 	public Component getTitle() {
 		return FunctionalBlocks.DRYING_RACK.get().getName();
 	}
 
+	/**
+	 * 提供晾晒配方页的宽度
+	 *
+	 * @return 配方页宽度, 单位为像素
+	 */
 	@Override
 	public int getWidth() {
 		return WIDTH;
 	}
 
+	/**
+	 * 提供晾晒配方页的高度
+	 *
+	 * @return 配方页高度, 单位为像素
+	 */
 	@Override
 	public int getHeight() {
 		return HEIGHT;
 	}
 
-	// 使用 JEI 原生槽位: 输入不画底图, 输出使用 JEI 产物底图
+	/**
+	 * 设置输入和产物槽, 产物槽使用 JEI 默认底图
+	 *
+	 * @param builder JEI 配方布局构建器
+	 * @param holder  晾晒配方条目
+	 * @param focuses 当前 JEI 查询焦点
+	 */
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<DryingRecipe> holder, IFocusGroup focuses) {
 		DryingRecipe recipe = holder.value();
@@ -85,14 +119,26 @@ public class DryingCategory extends ModularUIRecipeCategory<RecipeHolder<DryingR
 				.setOutputSlotBackground();
 	}
 
-	// 在 JEI 原生槽位之前绘制晾晒图片, 使输入物品显示在图片上层
+	/**
+	 * 先绘制晾晒图案, 使输入物品显示在图案上方
+	 *
+	 * @param recipe          晾晒配方条目
+	 * @param recipeSlotsView 配方槽位视图
+	 * @param guiGraphics     界面绘制上下文
+	 * @param mouseX          鼠标相对配方页的横坐标
+	 * @param mouseY          鼠标相对配方页的纵坐标
+	 */
 	@Override
 	public void draw(RecipeHolder<DryingRecipe> recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
 		PICTURE.draw(guiGraphics, (float) mouseX, (float) mouseY, IMAGE_X, IMAGE_Y, PICTURE_SIZE, PICTURE_SIZE, 0.0F);
 		guiGraphics.flush();
 	}
 
-	// 箭头图片直接加载整图, 当前使用 arrow.png
+	/**
+	 * 加载整张箭头贴图并放在输入与产物之间
+	 *
+	 * @return 箭头界面元素
+	 */
 	private static UIElement arrow() {
 		UIElement image = new UIElement();
 		image.layout((layout) -> {
@@ -108,7 +154,12 @@ public class DryingCategory extends ModularUIRecipeCategory<RecipeHolder<DryingR
 		return image;
 	}
 
-	// 居中标注加工时间, 刻数向上取整为秒
+	/**
+	 * 创建居中显示的晾晒时间标签
+	 *
+	 * @param recipe 晾晒配方
+	 * @return 以秒为单位的时间标签
+	 */
 	private static Label timeLabel(DryingRecipe recipe) {
 		Label label = new Label();
 		label.setText(Component.literal("⏱ : " + seconds(recipe.getTime()) + "s"));
@@ -128,7 +179,12 @@ public class DryingCategory extends ModularUIRecipeCategory<RecipeHolder<DryingR
 		return label;
 	}
 
-	// 仅用 LDLib2 绘制箭头与加工时间, 物品槽全部交给 JEI 原生渲染
+	/**
+	 * 在 LDLib2 界面中布置箭头与晾晒时间
+	 *
+	 * @param holder 晾晒配方条目
+	 * @return 配方页的 LDLib2 界面
+	 */
 	private static ModularUI createUI(RecipeHolder<DryingRecipe> holder) {
 		UIElement root = new UIElement();
 		root.layout((layout) -> {
@@ -140,7 +196,12 @@ public class DryingCategory extends ModularUIRecipeCategory<RecipeHolder<DryingR
 		return ModularUI.of(UI.of(root));
 	}
 
-	// 将刻数向上取整为秒
+	/**
+	 * 将晾晒所需游戏刻数向上取整为秒
+	 *
+	 * @param ticks 配方所需游戏刻数
+	 * @return 非负的晾晒秒数
+	 */
 	private static int seconds(int ticks) {
 		return Math.max(0, (ticks + 19) / 20);
 	}

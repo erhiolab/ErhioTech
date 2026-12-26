@@ -24,8 +24,16 @@ import top.matcha.material_core.compat.ICheckModLoaded;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
+/**
+ * 模组数据生成入口
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class DataGenerators {
+	/**
+	 * 注册服务端的配方和世界生成数据提供器
+	 *
+	 * @param event NeoForge 数据收集事件
+	 */
 	@SubscribeEvent
 	public static void onDatagen(GatherDataEvent event) {
 		stopKubeJSBackgroundThread();
@@ -42,10 +50,16 @@ public class DataGenerators {
 		}
 	}
 
+	/**
+	 * 注册 Registrate 的语言和标签生成器
+	 *
+	 * @param event NeoForge 数据收集事件
+	 */
 	public static void addRegistrateProviders(GatherDataEvent event) {
 		Objects.requireNonNull(ChineseLangProvider.TYPE);
 		Objects.requireNonNull(EnglishLangProvider.TYPE);
 
+		// 客户端资源包含简体中文和英文翻译
 		if (event.includeClient()) {
 			EtApis.REGISTRATE.addDataGenerator(ProviderType.LANG, (EnglishLangProvider provider) -> {
 				English.addTranslations(provider);
@@ -55,6 +69,7 @@ public class DataGenerators {
 			});
 		}
 
+		// 服务端数据包含物品, 方块和流体标签
 		if (event.includeServer()) {
 			EtApis.REGISTRATE.addDataGenerator(ProviderType.ITEM_TAGS, ItemTagsGen::addItemTags);
 			EtApis.REGISTRATE.addDataGenerator(ProviderType.BLOCK_TAGS, BlockTagsGen::addBlockTags);
@@ -62,6 +77,9 @@ public class DataGenerators {
 		}
 	}
 
+	/**
+	 * 数据生成时尝试通过反射停止 KubeJS 后台线程
+	 */
 	private static void stopKubeJSBackgroundThread() {
 		if (!ICheckModLoaded.hasMod("kubejs")) {
 			return;

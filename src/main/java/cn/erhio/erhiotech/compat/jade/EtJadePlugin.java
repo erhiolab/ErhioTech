@@ -8,10 +8,13 @@ import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 
+/**
+ * Jade 兼容插件
+ */
 @WailaPlugin
 public class EtJadePlugin implements IWailaPlugin {
 	/**
-	 * 注册营火信息提示
+	 * 注册营火燃料和晾晒架进度提示
 	 *
 	 * @param registration Jade 客户端注册器
 	 */
